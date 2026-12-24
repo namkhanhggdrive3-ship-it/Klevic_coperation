@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klevic Corporation | Hệ sinh thái sáng tạo trẻ</title>
+<meta name="description" content="Klevic Corporation: Vlogs ẩm thực, Studio, Media và sản phẩm thiệp, lì xì sáng tạo.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A192F;--ocean:#0F2A4A;--teal:#163A5F;--sky:#38BDF8;--blue:#2563EB;--off:#F4F7FB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:16px/1.7 'Be Vietnam Pro',sans-serif;color:var(--ocean);background:var(--off)}
+h1,h2,h3,.logo,strong{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+h1{font-size:clamp(2rem,5vw,3.8rem);max-width:19ch}
+h2{font-size:clamp(1.7rem,3.5vw,2.6rem);margin-bottom:12px}
+p{margin-bottom:14px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto;padding:90px 0}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sky);transform-origin:left;transform:scaleX(0);z-index:30}
+
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 4%;color:#fff;transition:.3s}
+header.scrolled,header.open{background:rgba(10,25,47,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.logo{font-weight:700}
+nav{display:flex;gap:26px;font-size:.92rem}
+nav a:hover{color:var(--sky)}
+#burger{display:none;background:none;border:0;cursor:pointer}
+#burger i{display:block;width:24px;height:2px;background:#fff;margin:5px;transition:.3s}
+header.open #burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open #burger i:nth-child(2){opacity:0}
+header.open #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;color:#fff;background:linear-gradient(130deg,var(--navy),var(--ocean),var(--teal),var(--navy));background-size:300% 300%;animation:mesh 16s ease infinite}
+.hero .wrap{position:relative}
+.hero p{max-width:56ch;margin:24px 0 32px;color:#d7e6f5}
+.shape{position:absolute;border:1px solid rgba(56,189,248,.45);animation:float 9s ease-in-out infinite;translate:0 var(--py,0)}
+.s1{width:340px;height:340px;border-radius:50%;right:6%;top:18%;background:radial-gradient(circle,rgba(37,99,235,.45),transparent 70%)}
+.s2{width:130px;height:190px;border-radius:14px;right:24%;bottom:12%;animation-delay:-3s;background:rgba(255,255,255,.07)}
+.s3{width:80px;height:80px;right:8%;bottom:26%;rotate:45deg;animation-delay:-6s}
+@keyframes mesh{50%{background-position:100% 100%}}
+@keyframes float{50%{transform:translateY(-28px) rotate(8deg)}}
+
+.btn{display:inline-block;border:1px solid var(--ocean);background:var(--ocean);color:#fff;padding:12px 24px;border-radius:8px;font:600 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer;margin:0 8px 8px 0;transition:.25s}
+.btn:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 26px rgba(56,189,248,.35)}
+.light{background:#fff;color:var(--navy);border-color:#fff}
+.light:hover{color:#fff}
+.ghost{background:transparent;border-color:#fff}
+
+.hero .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;color:var(--sky);margin:0 0 16px}
+.tag{font-size:.78rem;color:var(--blue);font-weight:600}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}
+.principles div{border:1px solid #dbe5f0;border-top:3px solid var(--sky);border-radius:12px;padding:16px;background:var(--off)}
+.principles b{display:block}
+.lead{max-width:62ch;margin-bottom:32px}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card,.item{position:relative;background:#fff;border:1px solid #dbe5f0;border-radius:18px;padding:28px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .3s,opacity .6s}
+.tilt:hover{box-shadow:0 18px 40px rgba(15,42,74,.18)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(220px at var(--x) var(--y),rgba(56,189,248,.2),transparent)}
+.tilt:hover::after{opacity:1}
+.big{grid-column:span 2;grid-row:span 2;background:var(--navy);color:#fff;border-color:var(--navy)}
+.big h3{font-size:2.2rem}
+.wide{grid-column:span 3;background:#e3eef9}
+h3{margin-bottom:10px}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tabs button{padding:9px 18px;border-radius:30px;border:1px solid var(--teal);background:none;color:var(--teal);font:inherit;font-size:.9rem;cursor:pointer;transition:.25s}
+.tabs .active{background:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.item{padding:14px;animation:pop .4s}
+.item[hidden]{display:none}
+.item h3,.item p{margin:12px 6px 0}
+.item .btn{margin:14px 6px 4px}
+.visual{aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--teal) 70%,var(--sky))}
+.visual svg{width:34%;fill:none;stroke:#fff;stroke-width:2}
+@keyframes pop{from{opacity:0;scale:.95}}
+
+.about{background:#fff}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 18px 18px;display:grid;place-items:center;font:700 5rem 'Space Grotesk';color:#fff;background:linear-gradient(160deg,var(--teal),var(--navy))}
+ol{margin:0 0 24px 20px}
+.stats{display:flex;gap:36px;flex-wrap:wrap}
+.stats strong{display:block;font-size:3rem;color:var(--blue)}
+
+.email{font-weight:600;overflow-wrap:anywhere}
+form{background:#fff;padding:28px;border-radius:18px;border:1px solid #dbe5f0}
+label{display:block;font-weight:500;font-size:.9rem}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;border:1px solid #bccbdd;border-radius:8px;background:#fff;color:inherit}
+[aria-invalid=true]{border-color:#c62828}
+small{display:block;min-height:22px;color:#c62828}
+#success{color:#0b6b45;margin-top:8px}
+
+footer{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:36px 4%;overflow-wrap:anywhere}
+
+dialog{margin:auto;width:min(520px,92%);max-height:90vh;border:0;border-radius:18px;padding:24px;color:var(--ocean)}
+dialog[open]{animation:pop .3s}
+dialog::backdrop{background:rgba(10,25,47,.7);backdrop-filter:blur(4px)}
+.close{float:right;font-size:1.8rem;border:0;background:none;cursor:pointer}
+dialog .visual{clear:both;margin-bottom:16px}
+.price{font-weight:600;color:var(--blue)}
+#toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:40;width:max-content;max-width:92%}
+#toast.show{opacity:1}
+
+.js .reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .15s}
+.js .big.reveal{translate:-40px 0}
+.js .reveal.in{opacity:1;translate:0 0}
+
+@media(max-width:860px){
+  #burger{display:block}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px 4%;background:var(--navy)}
+  header.open nav{display:flex}
+  .bento,.two{grid-template-columns:minmax(0,1fr)}
+  .big,.wide{grid-column:auto;grid-row:auto}
+  .shape{opacity:.4}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header id="header">
+  <a class="logo" href="#home">KLEVIC CORPORATION</a>
+  <button id="burger" aria-label="Mở menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  <nav id="nav">
+    <a href="#home">Trang chủ</a><a href="#ecosystem">Hệ sinh thái</a><a href="#showcase">Thư viện & Sản phẩm</a><a href="#about">Về Nam Khánh</a><a href="#contact">Liên hệ</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+  <div class="wrap">
+    <p class="eyebrow">KLEVIC CORPORATION • HỆ SINH THÁI SÁNG TẠO & ẤN PHẨM</p>
+    <h1>Klevic Corporation — Nấu ăn, Hình ảnh & Ấn phẩm sáng tạo</h1>
+    <p>Vận hành bởi Nguyễn Nam Khánh (THPT Chuyên Hà Nội - Amsterdam), Klevic Corporation kết nối kênh nấu ăn Klevic Vlogs trên YouTube và TikTok với quy trình sản xuất của Klevic Studio, hoạt động phát hành của Klevic Media và dòng ấn phẩm vật lý từ Klevic Product.</p>
+    <a class="btn light" href="#ecosystem">Khám phá 4 nhánh</a>
+    <a class="btn ghost" href="#contact">Liên hệ & Đặt hàng</a>
+  </div>
+</section>
+
+<section id="ecosystem" class="wrap">
+  <h2 class="reveal">Bốn nhánh, cùng một nhịp</h2>
+  <p class="lead reveal">Ý tưởng bắt đầu ở bếp, được hoàn thiện trong studio, lan toả qua media và trở thành sản phẩm bạn có thể trao tặng.</p>
+  <div class="bento">
+    <article class="card big reveal tilt"><h3>Klevic Vlogs</h3><p>Kênh nội dung chủ lực, với video ngắn trên TikTok và video kể chuyện trên YouTube xoay quanh ẩm thực, quy trình nấu, gian bếp và những chuyến đi.</p><p>Trọng tâm là nấu ăn đời thường: món mặn, món xào, món chiên quen thuộc và bữa ăn dã ngoại, được kể bằng nhịp gọn và chân thực.</p><p><b>Phù hợp:</b> khán giả yêu ẩm thực và các chiến dịch muốn gắn kết tự nhiên.</p></article>
+    <article class="card reveal tilt"><h3>Klevic Studio</h3><p>Không gian và quy trình tiền kỳ, sản xuất, hậu kỳ. Chuẩn hoá góc máy, ánh sáng, âm thanh và màu sắc trước khi xuất bản, giữ đồng nhất giữa khung hình món ăn, ảnh concept và tư liệu thương hiệu.</p></article>
+    <article class="card reveal tilt"><h3>Klevic Media</h3><p>Đóng gói, quản lý và phát hành ảnh bộ, video tổng hợp cùng tài nguyên đa phương tiện theo chủ đề hoặc chiến dịch, để mỗi câu chuyện sống lâu hơn trên nhiều nền tảng.</p></article>
+    <article class="card wide reveal tilt"><h3>Klevic Product</h3><p>Chuyển thẩm mỹ thị giác thành vật phẩm cầm nắm được: thiệp chúc mừng, bao lì xì Tết, bộ bưu thiếp, quà tặng mùa vụ và ấn phẩm phát hành theo đợt.</p></article>
+  </div>
+</section>
+
+<section id="showcase" class="wrap">
+  <h2 class="reveal">Thư viện & Sản phẩm</h2>
+  <p class="lead reveal">Mẫu trưng bày, cập nhật theo đợt. Gửi yêu cầu để trao đổi về quy cách, thời gian và chi phí.</p>
+  <div class="tabs reveal">
+    <button class="active" data-filter="all">Tất cả</button>
+    <button data-filter="vlogs">Klevic Vlogs (Nấu ăn)</button>
+    <button data-filter="studio">Studio & Media</button>
+    <button data-filter="product">Klevic Product (Thiệp & Lì xì)</button>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap two">
+    <!-- THAY ẢNH: đổi khối .portrait thành <img class="portrait" src="khanh.jpg" alt="Nguyễn Nam Khánh"> -->
+    <div class="portrait reveal">NK</div>
+    <div class="reveal">
+      <h2>Người đứng sau Klevic</h2>
+      <p><b>Nguyễn Nam Khánh</b>, học sinh THPT Chuyên Hà Nội - Amsterdam, là người sáng lập và điều hành Klevic Corporation. Môi trường học tập ở đây là nền tảng để Khánh nhìn công việc sáng tạo như một quá trình cần tìm hiểu, sắp xếp và chịu trách nhiệm đến cùng.</p>
+      <p>Cách làm của Klevic có kỷ luật: bắt đầu từ ý tưởng, xác định người xem, kiểm soát kỹ thuật khi ghi hình hay chế bản, rồi rà soát trước khi phát hành. Cảm hứng mở đầu câu chuyện, còn quy trình giúp câu chuyện được hoàn thiện.</p>
+      <p>Triết lý chung rất giản dị: mỗi video nấu ăn, mỗi chiếc phong bao lì xì đều phải có lý do để tồn tại. Đó có thể là một công thức đáng thử, một ký ức đáng giữ hoặc một lời chúc đáng được trao tận tay.</p>
+      <div class="principles">
+        <div><b>Tính nhất quán</b>Một tinh thần hình ảnh và giọng kể trên cả bốn nhánh.</div>
+        <div><b>Chú trọng chi tiết</b>Chăm từ ánh sáng, âm thanh đến mép cắt bản in.</div>
+        <div><b>Minh bạch phát hành</b>Ghi rõ đâu là mẫu trưng bày, đâu là đợt đang mở.</div>
+        <div><b>Linh hoạt theo mùa vụ</b>Chủ đề và ấn phẩm thay đổi theo dịp lễ, Tết.</div>
+      </div>
+      <div class="stats">
+        <div><strong data-count="4">4</strong>nhánh trực thuộc</div>
+        <div><strong data-count="2">2</strong>nền tảng video</div>
+        <div><strong data-count="6">6</strong>dự án mẫu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap two">
+  <div class="reveal">
+    <h2>Cùng làm điều gì đó hay ho</h2>
+    <p>Đặt thiệp, lì xì, cần sản xuất hình ảnh hay muốn mời Klevic Vlogs cùng vào bếp? Hãy kể cho chúng mình nghe.</p>
+    <p class="email">namkhanhggdrive4@gmail.com</p>
+    <button class="btn" id="copy">Sao chép email</button>
+  </div>
+  <form id="form" class="reveal" novalidate>
+    <label>Họ và tên<input name="name" autocomplete="name"><small></small></label>
+    <label>Email<input name="email" type="email" autocomplete="email"><small></small></label>
+    <label>Bạn quan tâm đến<select name="branch">
+      <option value="">Chọn một nhánh</option>
+      <option value="vlogs">Klevic Vlogs</option>
+      <option value="studio">Klevic Studio</option>
+      <option value="media">Klevic Media</option>
+      <option value="product">Klevic Product - Thiệp & Lì xì</option>
+      <option value="other">Hợp tác khác</option>
+    </select><small></small></label>
+    <label>Lời nhắn<textarea name="message" rows="4"></textarea><small></small></label>
+    <button class="btn">Gửi lời nhắn</button>
+    <p id="success" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <b>© 2026 Klevic Corporation</b>
+  <a href="#home">Trang chủ</a><a href="#ecosystem">Hệ sinh thái</a><a href="#showcase">Sản phẩm</a><a href="#about">Về Nam Khánh</a><a href="#contact">Liên hệ</a>
+  <!-- THAY LINK bằng địa chỉ kênh chính thức -->
+  <a href="https://www.youtube.com/results?search_query=Klevic+Vlogs" target="_blank" rel="noopener">YouTube</a>
+  <a href="https://www.tiktok.com/search?q=Klevic%20Vlogs" target="_blank" rel="noopener">TikTok</a>
+  <a href="mailto:namkhanhggdrive4@gmail.com">namkhanhggdrive4@gmail.com</a>
+</footer>
+
+<dialog id="modal">
+  <button class="close" aria-label="Đóng">×</button>
+  <div class="visual"></div>
+  <h3></h3><p class="desc"></p><p class="spec"></p><p class="price"></p>
+  <button class="btn" id="order">Gửi yêu cầu qua form</button>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Nét vẽ minh hoạ. THAY ẢNH: thêm img:'ten-anh.jpg' vào từng mục bên dưới.
+const icons = {
+  vlogs: '<path d="M12 34h40c-2 14-10 20-20 20S14 48 12 34ZM24 26c-5-6 5-9 0-16M36 26c-5-6 5-9 0-16"/>',
+  studio: '<path d="M8 20h12l5-7h14l5 7h12v32H8Z"/><circle cx="32" cy="35" r="10"/>',
+  product: '<path d="M16 8h32v48H16ZM16 20l16 10 16-10"/><circle cx="32" cy="41" r="6"/>'
+};
+
+const items = [
+  {cat:'vlogs', branch:'vlogs', title:'Bếp nhà & Mâm cơm Việt', short:'Chuỗi video món ăn gia đình.', desc:'Theo chân một mâm cơm từ lúc sơ chế đến khi dọn ra. Chuỗi video chú trọng độ giòn ngọt của nguyên liệu, giữ nhịp dựng gọn và lời bình gần gũi để người xem dễ theo dõi, dễ làm lại.', spec:'Video dọc cho TikTok, video ngang cho YouTube'},
+  {cat:'vlogs', branch:'vlogs', title:'Ẩm thực dã ngoại', short:'Nấu món nóng giữa trời.', desc:'Ghi lại trọn hành trình: chuẩn bị đồ, chọn chỗ, nhóm bếp và chế biến món nóng ngoài trời. Âm thanh tại chỗ và không khí chuyến đi là một phần của câu chuyện.', spec:'Video ngắn và video kể chuyện'},
+  {cat:'studio', branch:'studio', title:'Concept Editorial & Food Stills', short:'Bộ ảnh tĩnh món ăn.', desc:'Khai thác kết cấu món ăn bằng đạo cụ và ánh sáng có chủ đích. Mỗi bộ ảnh bắt đầu từ một ý tưởng, rồi mới đến bố cục, góc máy và hậu kỳ màu.', spec:'Ảnh kỹ thuật số đã hậu kỳ'},
+  {cat:'studio', branch:'media', title:'Gói phát hành đa phương tiện', short:'Một chủ đề, nhiều định dạng.', desc:'Tổng hợp tư liệu của một chủ đề thành khung hình ngang cho YouTube, khung dọc cho TikTok và bộ ảnh tóm lược, sắp xếp để dễ lưu trữ và phát hành theo đợt.', spec:'Video ngang, video dọc, bộ ảnh'},
+  {cat:'product', branch:'product', title:'Bộ bao lì xì Tết Klevic', short:'Đồ hoạ hiện đại, giấy dày.', desc:'Bộ phong bao mang ngôn ngữ đồ hoạ hiện đại, chú trọng bố cục và độ sắc nét khi in, để lời chúc đầu năm được trao đi chỉn chu.', spec:'In trên giấy dày; quy cách xác nhận theo đợt'},
+  {cat:'product', branch:'product', title:'Thiệp chúc mừng & Ấn phẩm mùa vụ', short:'Phát hành số lượng giới hạn.', desc:'Các mẫu thiệp cho dịp lễ, sinh nhật và gửi tặng đối tác. Mỗi đợt có chủ đề riêng, chừa chỗ cho lời nhắn của người gửi.', spec:'Thiệp in; số lượng giới hạn theo đợt'}
+];
+const status = 'Mẫu trưng bày / Cập nhật theo đợt';
+
+const visual = d => d.img ? `<img src="${d.img}" alt="${d.title}" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 64 64" aria-hidden="true">${icons[d.cat]}</svg>`;
+
+$('#grid').innerHTML = items.map((d, i) => `<article class="item tilt" data-cat="${d.cat}"><div class="visual">${visual(d)}</div><h3>${d.title}</h3><p class="tag">${status}</p><p>${d.short}</p><button class="btn" data-id="${i}">Xem chi tiết / Yêu cầu đặt</button></article>`).join('');
+
+$('.tabs').onclick = e => {
+  const tab = e.target.closest('button');
+  if (!tab) return;
+  $$('.tabs button').forEach(b => b.classList.toggle('active', b === tab));
+  $$('.item').forEach(el => el.hidden = tab.dataset.filter !== 'all' && el.dataset.cat !== tab.dataset.filter);
+};
+
+const modal = $('#modal');
+let current;
+$('#grid').onclick = e => {
+  const btn = e.target.closest('[data-id]');
+  if (!btn) return;
+  current = items[btn.dataset.id];
+  modal.querySelector('.visual').innerHTML = visual(current);
+  modal.querySelector('h3').textContent = current.title;
+  modal.querySelector('.desc').textContent = current.desc;
+  modal.querySelector('.spec').textContent = 'Chất liệu / định dạng: ' + current.spec;
+  modal.querySelector('.price').textContent = 'Tình trạng: ' + status;
+  modal.showModal();
+};
+$('.close').onclick = () => modal.close();
+modal.onclick = e => { if (e.target === modal) modal.close(); };
+
+const form = $('#form');
+$('#order').onclick = () => {
+  modal.close();
+  form.branch.value = current.branch;
+  form.message.value = `Mình quan tâm đến "${current.title}".`;
+  $('#contact').scrollIntoView();
+};
+
+// Menu, header, thanh tiến trình, parallax
+const header = $('#header');
+const burger = $('#burger');
+const setMenu = open => { header.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => setMenu(!header.classList.contains('open'));
+$$('#nav a').forEach(a => a.onclick = () => setMenu(false));
+
+const onScroll = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  header.classList.toggle('scrolled', scrollY > 30);
+  if (!calm) $$('.shape').forEach((s, i) => s.style.setProperty('--py', scrollY * (i + 1) * .08 + 'px'));
+};
+addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+// Scroll reveal và đếm số
+const count = el => {
+  const end = +el.dataset.count, start = performance.now();
+  const step = now => {
+    const p = Math.max(0, Math.min((now - start) / 1200, 1));
+    el.textContent = Math.round(end * p);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const io = new IntersectionObserver(list => list.forEach(({isIntersecting, target}) => {
+    if (!isIntersecting) return;
+    target.classList.add('in');
+    if (!calm) target.querySelectorAll('[data-count]').forEach(count);
+    io.unobserve(target);
+  }), {threshold:.12});
+  $$('.reveal').forEach(el => io.observe(el));
+}
+
+// Hiệu ứng 3D tilt và spotlight
+if (!calm && matchMedia('(hover: hover)').matches) $$('.tilt').forEach(card => {
+  card.onpointermove = e => {
+    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    card.style.setProperty('--x', x + 'px');
+    card.style.setProperty('--y', y + 'px');
+    card.style.setProperty('--ry', (x / r.width - .5) * 5 + 'deg');
+    card.style.setProperty('--rx', (.5 - y / r.height) * 5 + 'deg');
+  };
+  card.onpointerleave = () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); };
+});
+
+// Sao chép email
+let timer;
+const toast = text => {
+  $('#toast').textContent = text;
+  $('#toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('#toast').classList.remove('show'), 2500);
+};
+$('#copy').onclick = async () => {
+  const email = $('.email').textContent;
+  try {
+    await navigator.clipboard.writeText(email);
+    toast('Đã sao chép email');
+  } catch {
+    const t = document.createElement('textarea');
+    t.value = email;
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    toast(ok ? 'Đã sao chép email' : 'Không sao chép được, hãy bôi đen email để chép');
+  }
+};
+
+// Kiểm tra form và gửi giả lập
+const rules = {
+  name: v => v.length >= 2 ? '' : 'Nhập họ tên (ít nhất 2 ký tự).',
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Nhập email đúng dạng ten@mien.com.',
+  branch: v => v ? '' : 'Chọn một nhánh.',
+  message: v => v.length >= 10 ? '' : 'Lời nhắn cần ít nhất 10 ký tự.'
+};
+const check = field => {
+  const error = rules[field.name](field.value.trim());
+  field.setAttribute('aria-invalid', !!error);
+  field.nextElementSibling.textContent = error;
+  return !error;
+};
+form.oninput = e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); };
+form.onsubmit = e => {
+  e.preventDefault();
+  $('#success').textContent = '';
+  const bad = Object.keys(rules).map(n => form.elements[n]).filter(f => !check(f));
+  if (bad.length) return bad[0].focus();
+  const button = form.querySelector('.btn');
+  button.disabled = true;
+  button.textContent = 'Đang gửi...';
+  setTimeout(() => {
+    form.reset();
+    button.disabled = false;
+    button.textContent = 'Gửi lời nhắn';
+    $('#success').textContent = 'Gửi thành công (mô phỏng). Tin chưa được chuyển đi thật, hãy gửi email trực tiếp nếu cần phản hồi.';
+  }, 900);
+};
+</script>
+</body>
+</html>
