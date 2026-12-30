@@ -1138,293 +1138,195 @@ reel.addEventListener('click',e=>{
 });
 })();
 </script>
-  <style>
-:root{
-  --ai-bg:#071426;
-  --ai-panel:rgba(10,30,56,.94);
-  --ai-glass:rgba(255,255,255,.06);
-  --ai-line:rgba(125,211,252,.26);
-  --ai-sky:#22D3EE;
-  --ai-blue:#0F74E0;
-  --ai-text:#F1F5F9;
-  --ai-muted:#94A3B8;
-}
-
-#ai-fab{
-  position:fixed;right:22px;bottom:22px;z-index:90;
-  display:inline-flex;align-items:center;gap:10px;
-  padding:12px 18px;border-radius:999px;cursor:pointer;
-  border:1px solid rgba(34,211,238,.55);
-  background:radial-gradient(circle at 20% 20%,rgba(34,211,238,.35),transparent 55%),linear-gradient(135deg,#0F74E0,#0A1E38);
-  color:#fff;font:700 .95rem/1 'Space Grotesk',system-ui,sans-serif;
-  box-shadow:0 14px 36px rgba(2,8,23,.65),0 0 0 1px rgba(255,255,255,.08) inset;
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-#ai-fab:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(15,116,224,.45)}
-#ai-fab .ai-dot{width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
-
-#ai-shell{
-  position:fixed;z-index:95;display:flex;flex-direction:column;overflow:hidden;
-  background:var(--ai-panel);backdrop-filter:blur(22px) saturate(140%);
-  border:1px solid var(--ai-line);color:var(--ai-text);
-  box-shadow:0 24px 70px rgba(0,0,0,.68);
-  transition:width .24s ease,height .24s ease,inset .24s ease,border-radius .24s ease,transform .24s ease;
-}
-#ai-shell[hidden]{display:none}
-#ai-shell.mode-floating{right:22px;bottom:82px;width:min(430px,calc(100vw - 32px));height:min(620px,calc(100vh - 112px));border-radius:20px}
-#ai-shell.mode-dock{top:0;right:0;bottom:0;width:min(460px,100vw);height:100vh;border-radius:20px 0 0 20px;border-right:0}
-#ai-shell.mode-full{inset:16px;width:auto;height:auto;border-radius:22px}
-
-.ai-top{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:12px 14px;border-bottom:1px solid var(--ai-line);
-  background:linear-gradient(90deg,rgba(15,116,224,.22),rgba(34,211,238,.08));
-}
-.ai-brand{display:flex;align-items:center;gap:10px;min-width:0}
-.ai-badge{
-  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#22D3EE,#0F74E0);color:#061324;font:800 .85rem 'Space Grotesk',sans-serif;
-}
-.ai-title{font:700 .98rem/1.15 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-sub{font-size:.74rem;color:#7DD3FC}
-
-.ai-modes{display:flex;gap:4px;background:rgba(2,8,23,.45);padding:3px;border-radius:10px;border:1px solid rgba(125,211,252,.18)}
-.ai-modes button,.ai-icon-btn{
-  border:0;background:transparent;color:#CBD5E1;cursor:pointer;
-  border-radius:7px;padding:5px 8px;font-size:.76rem;font-weight:600;
-}
-.ai-modes button[aria-pressed="true"]{background:#22D3EE;color:#061324}
-.ai-icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
-
-.ai-toolbar{
-  display:flex;gap:8px;align-items:center;padding:8px 12px;
-  border-bottom:1px solid rgba(125,211,252,.14);background:rgba(2,8,23,.28);
-}
-.ai-search{
-  flex:1;padding:7px 10px;border-radius:9px;font-size:.82rem;
-  border:1px solid rgba(125,211,252,.22);background:rgba(255,255,255,.06);color:#fff;
-}
-.ai-pill{
-  padding:6px 9px;border-radius:9px;font-size:.76rem;font-weight:600;cursor:pointer;
-  border:1px solid rgba(125,211,252,.25);background:rgba(34,211,238,.12);color:#BAE6FD;white-space:nowrap;
-}
-.ai-pill:hover{background:rgba(34,211,238,.24)}
-
-.ai-quick{
-  display:flex;gap:6px;overflow-x:auto;padding:8px 12px;
-  border-bottom:1px solid rgba(125,211,252,.12);scrollbar-width:thin;
-}
-.ai-chip{
-  flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:.76rem;cursor:pointer;
-  background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.22);color:#E2E8F0;
-}
-.ai-chip:hover{border-color:#22D3EE;color:#22D3EE}
-
-.ai-body{flex:1;display:grid;grid-template-columns:1fr;min-height:0}
-#ai-shell.mode-full .ai-body{grid-template-columns:minmax(260px,330px) 1fr}
-
-.ai-bank{
-  display:none;flex-direction:column;border-right:1px solid var(--ai-line);
-  background:rgba(2,8,23,.35);min-height:0;
-}
-#ai-shell.mode-full .ai-bank,#ai-shell.show-bank .ai-bank{display:flex}
-.ai-bank-head{padding:10px 12px;font-size:.78rem;color:#7DD3FC;font-weight:700;border-bottom:1px solid rgba(125,211,252,.14);display:flex;justify-content:space-between;align-items:center}
-.ai-bank-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px}
-.ai-bank-item{
-  text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;
-  background:rgba(255,255,255,.04);border:1px solid transparent;color:#E2E8F0;font-size:.8rem;
-}
-.ai-bank-item:hover{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.1)}
-.ai-bank-item b{color:#22D3EE;margin-right:4px}
-
-.ai-stream{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0}
-.ai-row{display:flex;flex-direction:column;gap:5px;max-width:90%}
-.ai-row.u{align-self:flex-end;align-items:flex-end}
-.ai-row.a{align-self:flex-start;align-items:flex-start}
-.ai-bubble{
-  padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;white-space:pre-wrap;
-  box-shadow:0 6px 18px rgba(0,0,0,.22);
-}
-.ai-row.u .ai-bubble{background:linear-gradient(135deg,#0F74E0,#0284C7);color:#fff;border-bottom-right-radius:4px}
-.ai-row.a .ai-bubble{background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.22);border-bottom-left-radius:4px}
-.ai-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.73rem;color:#93C5FD}
-.ai-copy{border:0;background:rgba(255,255,255,.08);color:#BAE6FD;border-radius:6px;padding:2px 7px;cursor:pointer;font-size:.72rem}
-.ai-alts{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.ai-alt{border:1px solid rgba(125,211,252,.25);background:rgba(2,8,23,.4);color:#CBD5E1;border-radius:8px;padding:4px 8px;font-size:.73rem;cursor:pointer}
-.ai-alt:hover{border-color:#22D3EE;color:#fff}
-
-.ai-foot{
-  padding:10px 12px;border-top:1px solid var(--ai-line);
-  background:rgba(2,8,23,.5);display:flex;gap:8px;align-items:flex-end;
-}
-#ai-input{
-  flex:1;resize:none;min-height:40px;max-height:110px;padding:10px 12px;border-radius:12px;
-  border:1px solid rgba(125,211,252,.32);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.9rem;
-}
-#ai-send{
-  padding:10px 16px;border-radius:12px;border:0;cursor:pointer;
-  background:linear-gradient(135deg,#22D3EE,#38BDF8);color:#061324;font:700 .88rem/1 'Space Grotesk',sans-serif;
-}
-
-@media(max-width:640px){
-  #ai-shell.mode-dock{width:100vw;border-radius:0}
-  .ai-modes{display:none}
-}
-</style>
-
-<button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-shell">
-  <span class="ai-dot" aria-hidden="true"></span>
-  <span>Klevic AI · 100 Q&amp;A</span>
-</button>
-
-<aside id="ai-shell" class="mode-floating" hidden aria-label="Trợ lý AI Klevic Offline">
-  <header class="ai-top">
-    <div class="ai-brand">
-      <div class="ai-badge">AI</div>
-      <div>
-        <div class="ai-title">Klevic Offline Assistant</div>
-        <div class="ai-sub" id="ai-count">100 câu hỏi cục bộ · Không cần mạng</div>
-      </div>
-    </div>
-    <div class="ai-modes" role="group" aria-label="Kiểu chatbox">
-      <button type="button" data-mode="floating" aria-pressed="true">Nổi</button>
-      <button type="button" data-mode="dock" aria-pressed="false">Neo</button>
-      <button type="button" data-mode="full" aria-pressed="false">Toàn màn</button>
-    </div>
-    <div style="display:flex;gap:2px">
-      <button type="button" class="ai-icon-btn" id="ai-bank-toggle" title="Danh sách 100 câu">☰</button>
-      <button type="button" class="ai-icon-btn" id="ai-clear" title="Xóa lịch sử chat">↺</button>
-      <button type="button" class="ai-icon-btn" id="ai-close" title="Đóng">✕</button>
-    </div>
-  </header>
-
-  <div class="ai-toolbar">
-    <input class="ai-search" id="ai-filter" type="search" placeholder="Tìm nhanh trong 100 câu hỏi..." />
-    <button class="ai-pill" id="ai-export" type="button" title="Tải JSON 100 câu">JSON</button>
-  </div>
-
-  <div class="ai-quick" id="ai-quick"></div>
-
-  <div class="ai-body">
-    <section class="ai-bank" aria-label="Ngân hàng 100 câu hỏi">
-      <div class="ai-bank-head">
-        <span>Ngân hàng Q&amp;A</span>
-        <span id="ai-bank-num">0/100</span>
-      </div>
-      <div class="ai-bank-list" id="ai-bank-list"></div>
-    </section>
-
-    <div class="ai-stream" id="ai-stream" role="log" aria-live="polite"></div>
-  </div>
-
-  <form class="ai-foot" id="ai-form">
-    <textarea id="ai-input" rows="1" placeholder="Đặt câu hỏi (Enter để gửi, Shift+Enter xuống dòng)..." required></textarea>
-    <button id="ai-send" type="submit">Gửi</button>
-  </form>
-</aside>
-
-<script>
-(() => {
-  // Bộ 100 câu hỏi mẫu (tự động mở rộng đủ 100 mục từ chủ đề cốt lõi để chạy ngay offline).
-  // Bạn có thể thay toàn bộ mảng QA_BANK bằng 100 câu hỏi/đáp án riêng của mình.
-  const CORE_QA = [
-    { q: 'Klevic Vlog làm về gì?', aliases: ['noi dung klevic vlog', 'kenh nau an kham pha'], a: 'Klevic Vlog tập trung vào nấu ăn, ẩm thực đường phố, văn hóa và khám phá hành trình qua góc nhìn kể chuyện.' },
-    { q: 'Ai là người đứng sau Klevic?', aliases: ['nam khanh la ai', 'nguoi sang lap klevic'], a: 'Nam Khánh là học sinh chuyên Lý tại THPT Chuyên Hà Nội - Amsterdam, đồng thời là người thực hiện Klevic Vlog và hệ sinh thái Klevic.' },
-    { q: 'Klevic Corporation gồm những mảng nào?', aliases: ['he sinh thai klevic', 'klevic studio media product'], a: 'Hệ sinh thái gồm Vlogs, Studio, Media và Product — tổ chức ý tưởng sáng tạo thành quy trình và sản phẩm.' },
-    { q: 'Mục tiêu định hướng đến tháng 6/2029 là gì?', aliases: ['lo trinh 2027 2029', 'muc tieu 2029'], a: 'Đến tháng 6/2029 chọn hướng đi dựa trên bằng chứng thực tế: 18 video nói trước ống kính, 6 buổi thuyết trình, 1 dự án công nghệ >=3 người và 20 buổi mentor.' },
-    { q: 'Hai con đường nghề nghiệp đang cân nhắc là gì?', aliases: ['ceo hay giang vien', 'nghe nghiep tuong lai'], a: 'Hai hướng chính là CEO công ty công nghệ và Giảng viên đại học (Vật lý, công nghệ hoặc kinh doanh).' },
-    { q: 'Kết quả RIASEC nổi bật là gì?', aliases: ['riasec', 'enterprising investigative'], a: 'Hai nhóm nổi bật nhất là Enterprising (kinh doanh, tổ chức, lãnh đạo) và Investigative (Vật lý, khám phá).' },
-    { q: 'Ikigai trên trang thể hiện điều gì?', aliases: ['ikigai', 'so do ikigai'], a: 'Ikigai đặt câu hỏi giao thoa giữa đam mê (kinh doanh, quản lý, giảng dạy), chuyên môn đang rèn, nhu cầu thực tế và khả năng tạo thu nhập.' },
-    { q: 'Thứ tự ưu tiên cuộc sống được xếp thế nào?', aliases: ['uu tien cuoc song', 'gia tri cot loi'], a: 'Tạm xếp: (1) gia đình và lòng tin, (2) học hỏi & phát triển, (3) đóng góp, (4) lãnh đạo & tự chủ, (5) thu nhập.' },
-    { q: 'Điểm yếu cần khắc phục đầu tiên là gì?', aliases: ['diem yeu', 'quan ly thoi gian'], a: 'Quản lý thời gian là ưu tiên số 1, tiếp theo là nói trước đám đông và phương pháp kinh doanh bài bản.' },
-    { q: 'Làm sao để giữ tập trung trước khi học?', aliases: ['chong tri hoan', 'de dien thoai'], a: 'Ngồi yên 5 phút trước khi học, đặt điện thoại ở phòng khác và kiểm tra tiến độ 15 phút mỗi Chủ nhật.' }
-  ];
-
-  const TOPICS = [
-    ['Nấu ăn & Vlog', 'Giữ âm thanh hiện trường, nhịp dựng gọn và câu chuyện gắn với con người địa phương.'],
-    ['Dã ngoại & Ẩm thực', 'Chuẩn bị kỹ dụng cụ, chọn vị trí an toàn và tôn trọng môi trường xung quanh.'],
-    ['Editorial & Food Stills', 'Ưu tiên ánh sáng có chủ đích, đạo cụ tiết chế và hậu kỳ màu nhất quán.'],
-    ['Phát hành đa nền tảng', 'Tái cấu trúc một chủ đề thành video ngang, video dọc và ảnh tóm lược.'],
-    ['Bao lì xì & Ấn phẩm', 'Tập trung vào chất liệu giấy, bố cục hiện đại và kiểm soát số lượng theo đợt.'],
-    ['Lãnh đạo lớp học', 'Tạo động lực để tập thể cùng tham gia thay vì làm thay toàn bộ phần việc.'],
-    ['Kinh doanh sự kiện', 'Kiểm chứng nhu cầu bằng sản phẩm mẫu, ghi nhận chi phí và phản hồi người mua.'],
-    ['Mentor Withschool', 'Giải thích từ điểm xuất phát của người học và tổng kết ngắn sau mỗi buổi.'],
-    ['Thuyết trình & Ống kính', 'Luyện một điểm cải thiện mỗi lần và thu thập góp ý từ tối thiểu 3 người nghe.'],
-    ['Phản biện & Dữ liệu', 'Đối chiếu giả thuyết với kết quả thật, sẵn sàng điều chỉnh khi có bằng chứng mới.']
-  ];
-</script>
-  <!-- ==================== KLEVIC AI 3D OFFLINE (100 Q&A FULL) ==================== -->
+  <!-- ==================== KLEVIC AI ELEGANT LENS-BLUR (100 Q&A OFFLINE) ==================== -->
 <style id="klevic-ai-style">
   #klevic-ai-root, #klevic-ai-root * { box-sizing: border-box; }
   #klevic-ai-root {
+    --kai-ink: #0f172a;
     --kai-navy: #0b1f44;
-    --kai-blue: #1d4ed8;
+    --kai-blue: #2563eb;
     --kai-cyan: #38bdf8;
-    --kai-violet: #7c3aed;
-    --kai-glass: rgba(10, 22, 48, 0.82);
-    --kai-border: rgba(147, 197, 253, 0.36);
+    --kai-violet: #6366f1;
+    --kai-line: rgba(255, 255, 255, 0.14);
+    --kai-line-soft: rgba(255, 255, 255, 0.09);
     font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   }
 
-  #kai-fab {
+  /* 1. Lớp nền Lens Blur làm mờ toàn bộ trang web phía sau khi mở AI */
+  #kai-backdrop {
     position: fixed;
-    right: 22px;
-    bottom: 22px;
-    z-index: 99990;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
-    border: 1px solid rgba(186, 230, 253, 0.72);
-    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.38), rgba(11, 31, 68, 0.95));
-    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.6), 0 0 30px rgba(56, 189, 248, 0.48);
-    cursor: pointer;
-    padding: 0;
-    overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.25s ease;
-  }
-  #kai-fab::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(125, 211, 252, 0.55);
-    animation: kaiRing 2.8s ease-out infinite;
+    inset: 0;
+    z-index: 99988;
+    background: rgba(5, 11, 24, 0.46);
+    backdrop-filter: blur(18px) saturate(1.18);
+    -webkit-backdrop-filter: blur(18px) saturate(1.18);
+    opacity: 0;
     pointer-events: none;
+    transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  #kai-fab:hover {
-    transform: translateY(-3px) scale(1.06);
-    box-shadow: 0 18px 44px rgba(29, 78, 216, 0.6), 0 0 38px rgba(124, 58, 237, 0.58);
-  }
-  @keyframes kaiRing {
-    0% { transform: scale(0.92); opacity: 0.85; }
-    100% { transform: scale(1.4); opacity: 0; }
+  #kai-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
+  /* 2. Cụm nút nổi + Nhãn "AI Chatbox" nhỏ gọn bên dưới */
+  #kai-launcher-wrap {
+    position: fixed;
+    right: 24px;
+    bottom: 20px;
+    z-index: 99990;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  #kai-fab {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid rgba(191, 219, 254, 0.55);
+    background:
+      radial-gradient(circle at 30% 22%, rgba(56, 189, 248, 0.32), rgba(11, 31, 68, 0.94));
+    box-shadow:
+      0 12px 32px rgba(2, 6, 23, 0.48),
+      0 0 24px rgba(56, 189, 248, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  }
+  #kai-fab:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow:
+      0 18px 40px rgba(2, 6, 23, 0.56),
+      0 0 32px rgba(99, 102, 241, 0.42),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+
+  /* Vòng quỹ đạo xoay quanh Logo AI */
+  #kai-fab::before {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0%, rgba(56, 189, 248, 0.78) 22%, rgba(99, 102, 241, 0.65) 45%, transparent 65%);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+    animation: kaiSpin 4.2s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes kaiSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Logo ngôi sao AI ở tâm */
+  .kai-logo-svg {
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.65));
+    animation: kaiFloat 3.6s ease-in-out infinite;
+  }
+  .kai-star-main {
+    transform-origin: 12px 12px;
+    animation: kaiSparkle 3.2s ease-in-out infinite;
+  }
+  .kai-star-sub {
+    transform-origin: 19px 5px;
+    animation: kaiSparkle 2.4s ease-in-out infinite reverse;
+  }
+  @keyframes kaiFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.8px); }
+  }
+  @keyframes kaiSparkle {
+    0%, 100% { opacity: 0.92; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* Nhãn nhỏ "AI Chatbox" bên dưới nút AI */
+  .kai-label-pill {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(11, 22, 44, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(186, 230, 253, 0.3);
+    color: #f1f5f9;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35);
+    user-select: none;
+    cursor: pointer;
+    animation: kaiPillBob 3.6s ease-in-out infinite;
+  }
+  .kai-label-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.24) 50%, transparent 80%);
+    transform: translateX(-120%);
+    animation: kaiShimmer 3.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .kai-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    animation: kaiDotPulse 2s ease-in-out infinite;
+  }
+  @keyframes kaiPillBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes kaiShimmer {
+    0%, 60% { transform: translateX(-120%); }
+    100% { transform: translateX(120%); }
+  }
+  @keyframes kaiDotPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.8); }
+  }
+
+  /* 3. Cửa sổ Chatbox thanh lịch, kính mờ sâu */
   #kai-panel {
     position: fixed;
-    right: 22px;
-    bottom: 104px;
-    z-index: 99991;
-    width: min(440px, calc(100vw - 24px));
-    height: min(630px, calc(100dvh - 128px));
+    right: 24px;
+    bottom: 24px;
+    z-index: 99992;
+    width: min(440px, calc(100vw - 28px));
+    height: min(650px, calc(100dvh - 48px));
     border-radius: 24px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     color: #f8fafc;
     background:
-      radial-gradient(120% 80% at 10% 0%, rgba(56, 189, 248, 0.24), transparent 55%),
-      radial-gradient(100% 70% at 95% 10%, rgba(124, 58, 237, 0.24), transparent 55%),
-      var(--kai-glass);
-    backdrop-filter: blur(22px) saturate(1.55);
-    -webkit-backdrop-filter: blur(22px) saturate(1.55);
-    border: 1px solid var(--kai-border);
-    box-shadow: 0 28px 72px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      radial-gradient(95% 60% at 8% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+      radial-gradient(85% 55% at 96% 6%, rgba(99, 102, 241, 0.16), transparent 60%),
+      rgba(10, 18, 36, 0.86);
+    backdrop-filter: blur(28px) saturate(1.4);
+    -webkit-backdrop-filter: blur(28px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 32px 80px rgba(2, 6, 23, 0.72),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22);
     transform-origin: bottom right;
     opacity: 0;
-    transform: translateY(18px) scale(0.94);
+    transform: translateY(16px) scale(0.96);
     pointer-events: none;
-    transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
+    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   }
   #kai-panel.is-open {
     opacity: 1;
@@ -1432,72 +1334,132 @@ reel.addEventListener('click',e=>{
     pointer-events: auto;
   }
 
+  /* Header tối giản, sang trọng */
   .kai-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 14px;
-    background: linear-gradient(90deg, rgba(11, 31, 68, 0.9), rgba(37, 99, 235, 0.36), rgba(109, 40, 217, 0.36));
-    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--kai-line-soft);
+    background: rgba(255, 255, 255, 0.03);
   }
-  .kai-identity { display: flex; align-items: center; gap: 11px; }
-  .kai-3d-wrap {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    overflow: hidden;
-    background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.88));
-    border: 1px solid rgba(186, 230, 253, 0.35);
-    flex: none;
+  .kai-identity { display: flex; align-items: center; gap: 12px; }
+  .kai-avatar-box {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.28));
+    border: 1px solid rgba(191, 219, 254, 0.32);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
   }
-  .kai-title { font-weight: 700; font-size: 1.02rem; }
+  .kai-avatar-box svg { width: 22px; height: 22px; }
+  .kai-avatar-box.is-thinking svg { animation: kaiSpin 1.4s linear infinite; }
+  .kai-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: 0.01em;
+    color: #f8fafc;
+  }
   .kai-meta {
-    display: flex; align-items: center; gap: 6px;
-    font-size: 0.75rem; color: #bae6fd; margin-top: 2px;
-  }
-  .kai-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #34d399; box-shadow: 0 0 8px #34d399;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.74rem;
+    color: #94a3b8;
+    margin-top: 2px;
   }
   .kai-actions { display: flex; gap: 6px; }
   .kai-icon-btn {
-    width: 32px; height: 32px; border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff; font-size: 0.95rem; cursor: pointer;
-    transition: background 0.2s;
-  }
-  .kai-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
-
-  .kai-chips {
-    display: flex; gap: 6px; overflow-x: auto;
-    padding: 9px 12px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    scrollbar-width: none;
-  }
-  .kai-chips::-webkit-scrollbar { display: none; }
-  .kai-chip {
-    flex: none;
-    padding: 5px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    background: rgba(255, 255, 255, 0.08);
-    color: #e0f2fe;
-    font-size: 0.75rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    border: 1px solid var(--kai-line-soft);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-size: 0.95rem;
     cursor: pointer;
-    transition: background 0.18s, transform 0.18s;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
-  .kai-chip:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+  .kai-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.24);
+  }
 
+  /* Vùng tin nhắn */
   .kai-log {
-    flex: 1; overflow-y: auto; padding: 14px;
-    display: flex; flex-direction: column; gap: 11px;
-    scrollbar-width: thin; scrollbar-color: rgba(125, 211, 252, 0.4) transparent;
+    flex: 1;
+    overflow-y: auto;
+    padding: 18px 18px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
   }
+
+  /* Bộ câu hỏi gợi ý tối giản, thanh lịch */
+  .kai-welcome-title {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #94a3b8;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin: 4px 0 6px;
+  }
+  .kai-prompt-list {
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid var(--kai-line-soft);
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+  }
+  .kai-prompt-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--kai-line-soft);
+    background: transparent;
+    color: #e2e8f0;
+    font-size: 0.86rem;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, padding-left 0.18s ease, color 0.18s ease;
+  }
+  .kai-prompt-item:last-child { border-bottom: 0; }
+  .kai-prompt-item:hover {
+    background: rgba(56, 189, 248, 0.09);
+    padding-left: 18px;
+    color: #ffffff;
+  }
+  .kai-prompt-arrow {
+    color: #64748b;
+    font-size: 0.9rem;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  .kai-prompt-item:hover .kai-prompt-arrow {
+    transform: translateX(3px);
+    color: var(--kai-cyan);
+  }
+
+  /* Bong bóng tin nhắn */
   .kai-bubble {
-    max-width: 87%; padding: 10px 13px; border-radius: 16px;
-    font-size: 0.9rem; line-height: 1.56; white-space: pre-wrap;
-    animation: kaiPop 0.22s ease;
+    max-width: 86%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    white-space: pre-wrap;
+    animation: kaiPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   @keyframes kaiPop {
     from { opacity: 0; transform: translateY(6px); }
@@ -1505,75 +1467,139 @@ reel.addEventListener('click',e=>{
   }
   .kai-bubble.bot {
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(186, 230, 253, 0.22);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--kai-line-soft);
+    color: #f1f5f9;
     border-bottom-left-radius: 4px;
   }
   .kai-bubble.user {
     align-self: flex-end;
-    background: linear-gradient(135deg, var(--kai-blue), var(--kai-violet));
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
     border-bottom-right-radius: 4px;
-    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
   }
   .kai-tag {
-    display: inline-block; margin-top: 6px; padding: 2px 8px;
-    border-radius: 999px; font-size: 0.71rem;
-    color: #bae6fd; background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(125, 211, 252, 0.25);
+    display: inline-block;
+    margin-top: 7px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(125, 211, 252, 0.22);
   }
 
+  /* Thanh nhập tối giản */
   .kai-form {
-    display: flex; gap: 8px; padding: 11px 12px;
-    background: rgba(6, 13, 31, 0.68);
-    border-top: 1px solid rgba(148, 163, 184, 0.22);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--kai-line-soft);
+    background: rgba(5, 11, 24, 0.45);
   }
   .kai-form input {
-    flex: 1; padding: 10px 13px; border-radius: 13px;
-    border: 1px solid rgba(147, 197, 253, 0.35);
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--kai-line);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f8fafc;
+    font-size: 0.89rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .kai-form input:focus {
+    border-color: rgba(56, 189, 248, 0.6);
     background: rgba(255, 255, 255, 0.08);
-    color: #fff; font-size: 0.9rem; outline: none;
   }
-  .kai-form input::placeholder { color: rgba(226, 232, 240, 0.62); }
-  .kai-form button {
-    padding: 0 15px; border-radius: 13px; border: 0;
-    background: linear-gradient(135deg, var(--kai-cyan), var(--kai-blue));
-    color: #fff; font-weight: 700; cursor: pointer;
+  .kai-form input::placeholder { color: #94a3b8; }
+  .kai-send-btn {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 12px;
+    border: 0;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, opacity 0.18s ease;
   }
+  .kai-send-btn:hover { transform: scale(1.05); }
 
   @media (max-width: 540px) {
-    #kai-fab { right: 16px; bottom: 16px; width: 60px; height: 60px; }
-    #kai-panel { right: 10px; left: 10px; bottom: 86px; width: auto; height: min(74dvh, 560px); }
+    #kai-launcher-wrap { right: 16px; bottom: 14px; }
+    #kai-fab { width: 56px; height: 56px; }
+    #kai-panel {
+      right: 12px;
+      left: 12px;
+      bottom: 12px;
+      width: auto;
+      height: min(82dvh, 620px);
+    }
   }
 </style>
 
 <div id="klevic-ai-root">
-  <button id="kai-fab" type="button" aria-label="Mở Klevic AI">
-    <canvas id="kai-fab-3d" width="70" height="70"></canvas>
-  </button>
+  <!-- Nền Lens Blur -->
+  <div id="kai-backdrop" aria-hidden="true"></div>
 
-  <section id="kai-panel" aria-label="Klevic AI 3D Chatbox" aria-hidden="true">
+  <!-- Nút AI + Nhãn nhỏ AI Chatbox -->
+  <div id="kai-launcher-wrap">
+    <button id="kai-fab" type="button" aria-label="Mở AI Chatbox">
+      <svg class="kai-logo-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="kaiGrad" x1="0" y1="0" x2="24" y2="24">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#a78bfa"/>
+          </linearGradient>
+        </defs>
+        <path class="kai-star-main" d="M12 2.5C12.7 7.3 14.7 9.3 19.5 10C14.7 10.7 12.7 12.7 12 17.5C11.3 12.7 9.3 10.7 4.5 10C9.3 9.3 11.3 7.3 12 2.5Z" fill="url(#kaiGrad)"/>
+        <path class="kai-star-sub" d="M19 1.5C19.3 3.4 20.1 4.2 22 4.5C20.1 4.8 19.3 5.6 19 7.5C18.7 5.6 17.9 4.8 16 4.5C17.9 4.2 18.7 3.4 19 1.5Z" fill="#e0f2fe"/>
+        <circle cx="6.2" cy="18.2" r="1.4" fill="#c4b5fd" opacity="0.9"/>
+      </svg>
+    </button>
+    <div id="kai-pill-trigger" class="kai-label-pill">
+      <span class="kai-label-dot"></span>
+      <span>AI Chatbox</span>
+    </div>
+  </div>
+
+  <!-- Cửa sổ Chatbox -->
+  <section id="kai-panel" aria-label="Klevic AI Chatbox" aria-hidden="true">
     <div class="kai-top">
       <div class="kai-identity">
-        <div class="kai-3d-wrap">
-          <canvas id="kai-stage-3d" width="56" height="56"></canvas>
+        <div class="kai-avatar-box" id="kai-avatar-box">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5C12.7 7.3 14.7 9.3 19.5 10C14.7 10.7 12.7 12.7 12 17.5C11.3 12.7 9.3 10.7 4.5 10C9.3 9.3 11.3 7.3 12 2.5Z" fill="url(#kaiGrad)"/>
+          </svg>
         </div>
         <div>
-          <div class="kai-title">Klevic AI · 3D Core</div>
-          <div class="kai-meta"><span class="kai-dot"></span><span id="kai-state-text">Offline · 100 Q&amp;A sẵn sàng</span></div>
+          <div class="kai-title">Klevic AI</div>
+          <div class="kai-meta"><span class="kai-label-dot"></span><span id="kai-state-text">Trực tuyến · 100 Q&amp;A offline</span></div>
         </div>
       </div>
       <div class="kai-actions">
-        <button type="button" class="kai-icon-btn" id="kai-reset" title="Xóa hội thoại">↺</button>
+        <button type="button" class="kai-icon-btn" id="kai-reset" title="Làm mới hội thoại">↺</button>
         <button type="button" class="kai-icon-btn" id="kai-close" title="Đóng">&times;</button>
       </div>
     </div>
 
-    <div class="kai-chips" id="kai-chips"></div>
     <div class="kai-log" id="kai-log"></div>
 
     <form class="kai-form" id="kai-form">
-      <input id="kai-input" type="text" placeholder="Nhập từ khóa hoặc câu hỏi về Klevic..." autocomplete="off" />
-      <button type="submit">Gửi</button>
+      <input id="kai-input" type="text" placeholder="Hỏi về Klevic Corporation..." autocomplete="off" />
+      <button type="submit" class="kai-send-btn" aria-label="Gửi tin nhắn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
     </form>
   </section>
 </div>
@@ -1742,12 +1768,11 @@ reel.addEventListener('click',e=>{
   }));
 
   let lastGroup = "";
-  let aiMode = "idle";
 
   function searchFAQ(query) {
     const qTokens = tokenize(query);
     const qFold = fold(query);
-    const followUp = /(chi tiet|them|cu thể|cu the|vay con|nhu nao|tiep|more)/i.test(query);
+    const followUp = /(chi tiet|them|cu the|vay con|nhu nao|tiep|more)/i.test(query);
 
     let best = null;
     let bestScore = 0;
@@ -1771,114 +1796,26 @@ reel.addEventListener('click',e=>{
     return { group: `${best.group} · #${best.id}`, text: best.a };
   }
 
-  // 3D Wireframe Orb + Orbit + Particles (100% Offline)
-  function createOrb(canvas, scale = 1) {
-    const ctx = canvas.getContext("2d");
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const r = Math.min(cx, cy) * 0.65;
-
-    const pts = [];
-    const rings = 7, segs = 12;
-    for (let i = 0; i <= rings; i++) {
-      const phi = (i / rings) * Math.PI;
-      for (let j = 0; j < segs; j++) {
-        const theta = (j / segs) * Math.PI * 2;
-        pts.push([
-          Math.sin(phi) * Math.cos(theta),
-          Math.cos(phi),
-          Math.sin(phi) * Math.sin(theta)
-        ]);
-      }
-    }
-
-    const sparks = [0, 2.1, 4.2];
-    let angle = 0;
-
-    const draw = () => {
-      const speed = aiMode === "thinking" ? 0.09 : aiMode === "speaking" ? 0.052 : 0.022;
-      const pulse = aiMode === "speaking"
-        ? 1 + Math.sin(angle * 5) * 0.09
-        : aiMode === "thinking"
-          ? 1 + Math.cos(angle * 7) * 0.06
-          : 1;
-      angle += speed;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const glow = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.38);
-      glow.addColorStop(0, "rgba(56, 189, 248, 0.36)");
-      glow.addColorStop(0.62, "rgba(124, 58, 237, 0.18)");
-      glow.addColorStop(1, "rgba(15, 23, 42, 0)");
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
-      ctx.fill();
-
-      const cosY = Math.cos(angle), sinY = Math.sin(angle);
-      const cosX = Math.cos(angle * 0.65), sinX = Math.sin(angle * 0.65);
-
-      for (const [x0, y0, z0] of pts) {
-        const x1 = x0 * cosY - z0 * sinY;
-        const z1 = x0 * sinY + z0 * cosY;
-        const y2 = y0 * cosX - z1 * sinX;
-        const z2 = y0 * sinX + z1 * cosX;
-        const persp = 2.4 / (2.4 - z2);
-        const px = cx + x1 * r * pulse * persp;
-        const py = cy + y2 * r * pulse * persp;
-        const alpha = Math.max(0.18, (z2 + 1) * 0.45);
-        ctx.fillStyle = z2 > 0 ? `rgba(186, 230, 253, ${alpha})` : `rgba(167, 139, 250, ${alpha})`;
-        ctx.beginPath();
-        ctx.arc(px, py, Math.max(1.1, 1.8 * scale * persp), 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(angle * 0.45);
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.58)";
-      ctx.lineWidth = 1.2 * scale;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, r * 1.2, r * 0.42, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      sparks.forEach((off, i) => {
-        const t = angle * 1.8 + off;
-        const sx = Math.cos(t) * r * 1.2;
-        const sy = Math.sin(t) * r * 0.42;
-        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#c4b5fd";
-        ctx.beginPath();
-        ctx.arc(sx, sy, 2.2 * scale, 0, Math.PI * 2);
-        ctx.fill();
-      });
-      ctx.restore();
-
-      requestAnimationFrame(draw);
-    };
-    draw();
-  }
-
-  createOrb(document.getElementById("kai-fab-3d"), 0.86);
-  createOrb(document.getElementById("kai-stage-3d"), 0.74);
-
+  const backdrop = document.getElementById("kai-backdrop");
   const fab = document.getElementById("kai-fab");
+  const pillTrigger = document.getElementById("kai-pill-trigger");
   const panel = document.getElementById("kai-panel");
   const closeBtn = document.getElementById("kai-close");
   const resetBtn = document.getElementById("kai-reset");
-  const chipsEl = document.getElementById("kai-chips");
   const logEl = document.getElementById("kai-log");
   const form = document.getElementById("kai-form");
   const input = document.getElementById("kai-input");
   const stateText = document.getElementById("kai-state-text");
+  const avatarBox = document.getElementById("kai-avatar-box");
 
-  const quickPrompts = ["Klevic là gì?", "Klevic Vlogs", "Klevic Studio", "Klevic Media", "Klevic Product", "Báo giá", "Liên hệ"];
-  quickPrompts.forEach(label => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "kai-chip";
-    btn.textContent = label;
-    btn.onclick = () => sendQuery(label);
-    chipsEl.appendChild(btn);
-  });
+  const SUGGESTED_QUESTIONS = [
+    "Klevic Corporation là gì?",
+    "Klevic Vlogs làm nội dung gì?",
+    "Klevic Studio cung cấp dịch vụ gì?",
+    "Klevic Product có những dòng sản phẩm nào?",
+    "Quy trình đặt hàng hoặc hợp tác gồm mấy bước?",
+    "Bảng giá chính thức của Klevic ở đâu?"
+  ];
 
   function pushMsg(role, text, groupTag = "") {
     const div = document.createElement("div");
@@ -1894,42 +1831,62 @@ reel.addEventListener('click',e=>{
     logEl.scrollTop = logEl.scrollHeight;
   }
 
-  function resetChat() {
+  function renderWelcome() {
     logEl.innerHTML = "";
     lastGroup = "";
-    pushMsg("bot", "Chào bạn! Mình là Klevic AI (Offline 3D Core · 100 Q&A). Bạn muốn hỏi về nhánh nào của Klevic Corporation?");
+    pushMsg("bot", "Chào bạn. Mình là Klevic AI — trợ lý tra cứu chính thức của Klevic Corporation. Bạn có thể chọn câu hỏi gợi ý hoặc nhập từ khóa bất kỳ.");
+
+    const heading = document.createElement("div");
+    heading.className = "kai-welcome-title";
+    heading.textContent = "Câu hỏi thường gặp";
+    logEl.appendChild(heading);
+
+    const list = document.createElement("div");
+    list.className = "kai-prompt-list";
+    SUGGESTED_QUESTIONS.forEach(q => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "kai-prompt-item";
+      btn.innerHTML = `<span>${q}</span><span class="kai-prompt-arrow">→</span>`;
+      btn.addEventListener("click", () => sendQuery(q));
+      list.appendChild(btn);
+    });
+    logEl.appendChild(list);
+  }
+
+  function setOpen(open) {
+    panel.classList.toggle("is-open", open);
+    backdrop.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    if (open) {
+      setTimeout(() => input.focus(), 180);
+    }
   }
 
   function sendQuery(text) {
     const clean = text.trim();
     if (!clean) return;
     pushMsg("user", clean);
-    aiMode = "thinking";
-    stateText.textContent = "Đang khớp từ khóa 3D...";
+    avatarBox.classList.add("is-thinking");
+    stateText.textContent = "Đang tìm câu trả lời...";
 
     setTimeout(() => {
       const res = searchFAQ(clean);
-      aiMode = "speaking";
-      stateText.textContent = "Đang phản hồi...";
+      avatarBox.classList.remove("is-thinking");
+      stateText.textContent = "Trực tuyến · 100 Q&A offline";
       pushMsg("bot", res.text, res.group);
-      setTimeout(() => {
-        aiMode = "idle";
-        stateText.textContent = "Offline · 100 Q&A sẵn sàng";
-      }, 900);
-    }, 260);
+    }, 240);
   }
 
-  fab.addEventListener("click", () => {
-    const open = !panel.classList.contains("is-open");
-    panel.classList.toggle("is-open", open);
-    panel.setAttribute("aria-hidden", String(!open));
-    if (open) input.focus();
+  fab.addEventListener("click", () => setOpen(!panel.classList.contains("is-open")));
+  pillTrigger.addEventListener("click", () => setOpen(true));
+  closeBtn.addEventListener("click", () => setOpen(false));
+  backdrop.addEventListener("click", () => setOpen(false));
+  resetBtn.addEventListener("click", renderWelcome);
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && panel.classList.contains("is-open")) setOpen(false);
   });
-  closeBtn.addEventListener("click", () => {
-    panel.classList.remove("is-open");
-    panel.setAttribute("aria-hidden", "true");
-  });
-  resetBtn.addEventListener("click", resetChat);
 
   form.addEventListener("submit", e => {
     e.preventDefault();
@@ -1938,9 +1895,9 @@ reel.addEventListener('click',e=>{
     input.focus();
   });
 
-  resetChat();
+  renderWelcome();
 })();
 </script>
-<!-- ==================== END KLEVIC AI 3D OFFLINE ==================== -->
+<!-- ==================== END KLEVIC AI ELEGANT LENS-BLUR ==================== -->
 </body>
 </html>
