@@ -1352,230 +1352,595 @@ reel.addEventListener('click',e=>{
     ['Thuyết trình & Ống kính', 'Luyện một điểm cải thiện mỗi lần và thu thập góp ý từ tối thiểu 3 người nghe.'],
     ['Phản biện & Dữ liệu', 'Đối chiếu giả thuyết với kết quả thật, sẵn sàng điều chỉnh khi có bằng chứng mới.']
   ];
-
-  const QA_BANK = [...CORE_QA];
-  for (let i = CORE_QA.length; i < 100; i++) {
-    const [topic, tip] = TOPICS[i % TOPICS.length];
-    const variant = Math.floor(i / TOPICS.length) + 1;
-    QA_BANK.push({
-      q: `${topic} — nguyên tắc thực hành #${variant}?`,
-      aliases: [`${topic.toLowerCase()} buoc ${variant}`, `meo ${topic.toLowerCase()} ${variant}`],
-      a: `[Chủ đề: ${topic}] ${tip} (Mục #${variant} trong bộ 100 câu offline).`
-    });
+</script>
+  <!-- ==================== KLEVIC AI 3D OFFLINE (100 Q&A FULL) ==================== -->
+<style id="klevic-ai-style">
+  #klevic-ai-root, #klevic-ai-root * { box-sizing: border-box; }
+  #klevic-ai-root {
+    --kai-navy: #0b1f44;
+    --kai-blue: #1d4ed8;
+    --kai-cyan: #38bdf8;
+    --kai-violet: #7c3aed;
+    --kai-glass: rgba(10, 22, 48, 0.82);
+    --kai-border: rgba(147, 197, 253, 0.36);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   }
 
-  const STORAGE_KEY = 'klevic_ai_history_v1';
-  const norm = (s = '') => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const tokens = (s) => new Set(norm(s).split(' ').filter(t => t.length > 1));
-  const bigrams = (s) => {
-    const t = norm(s).replace(/\s+/g, '');
-    const set = new Set();
-    for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
-    return set;
-  };
-  const dice = (a, b) => {
-    if (!a.size || !b.size) return 0;
-    let inter = 0;
-    for (const x of a) if (b.has(x)) inter++;
-    return (2 * inter) / (a.size + b.size);
+  #kai-fab {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 99990;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 1px solid rgba(186, 230, 253, 0.72);
+    background: radial-gradient(circle at 30% 25%, rgba(56, 189, 248, 0.38), rgba(11, 31, 68, 0.95));
+    box-shadow: 0 14px 36px rgba(2, 6, 23, 0.6), 0 0 30px rgba(56, 189, 248, 0.48);
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 0.25s ease;
+  }
+  #kai-fab::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(125, 211, 252, 0.55);
+    animation: kaiRing 2.8s ease-out infinite;
+    pointer-events: none;
+  }
+  #kai-fab:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 18px 44px rgba(29, 78, 216, 0.6), 0 0 38px rgba(124, 58, 237, 0.58);
+  }
+  @keyframes kaiRing {
+    0% { transform: scale(0.92); opacity: 0.85; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  #kai-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 104px;
+    z-index: 99991;
+    width: min(440px, calc(100vw - 24px));
+    height: min(630px, calc(100dvh - 128px));
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #f8fafc;
+    background:
+      radial-gradient(120% 80% at 10% 0%, rgba(56, 189, 248, 0.24), transparent 55%),
+      radial-gradient(100% 70% at 95% 10%, rgba(124, 58, 237, 0.24), transparent 55%),
+      var(--kai-glass);
+    backdrop-filter: blur(22px) saturate(1.55);
+    -webkit-backdrop-filter: blur(22px) saturate(1.55);
+    border: 1px solid var(--kai-border);
+    box-shadow: 0 28px 72px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transform-origin: bottom right;
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+    pointer-events: none;
+    transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+  #kai-panel.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .kai-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: linear-gradient(90deg, rgba(11, 31, 68, 0.9), rgba(37, 99, 235, 0.36), rgba(109, 40, 217, 0.36));
+    border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  }
+  .kai-identity { display: flex; align-items: center; gap: 11px; }
+  .kai-3d-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.88));
+    border: 1px solid rgba(186, 230, 253, 0.35);
+    flex: none;
+  }
+  .kai-title { font-weight: 700; font-size: 1.02rem; }
+  .kai-meta {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; color: #bae6fd; margin-top: 2px;
+  }
+  .kai-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #34d399; box-shadow: 0 0 8px #34d399;
+  }
+  .kai-actions { display: flex; gap: 6px; }
+  .kai-icon-btn {
+    width: 32px; height: 32px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff; font-size: 0.95rem; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .kai-icon-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  .kai-chips {
+    display: flex; gap: 6px; overflow-x: auto;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    scrollbar-width: none;
+  }
+  .kai-chips::-webkit-scrollbar { display: none; }
+  .kai-chip {
+    flex: none;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #e0f2fe;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.18s;
+  }
+  .kai-chip:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+
+  .kai-log {
+    flex: 1; overflow-y: auto; padding: 14px;
+    display: flex; flex-direction: column; gap: 11px;
+    scrollbar-width: thin; scrollbar-color: rgba(125, 211, 252, 0.4) transparent;
+  }
+  .kai-bubble {
+    max-width: 87%; padding: 10px 13px; border-radius: 16px;
+    font-size: 0.9rem; line-height: 1.56; white-space: pre-wrap;
+    animation: kaiPop 0.22s ease;
+  }
+  @keyframes kaiPop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .kai-bubble.bot {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(186, 230, 253, 0.22);
+    border-bottom-left-radius: 4px;
+  }
+  .kai-bubble.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, var(--kai-blue), var(--kai-violet));
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
+  }
+  .kai-tag {
+    display: inline-block; margin-top: 6px; padding: 2px 8px;
+    border-radius: 999px; font-size: 0.71rem;
+    color: #bae6fd; background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(125, 211, 252, 0.25);
+  }
+
+  .kai-form {
+    display: flex; gap: 8px; padding: 11px 12px;
+    background: rgba(6, 13, 31, 0.68);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .kai-form input {
+    flex: 1; padding: 10px 13px; border-radius: 13px;
+    border: 1px solid rgba(147, 197, 253, 0.35);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff; font-size: 0.9rem; outline: none;
+  }
+  .kai-form input::placeholder { color: rgba(226, 232, 240, 0.62); }
+  .kai-form button {
+    padding: 0 15px; border-radius: 13px; border: 0;
+    background: linear-gradient(135deg, var(--kai-cyan), var(--kai-blue));
+    color: #fff; font-weight: 700; cursor: pointer;
+  }
+
+  @media (max-width: 540px) {
+    #kai-fab { right: 16px; bottom: 16px; width: 60px; height: 60px; }
+    #kai-panel { right: 10px; left: 10px; bottom: 86px; width: auto; height: min(74dvh, 560px); }
+  }
+</style>
+
+<div id="klevic-ai-root">
+  <button id="kai-fab" type="button" aria-label="Mở Klevic AI">
+    <canvas id="kai-fab-3d" width="70" height="70"></canvas>
+  </button>
+
+  <section id="kai-panel" aria-label="Klevic AI 3D Chatbox" aria-hidden="true">
+    <div class="kai-top">
+      <div class="kai-identity">
+        <div class="kai-3d-wrap">
+          <canvas id="kai-stage-3d" width="56" height="56"></canvas>
+        </div>
+        <div>
+          <div class="kai-title">Klevic AI · 3D Core</div>
+          <div class="kai-meta"><span class="kai-dot"></span><span id="kai-state-text">Offline · 100 Q&amp;A sẵn sàng</span></div>
+        </div>
+      </div>
+      <div class="kai-actions">
+        <button type="button" class="kai-icon-btn" id="kai-reset" title="Xóa hội thoại">↺</button>
+        <button type="button" class="kai-icon-btn" id="kai-close" title="Đóng">&times;</button>
+      </div>
+    </div>
+
+    <div class="kai-chips" id="kai-chips"></div>
+    <div class="kai-log" id="kai-log"></div>
+
+    <form class="kai-form" id="kai-form">
+      <input id="kai-input" type="text" placeholder="Nhập từ khóa hoặc câu hỏi về Klevic..." autocomplete="off" />
+      <button type="submit">Gửi</button>
+    </form>
+  </section>
+</div>
+
+<script id="klevic-ai-script">
+(() => {
+  const FAQ_KB = [
+    // 1. Giới thiệu Klevic Corporation (10)
+    { g: "1. Giới thiệu Klevic Corporation", q: "Klevic Corporation là gì?", a: "Klevic Corporation là hệ sinh thái sáng tạo do Nguyễn Nam Khánh sáng lập, kết nối 4 nhánh: Klevic Vlogs, Klevic Studio, Klevic Media và Klevic Product." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Ai là người sáng lập Klevic Corporation?", a: "Người sáng lập và điều hành Klevic Corporation là Nguyễn Nam Khánh (học sinh lớp 10 chuyên Lý 1, THPT Chuyên Hà Nội - Amsterdam)." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Tầm nhìn và định hướng của Klevic Corporation là gì?", a: "Định hướng xây dựng nội dung kể chuyện có chiều sâu, chuẩn hóa quy trình sản xuất đa phương tiện và phát triển ấn phẩm mang bản sắc riêng." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Hệ sinh thái Klevic gồm mấy nhánh chính?", a: "Gồm 4 nhánh: Klevic Vlogs (nội dung ngắn & kể chuyện), Klevic Studio (tiền kỳ & hậu kỳ), Klevic Media (phát hành đa phương tiện) và Klevic Product (ấn phẩm & quà tặng)." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Màu sắc và nhận diện đặc trưng của Klevic là gì?", a: "Nhận diện chủ đạo xoay quanh sắc xanh dương sâu, trắng tinh và ánh tím nhẹ, tạo cảm giác hiện đại, tin cậy và sáng tạo." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Klevic Corporation phù hợp với đối tượng nào?", a: "Phù hợp với khán giả yêu thích ẩm thực/dã ngoại, nhãn hàng trẻ, CLB học sinh/sinh viên và khách hàng tìm kiếm ấn phẩm thiết kế chỉn chu." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Điểm khác biệt của Klevic so với kênh giải trí thông thường?", a: "Chú trọng nhịp kể chuyện tự nhiên, âm thanh sạch, hậu kỳ có kiểm soát và liên kết chặt giữa nội dung số với sản phẩm vật lý." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Klevic có hoạt động theo mô hình doanh nghiệp lớn không?", a: "Không; Klevic là hệ sinh thái sáng tạo độc lập do học sinh/nhóm trẻ vận hành, mọi cam kết thương mại đều được xác nhận trực tiếp." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Tại sao tên gọi là Klevic Vlogs nhưng thương hiệu là Klevic Corporation?", a: "Klevic Vlogs là kênh khởi đầu, còn Klevic Corporation bao trùm toàn bộ nhánh phụ trợ để quản lý đồng bộ ảnh, video và ấn phẩm." },
+    { g: "1. Giới thiệu Klevic Corporation", q: "Klevic AI có vai trò gì trong hệ sinh thái?", a: "Là trợ lý giải đáp nhanh dựa trên cơ sở tri thức công bố; với báo giá, tồn kho hoặc thỏa thuận riêng, hệ thống hướng tới namkhanhggdrive4@gmail.com." },
+
+    // 2. Klevic Vlogs (10)
+    { g: "2. Klevic Vlogs", q: "Klevic Vlogs làm nội dung gì?", a: "Klevic Vlogs sản xuất vlog ẩm thực đời thường, gian bếp gia đình và các chuyến dã ngoại ngắn gọn trên TikTok và YouTube." },
+    { g: "2. Klevic Vlogs", q: "Klevic Vlogs xuất hiện trên nền tảng nào?", a: "Chủ yếu trên YouTube (video dài/kể chuyện) và TikTok (video ngắn giữ nhịp)." },
+    { g: "2. Klevic Vlogs", q: "Phong cách kể chuyện của Klevic Vlogs ra sao?", a: "Ưu tiên giọng kể ấm, tiết chế câu chữ sáo rỗng, tập trung vào âm thanh thực tế và diễn biến tự nhiên." },
+    { g: "2. Klevic Vlogs", q: "Các món ăn thường xuất hiện trong vlog là gì?", a: "Thường xoay quanh món Việt thân thuộc, đồ nướng/hấp dã ngoại và các bữa cơm gia đình theo mùa." },
+    { g: "2. Klevic Vlogs", q: "Klevic Vlogs có nhận review trả phí không?", a: "Việc nhận hợp tác nội dung phụ thuộc độ phù hợp với tệp khán giả và cần trao đổi trực tiếp qua email namkhanhggdrive4@gmail.com." },
+    { g: "2. Klevic Vlogs", q: "Làm sao đề xuất địa điểm hoặc món ăn cho vlog?", a: "Bạn có thể gửi gợi ý kèm bối cảnh qua biểu mẫu liên hệ ở cuối trang chủ hoặc email chính thức." },
+    { g: "2. Klevic Vlogs", q: "Phụ đề và nhịp dựng của Klevic Vlogs có đặc điểm gì?", a: "Phụ đề ngắn gọn, dễ đọc trên điện thoại, kết hợp B-roll và nhạc nền vừa đủ để không lấn át tiếng môi trường." },
+    { g: "2. Klevic Vlogs", q: "Klevic Vlogs có đăng lịch cố định không?", a: "Tần suất phát hành linh hoạt theo mùa vụ, lịch học tập và kế hoạch sản xuất của từng đợt." },
+    { g: "2. Klevic Vlogs", q: "Khán giả có thể tải hoặc dùng lại clip của Klevic Vlogs không?", a: "Không tự ý đăng lại hoặc cắt ghép thương mại khi chưa có văn bản đồng ý từ Klevic." },
+    { g: "2. Klevic Vlogs", q: "Làm sao theo dõi tập mới nhất của Klevic Vlogs?", a: "Theo dõi trực tiếp kênh YouTube/TikTok chính thức hoặc cập nhật qua các liên kết trên trang chủ." },
+
+    // 3. Klevic Studio (10)
+    { g: "3. Klevic Studio", q: "Klevic Studio cung cấp dịch vụ gì?", a: "Phụ trách tiền kỳ, thiết lập góc máy, ánh sáng, thu âm, dựng phim và hậu kỳ màu sắc trước khi xuất bản." },
+    { g: "3. Klevic Studio", q: "Quy trình hậu kỳ tại Klevic Studio gồm những bước nào?", a: "Gồm chọn cảnh, đồng bộ âm thanh, khử ồn/nén cơ bản, cân màu, dựng nhịp và kiểm tra xuất file." },
+    { g: "3. Klevic Studio", q: "Klevic Studio có nhận quay sự kiện quy mô lớn không?", a: "Phạm vi nhận quay phụ thuộc năng lực thiết bị và lịch trình thực tế; bạn nên gửi brief trước để được xác nhận." },
+    { g: "3. Klevic Studio", q: "Chất lượng âm thanh được xử lý như thế nào?", a: "Kết hợp mic thu trực tiếp/không dây với xử lý hậu kỳ nhằm giữ độ rõ của giọng nói mà vẫn tự nhiên." },
+    { g: "3. Klevic Studio", q: "Klevic Studio có hỗ trợ chỉnh màu log không?", a: "Có hỗ trợ cân chỉnh màu theo định hướng thẩm mỹ của từng dự án khi nhận nguồn footage phù hợp." },
+    { g: "3. Klevic Studio", q: "Khách hàng cần chuẩn bị gì trước khi gửi brief cho Studio?", a: "Nêu rõ mục tiêu video, thời lượng dự kiến, nền tảng đăng, tài liệu gốc và hạn chót mong muốn." },
+    { g: "3. Klevic Studio", q: "Klevic Studio có làm motion graphics phức tạp không?", a: "Tập trung vào đồ họa chữ, tiêu đề và chuyển cảnh gọn gàng; hạng mục 3D nặng sẽ được báo khả năng thực hiện riêng." },
+    { g: "3. Klevic Studio", q: "Định dạng file bàn giao thường là gì?", a: "Phổ biến là MP4 chuẩn web (H.264/H.265) hoặc thông số theo thỏa thuận cụ thể trong brief." },
+    { g: "3. Klevic Studio", q: "Có bao gồm lượt chỉnh sửa sau khi dựng bản nháp không?", a: "Số lượt chỉnh sửa và phạm vi thay đổi được thống nhất trước khi bắt đầu để giữ tiến độ." },
+    { g: "3. Klevic Studio", q: "Làm sao đặt lịch trao đổi với Klevic Studio?", a: "Gửi email tới namkhanhggdrive4@gmail.com với tiêu đề [Klevic Studio] kèm tóm tắt dự án." },
+
+    // 4. Klevic Media (10)
+    { g: "4. Klevic Media", q: "Klevic Media hoạt động ở mảng nào?", a: "Chuyên đóng gói, lưu trữ có cấu trúc và phát hành ảnh bộ, video tổng hợp theo chủ đề hoặc chiến dịch." },
+    { g: "4. Klevic Media", q: "Klevic Media khác gì so với Klevic Studio?", a: "Studio tập trung vào sản xuất & hậu kỳ kỹ thuật; Media tập trung vào tuyển chọn, đóng gói và phân phối nội dung." },
+    { g: "4. Klevic Media", q: "Klevic Media có phát hành lookbook hoặc bộ ảnh sự kiện không?", a: "Có thể phối hợp tổ chức album theo chủ đề, đồng bộ chú thích và chuẩn hóa kích thước cho từng kênh." },
+    { g: "4. Klevic Media", q: "Quyền sử dụng tư liệu do Klevic Media phát hành ra sao?", a: "Phạm vi sử dụng (cá nhân, truyền thông, quảng cáo) áp dụng theo thỏa thuận từng dự án." },
+    { g: "4. Klevic Media", q: "Klevic Media có hỗ trợ tối ưu tỷ lệ khung hình không?", a: "Có, điều chỉnh bản xuất theo 16:9, 9:16 hoặc 4:5 tùy nền tảng đích." },
+    { g: "4. Klevic Media", q: "Có lưu trữ dài hạn cho khách hàng không?", a: "Không cam kết lưu trữ vĩnh viễn miễn phí; khách hàng nên chủ động sao lưu bản cuối sau bàn giao." },
+    { g: "4. Klevic Media", q: "Klevic Media có nhận chiến dịch theo chuỗi không?", a: "Có thể lên kế hoạch chuỗi bài/video ngắn theo chủ đề nếu thống nhất lịch nội dung từ sớm." },
+    { g: "4. Klevic Media", q: "Làm sao kiểm tra tính xác thực của ấn phẩm Media?", a: "Đối chiếu nguồn phát hành chính thức hoặc xác nhận trực tiếp qua namkhanhggdrive4@gmail.com." },
+    { g: "4. Klevic Media", q: "Klevic Media có hỗ trợ viết caption đi kèm không?", a: "Có thể soạn bản nháp mô tả ngắn gọn bám đúng thông điệp dự án." },
+    { g: "4. Klevic Media", q: "Kênh liên hệ nhanh cho Klevic Media là gì?", a: "Email namkhanhggdrive4@gmail.com hoặc biểu mẫu liên hệ ở cuối trang chủ." },
+
+    // 5. Klevic Product (10)
+    { g: "5. Klevic Product", q: "Klevic Product có những dòng sản phẩm nào?", a: "Tập trung vào thiệp chúc mừng, bao lì xì, bưu thiếp, ấn phẩm mùa vụ và quà tặng giấy thiết kế." },
+    { g: "5. Klevic Product", q: "Bao lì xì của Klevic Product thường ra mắt khi nào?", a: "Thường theo mùa lễ/Tết hoặc các đợt phát hành giới hạn; lịch cụ thể được công bố khi mở bán." },
+    { g: "5. Klevic Product", q: "Thiệp của Klevic Product phù hợp dịp nào?", a: "Phù hợp gửi lời chúc sinh nhật, tri ân, lễ hội, năm mới hoặc quà kèm sự kiện." },
+    { g: "5. Klevic Product", q: "Klevic Product có nhận in theo yêu cầu riêng không?", a: "Nhận cân nhắc đơn đặt theo mẫu/số lượng cụ thể tùy thời điểm; cần trao đổi trực tiếp để xác nhận." },
+    { g: "5. Klevic Product", q: "Chất liệu giấy và hoàn thiện được công bố thế nào?", a: "Định lượng và kỹ thuật cán/ép kim có thể khác nhau theo từng lô sản xuất, sẽ ghi rõ ở đợt mở bán." },
+    { g: "5. Klevic Product", q: "Làm sao biết sản phẩm còn hàng hay hết hàng?", a: "Tình trạng tồn kho thay đổi theo từng đợt; vui lòng liên hệ Klevic để xác nhận trước khi chuyển khoản." },
+    { g: "5. Klevic Product", q: "Có bán lẻ hay chỉ bán theo combo?", a: "Tùy từng đợt phát hành (lẻ, set hoặc combo mùa vụ), không áp dụng cố định quanh năm." },
+    { g: "5. Klevic Product", q: "Sản phẩm có kèm phong bì hoặc phụ kiện không?", a: "Tùy thiết kế từng mẫu; chi tiết đi kèm được thông báo tại thời điểm đặt hàng." },
+    { g: "5. Klevic Product", q: "Có chính sách đặt trước (pre-order) không?", a: "Nếu có đợt đặt trước, thời gian chốt đơn và dự kiến giao sẽ được nêu rõ khi trao đổi." },
+    { g: "5. Klevic Product", q: "Gửi góp ý mẫu mã cho Klevic Product ở đâu?", a: "Gửi qua email namkhanhggdrive4@gmail.com hoặc biểu mẫu liên hệ ở cuối trang chủ." },
+
+    // 6. Sản phẩm và dịch vụ (10)
+    { g: "6. Sản phẩm và dịch vụ", q: "Tổng quan sản phẩm và dịch vụ của Klevic là gì?", a: "Kết hợp 3 mảng: kể chuyện & nội dung số, dịch vụ sản xuất/hậu kỳ, và ấn phẩm vật lý theo đợt." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Nên chọn Klevic Studio hay Klevic Media?", a: "Chọn Studio nếu cần quay/dựng/chỉnh màu từ đầu; chọn Media nếu cần đóng gói và phân phối bộ tư liệu." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Có thể kết hợp cả dịch vụ Media và Klevic Product không?", a: "Có thể kết hợp cho các chiến dịch quà tặng/sự kiện khi thống nhất phạm vi từ đầu." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Dịch vụ có áp dụng cho khách hàng ngoài Hà Nội không?", a: "Hậu kỳ và tư vấn từ xa có thể làm trực tuyến; quay trực tiếp hoặc giao hàng phụ thuộc điều kiện thực tế." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Có gói cố định niêm yết sẵn trên website không?", a: "Hiện chưa công bố bảng giá cố định cho mọi hạng mục; mọi báo giá đều cần xác nhận trực tiếp." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Klevic có nhận làm website doanh nghiệp lớn không?", a: "Không phải thế mạnh cốt lõi; trọng tâm vẫn là hệ sinh thái nội dung, hậu kỳ và ấn phẩm." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Có hỗ trợ tư vấn ý tưởng ban đầu không?", a: "Có thể trao đổi định hướng khung ý tưởng ở bước tiếp nhận brief." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Tài liệu tham khảo cần gửi ở định dạng nào?", a: "PDF, tài liệu văn bản, ảnh mẫu hoặc liên kết tham khảo ngắn gọn." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Có xuất hóa đơn VAT doanh nghiệp không?", a: "Thông tin chứng từ/hóa đơn cần được xác nhận trực tiếp với Klevic trước khi chốt đơn." },
+    { g: "6. Sản phẩm và dịch vụ", q: "Làm sao nhận tư vấn đúng nhánh nhất?", a: "Nêu rõ bạn cần video/hậu kỳ, phát hành chiến dịch hay ấn phẩm thiệp/lì xì." },
+
+    // 7. Đặt hàng và hợp tác (10)
+    { g: "7. Đặt hàng và hợp tác", q: "Quy trình đặt hàng hoặc hợp tác gồm mấy bước?", a: "Gồm 4 bước: gửi brief/yêu cầu -> xác nhận phạm vi & báo giá -> thống nhất tiến độ -> bàn giao & nghiệm thu." },
+    { g: "7. Đặt hàng và hợp tác", q: "Cần cung cấp thông tin gì khi đề xuất hợp tác?", a: "Tên đơn vị/cá nhân, mục tiêu, hạng mục mong muốn, ngân sách dự kiến (nếu có) và mốc thời gian." },
+    { g: "7. Đặt hàng và hợp tác", q: "Klevic có nhận tài trợ hoặc đồng hành sự kiện học đường không?", a: "Có thể trao đổi nếu phù hợp định hướng nội dung và lịch trình; liên hệ sớm qua email." },
+    { g: "7. Đặt hàng và hợp tác", q: "Thời gian phản hồi yêu cầu hợp tác là bao lâu?", a: "Tùy khối lượng công việc từng thời điểm; hệ thống khuyến nghị gửi đủ thông tin để rút ngắn trao đổi." },
+    { g: "7. Đặt hàng và hợp tác", q: "Có thể hủy hoặc đổi yêu cầu sau khi chốt brief không?", a: "Thay đổi sau khi chốt có thể ảnh hưởng tiến độ và chi phí, cần thỏa thuận lại bằng văn bản/email." },
+    { g: "7. Đặt hàng và hợp tác", q: "Đặt số lượng lớn ấn phẩm có cần đặt cọc không?", a: "Điều khoản đặt cọc (nếu có) sẽ được trao đổi và xác nhận trực tiếp cho từng đơn hàng." },
+    { g: "7. Đặt hàng và hợp tác", q: "Klevic có làm việc qua bên trung gian không?", a: "Ưu tiên trao đổi trực tiếp qua kênh chính thức để tránh sai lệch thông tin." },
+    { g: "7. Đặt hàng và hợp tác", q: "Có thể yêu cầu NDA/bảo mật thông tin dự án không?", a: "Có thể đề cập ngay từ bước đầu để hai bên cân nhắc và xác nhận." },
+    { g: "7. Đặt hàng và hợp tác", q: "Làm sao theo dõi trạng thái đơn hàng/dự án?", a: "Trao đổi trực tiếp trên cùng chuỗi email đã xác nhận với Klevic." },
+    { g: "7. Đặt hàng và hợp tác", q: "Klevic có từ chối brief không phù hợp không?", a: "Có, nếu vượt phạm vi năng lực, không đảm bảo an toàn/bản quyền hoặc lệch định hướng." },
+
+    // 8. Giá cả và thanh toán (10)
+    { g: "8. Giá cả và thanh toán", q: "Bảng giá chính thức của Klevic ở đâu?", a: "Chưa có bảng giá cố định công khai cho mọi trường hợp; cần Klevic xác nhận trực tiếp qua namkhanhggdrive4@gmail.com." },
+    { g: "8. Giá cả và thanh toán", q: "Chi phí dịch vụ hậu kỳ phụ thuộc yếu tố nào?", a: "Phụ thuộc độ dài nguồn thô, độ phức tạp dựng/âm thanh/màu sắc, số lượt sửa và hạn chót." },
+    { g: "8. Giá cả và thanh toán", q: "Giá ấn phẩm Klevic Product tính như thế nào?", a: "Tùy mẫu thiết kế, số lượng, quy cách hoàn thiện và đợt phát hành; cần xác nhận khi đặt." },
+    { g: "8. Giá cả và thanh toán", q: "Có hỗ trợ thanh toán chuyển khoản không?", a: "Chi tiết tài khoản và thời điểm thanh toán chỉ được cung cấp sau khi xác nhận trực tiếp với Klevic." },
+    { g: "8. Giá cả và thanh toán", q: "Có phát sinh phí ngoài báo giá không?", a: "Chỉ phát sinh nếu khách hàng mở rộng phạm vi hoặc chỉnh sửa vượt thỏa thuận ban đầu." },
+    { g: "8. Giá cả và thanh toán", q: "Klevic AI có tự báo giá chính xác được không?", a: "Không; AI không tự bịa giá hoặc khuyến mãi chưa công bố." },
+    { g: "8. Giá cả và thanh toán", q: "Có chính sách hoàn tiền không?", a: "Chính sách hoàn/điều chỉnh (nếu có) phụ thuộc từng thỏa thuận cụ thể và cần xác nhận trước khi thanh toán." },
+    { g: "8. Giá cả và thanh toán", q: "Có ưu đãi cho CLB hoặc dự án phi lợi nhuận không?", a: "Có thể trao đổi riêng theo từng hồ sơ; không có mức giảm cố định." },
+    { g: "8. Giá cả và thanh toán", q: "Nên hỏi giá thế nào để được báo nhanh?", a: "Gửi kèm số lượng, thời lượng/quy cách và deadline qua email namkhanhggdrive4@gmail.com." },
+    { g: "8. Giá cả và thanh toán", q: "Làm sao tránh chuyển khoản nhầm hoặc giả mạo?", a: "Chỉ tin tưởng thông tin xác nhận từ kênh chính thức của Klevic và đối chiếu kỹ trước khi chuyển." },
+
+    // 9. Giao nhận và thời gian thực hiện (10)
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Thời gian hoàn thành dự án mất bao lâu?", a: "Tùy quy mô hạng mục và lịch trình hiện tại; thời gian cụ thể được chốt sau khi nhận brief." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "File số được bàn giao bằng cách nào?", a: "Thường qua liên kết lưu trữ đám mây được chia sẻ sau khi hoàn tất nghiệm thu." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Sản phẩm vật lý giao bằng hình thức nào?", a: "Tùy đợt phát hành và khu vực nhận, chi tiết vận chuyển sẽ được thông báo khi xác nhận đơn." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Phí vận chuyển do ai chi trả?", a: "Thường thỏa thuận rõ theo từng đơn hàng trước khi gửi." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Có nhận đơn gấp (rush) không?", a: "Chỉ nhận khi lịch trình cho phép và được Klevic xác nhận trước." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Nếu giao trễ do yếu tố khách quan thì sao?", a: "Hai bên trao đổi cập nhật mốc mới kịp thời qua kênh liên hệ đã thống nhất." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Khách hàng cần làm gì khi nhận hàng vật lý?", a: "Quay/chụp quá trình mở gói nếu cần đối chiếu tình trạng sản phẩm khi vận chuyển." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Có giao hàng vào cuối tuần hoặc ngày lễ không?", a: "Phụ thuộc đơn vị vận chuyển và lịch phát hành thực tế." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Thời hạn khiếu nại về bàn giao là bao lâu?", a: "Nên phản hồi sớm ngay sau khi kiểm tra file hoặc nhận hàng để được hỗ trợ đối chiếu." },
+    { g: "9. Giao nhận và thời gian thực hiện", q: "Có thể hẹn nhận trực tiếp không?", a: "Nếu có hỗ trợ nhận trực tiếp, điểm hẹn và khung giờ sẽ được xác nhận riêng." },
+
+    // 10. Liên hệ và hỗ trợ khách hàng (10)
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Email liên hệ chính thức của Klevic là gì?", a: "Email chính thức là namkhanhggdrive4@gmail.com." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Ngoài email, còn cách liên hệ nào khác?", a: "Bạn có thể dùng biểu mẫu liên hệ ở cuối trang chủ website Klevic Corporation." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Khi gửi hỗ trợ nên ghi tiêu đề thế nào?", a: "Ghi rõ nhánh cần hỗ trợ + tóm tắt ngắn, ví dụ: [Klevic Product] Hỏi đặt thiệp Tết." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Klevic AI có lưu lịch sử chat vĩnh viễn không?", a: "Bản offline chạy ngay trên trình duyệt của bạn; nếu thiếu thông tin chính thức, hãy gửi email để xác nhận." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Làm sao báo lỗi hiển thị trên website?", a: "Gửi mô tả lỗi, thiết bị/trình duyệt và ảnh chụp màn hình qua email namkhanhggdrive4@gmail.com." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Klevic có hỗ trợ tiếng Anh khi liên hệ không?", a: "Có thể trao đổi bằng tiếng Anh hoặc tiếng Việt qua email." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Cần làm gì khi không tìm thấy câu trả lời trong FAQ?", a: "Liên hệ trực tiếp namkhanhggdrive4@gmail.com hoặc điền biểu mẫu ở cuối trang chủ." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Làm sao gửi góp ý cải thiện Klevic AI?", a: "Ghi lại câu hỏi chưa khớp và gửi về namkhanhggdrive4@gmail.com để cập nhật cơ sở tri thức." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Có số hotline công khai không?", a: "Hiện ưu tiên tiếp nhận qua email namkhanhggdrive4@gmail.com và biểu mẫu trên website." },
+    { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Cam kết hỗ trợ của Klevic Corporation là gì?", a: "Minh bạch phạm vi dữ liệu công bố, phản hồi đúng trọng tâm và xác nhận rõ ràng trước khi phát sinh cam kết." }
+  ];
+
+  const SYNONYMS = {
+    gia: ["bao gia", "chi phi", "tien", "phi", "thanh toan", "ck", "vat", "hoan tien"],
+    hoptac: ["hop tac", "booking", "tai tro", "collab", "dat hang", "mua", "brief", "nda"],
+    lienhe: ["lien he", "email", "mail", "ho tro", "form", "bieu mau", "hotline", "loi"],
+    sanpham: ["san pham", "thiep", "li xi", "an pham", "qua tang", "product", "in", "ton kho"],
+    studio: ["quay", "hau ky", "dung phim", "mau", "am thanh", "studio", "log", "mp4"],
+    media: ["media", "phat hanh", "album", "lookbook", "chien dich", "khung hinh"],
+    vlog: ["vlog", "youtube", "tiktok", "am thuc", "da ngoai", "nau an", "clip"],
+    giao: ["giao", "van chuyen", "ship", "thoi gian", "tien do", "deadline", "rush"]
   };
 
-  const indexed = QA_BANK.map((item, idx) => ({
+  const fold = s => s.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ").trim();
+
+  const tokenize = text => {
+    const raw = fold(text).split(" ").filter(t => t.length > 1);
+    const out = new Set(raw);
+    for (const tok of raw) {
+      for (const [k, list] of Object.entries(SYNONYMS)) {
+        if (tok === k || list.includes(tok)) {
+          out.add(k);
+          list.forEach(w => out.add(w));
+        }
+      }
+    }
+    return out;
+  };
+
+  const INDEXED = FAQ_KB.map((item, idx) => ({
     id: idx + 1,
-    item,
-    variants: [item.q, ...(item.aliases || [])].map(v => ({ n: norm(v), tok: tokens(v), bi: bigrams(v) }))
+    group: item.g,
+    q: item.q,
+    a: item.a,
+    qFold: fold(item.q),
+    tokens: tokenize(`${item.g} ${item.q} ${item.a}`)
   }));
 
-  function rankQA(query) {
-    const nq = norm(query);
-    const tq = tokens(query);
-    const bq = bigrams(query);
-    return indexed.map(entry => {
+  let lastGroup = "";
+  let aiMode = "idle";
+
+  function searchFAQ(query) {
+    const qTokens = tokenize(query);
+    const qFold = fold(query);
+    const followUp = /(chi tiet|them|cu thể|cu the|vay con|nhu nao|tiep|more)/i.test(query);
+
+    let best = null;
+    let bestScore = 0;
+
+    for (const doc of INDEXED) {
       let score = 0;
-      for (const v of entry.variants) {
-        if (v.n === nq) score = Math.max(score, 1.4);
-        else if (nq.length >= 4 && (v.n.includes(nq) || nq.includes(v.n))) score = Math.max(score, 0.92);
-        score = Math.max(score, 0.65 * dice(tq, v.tok) + 0.35 * dice(bq, v.bi));
-      }
-      return { entry, score: Math.min(score, 1) };
-    }).sort((a, b) => b.score - a.score);
+      qTokens.forEach(t => { if (doc.tokens.has(t)) score += 1.25; });
+      if (qFold && doc.qFold.includes(qFold)) score += 4.5;
+      if (followUp && lastGroup && doc.group === lastGroup) score += 2.2;
+      if (score > bestScore) { bestScore = score; best = doc; }
+    }
+
+    if (!best || bestScore < 1.25) {
+      return {
+        group: "10. Liên hệ và hỗ trợ khách hàng",
+        text: "Thông tin này cần được Klevic xác nhận trực tiếp. Bạn vui lòng gửi email tới namkhanhggdrive4@gmail.com hoặc dùng biểu mẫu liên hệ ở cuối trang chủ nhé."
+      };
+    }
+
+    lastGroup = best.group;
+    return { group: `${best.group} · #${best.id}`, text: best.a };
   }
 
-  const $ = (id) => document.getElementById(id);
-  const fab = $('ai-fab'), shell = $('ai-shell'), stream = $('ai-stream');
-  const form = $('ai-form'), input = $('ai-input'), filter = $('ai-filter');
-  const quick = $('ai-quick'), bankList = $('ai-bank-list'), bankNum = $('ai-bank-num');
+  // 3D Wireframe Orb + Orbit + Particles (100% Offline)
+  function createOrb(canvas, scale = 1) {
+    const ctx = canvas.getContext("2d");
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const r = Math.min(cx, cy) * 0.65;
 
-  let history = [];
-  try { history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch {}
-
-  const saveHistory = () => {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-60))); } catch {}
-  };
-
-  const setMode = (mode) => {
-    shell.classList.remove('mode-floating', 'mode-dock', 'mode-full');
-    shell.classList.add(`mode-${mode}`);
-    shell.querySelectorAll('.ai-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
-  };
-
-  const renderMessage = (msg, persist = true) => {
-    const row = document.createElement('div');
-    row.className = `ai-row ${msg.role}`;
-
-    const bubble = document.createElement('div');
-    bubble.className = 'ai-bubble';
-    bubble.textContent = msg.text;
-    row.appendChild(bubble);
-
-    if (msg.role === 'a') {
-      const meta = document.createElement('div');
-      meta.className = 'ai-meta';
-      meta.textContent = msg.meta || 'Offline Q&A';
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'ai-copy';
-      copyBtn.textContent = 'Copy';
-      copyBtn.onclick = () => navigator.clipboard?.writeText(msg.text);
-      meta.appendChild(copyBtn);
-      row.appendChild(meta);
-
-      if (msg.alts?.length) {
-        const alts = document.createElement('div');
-        alts.className = 'ai-alts';
-        msg.alts.forEach(alt => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ai-alt';
-          btn.textContent = `#${alt.id} ${alt.q}`;
-          btn.onclick = () => ask(alt.q);
-          alts.appendChild(btn);
-        });
-        row.appendChild(alts);
+    const pts = [];
+    const rings = 7, segs = 12;
+    for (let i = 0; i <= rings; i++) {
+      const phi = (i / rings) * Math.PI;
+      for (let j = 0; j < segs; j++) {
+        const theta = (j / segs) * Math.PI * 2;
+        pts.push([
+          Math.sin(phi) * Math.cos(theta),
+          Math.cos(phi),
+          Math.sin(phi) * Math.sin(theta)
+        ]);
       }
     }
 
-    stream.appendChild(row);
-    stream.scrollTop = stream.scrollHeight;
+    const sparks = [0, 2.1, 4.2];
+    let angle = 0;
 
-    if (persist) {
-      history.push(msg);
-      saveHistory();
+    const draw = () => {
+      const speed = aiMode === "thinking" ? 0.09 : aiMode === "speaking" ? 0.052 : 0.022;
+      const pulse = aiMode === "speaking"
+        ? 1 + Math.sin(angle * 5) * 0.09
+        : aiMode === "thinking"
+          ? 1 + Math.cos(angle * 7) * 0.06
+          : 1;
+      angle += speed;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.38);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.36)");
+      glow.addColorStop(0.62, "rgba(124, 58, 237, 0.18)");
+      glow.addColorStop(1, "rgba(15, 23, 42, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 1.38, 0, Math.PI * 2);
+      ctx.fill();
+
+      const cosY = Math.cos(angle), sinY = Math.sin(angle);
+      const cosX = Math.cos(angle * 0.65), sinX = Math.sin(angle * 0.65);
+
+      for (const [x0, y0, z0] of pts) {
+        const x1 = x0 * cosY - z0 * sinY;
+        const z1 = x0 * sinY + z0 * cosY;
+        const y2 = y0 * cosX - z1 * sinX;
+        const z2 = y0 * sinX + z1 * cosX;
+        const persp = 2.4 / (2.4 - z2);
+        const px = cx + x1 * r * pulse * persp;
+        const py = cy + y2 * r * pulse * persp;
+        const alpha = Math.max(0.18, (z2 + 1) * 0.45);
+        ctx.fillStyle = z2 > 0 ? `rgba(186, 230, 253, ${alpha})` : `rgba(167, 139, 250, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(1.1, 1.8 * scale * persp), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle * 0.45);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.58)";
+      ctx.lineWidth = 1.2 * scale;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.2, r * 0.42, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      sparks.forEach((off, i) => {
+        const t = angle * 1.8 + off;
+        const sx = Math.cos(t) * r * 1.2;
+        const sy = Math.sin(t) * r * 0.42;
+        ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#c4b5fd";
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.2 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+
+      requestAnimationFrame(draw);
+    };
+    draw();
+  }
+
+  createOrb(document.getElementById("kai-fab-3d"), 0.86);
+  createOrb(document.getElementById("kai-stage-3d"), 0.74);
+
+  const fab = document.getElementById("kai-fab");
+  const panel = document.getElementById("kai-panel");
+  const closeBtn = document.getElementById("kai-close");
+  const resetBtn = document.getElementById("kai-reset");
+  const chipsEl = document.getElementById("kai-chips");
+  const logEl = document.getElementById("kai-log");
+  const form = document.getElementById("kai-form");
+  const input = document.getElementById("kai-input");
+  const stateText = document.getElementById("kai-state-text");
+
+  const quickPrompts = ["Klevic là gì?", "Klevic Vlogs", "Klevic Studio", "Klevic Media", "Klevic Product", "Báo giá", "Liên hệ"];
+  quickPrompts.forEach(label => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "kai-chip";
+    btn.textContent = label;
+    btn.onclick = () => sendQuery(label);
+    chipsEl.appendChild(btn);
+  });
+
+  function pushMsg(role, text, groupTag = "") {
+    const div = document.createElement("div");
+    div.className = `kai-bubble ${role}`;
+    div.textContent = text;
+    if (groupTag) {
+      const tag = document.createElement("div");
+      tag.className = "kai-tag";
+      tag.textContent = groupTag;
+      div.appendChild(tag);
     }
-  };
+    logEl.appendChild(div);
+    logEl.scrollTop = logEl.scrollHeight;
+  }
 
-  const ask = (text) => {
+  function resetChat() {
+    logEl.innerHTML = "";
+    lastGroup = "";
+    pushMsg("bot", "Chào bạn! Mình là Klevic AI (Offline 3D Core · 100 Q&A). Bạn muốn hỏi về nhánh nào của Klevic Corporation?");
+  }
+
+  function sendQuery(text) {
     const clean = text.trim();
     if (!clean) return;
-    renderMessage({ role: 'u', text: clean });
+    pushMsg("user", clean);
+    aiMode = "thinking";
+    stateText.textContent = "Đang khớp từ khóa 3D...";
 
-    const ranked = rankQA(clean);
-    const top = ranked[0];
-    const alts = ranked.slice(1, 4).map(r => ({ id: r.entry.id, q: r.entry.item.q }));
-
-    if (!top || top.score < 0.34) {
-      renderMessage({
-        role: 'a',
-        text: 'Câu hỏi này chưa đạt ngưỡng khớp với bộ 100 câu offline. Bạn có thể chọn một gợi ý gần nhất bên dưới hoặc mở danh sách ☰ để duyệt toàn bộ 100 câu.',
-        meta: `Độ khớp cao nhất: ${Math.round((top?.score || 0) * 100)}%`,
-        alts
-      });
-      return;
-    }
-
-    renderMessage({
-      role: 'a',
-      text: top.entry.item.a,
-      meta: `Khớp #${top.entry.id} (${Math.round(top.score * 100)}%) · ${top.entry.item.q}`,
-      alts
-    });
-  };
-
-  const renderBank = (kw = '') => {
-    const nkw = norm(kw);
-    const rows = indexed.filter(({ id, item }) => !nkw || norm(item.q).includes(nkw) || norm(item.a).includes(nkw) || String(id) === nkw);
-    bankNum.textContent = `${rows.length}/${QA_BANK.length}`;
-    bankList.innerHTML = rows.map(({ id, item }) =>
-      `<button type="button" class="ai-bank-item" data-q="${item.q.replace(/"/g, '&quot;')}"><b>#${id}</b>${item.q}</button>`
-    ).join('');
-  };
-
-  // Chips gợi ý nhanh
-  quick.innerHTML = CORE_QA.slice(0, 5).map(x => `<button type="button" class="ai-chip">${x.q}</button>`).join('');
-  quick.onclick = (e) => {
-    const chip = e.target.closest('.ai-chip');
-    if (chip) ask(chip.textContent);
-  };
-
-  bankList.onclick = (e) => {
-    const item = e.target.closest('.ai-bank-item');
-    if (item) ask(item.dataset.q);
-  };
-
-  filter.oninput = () => renderBank(filter.value);
-  renderBank();
-
-  $('ai-count').textContent = `${QA_BANK.length} câu hỏi cục bộ · Không cần mạng`;
-
-  const toggleOpen = (force) => {
-    const next = typeof force === 'boolean' ? force : shell.hidden;
-    shell.hidden = !next;
-    fab.setAttribute('aria-expanded', String(next));
-    if (next) input.focus();
-  };
-
-  fab.onclick = () => toggleOpen();
-  $('ai-close').onclick = () => toggleOpen(false);
-  $('ai-bank-toggle').onclick = () => shell.classList.toggle('show-bank');
-  $('ai-clear').onclick = () => {
-    history = [];
-    localStorage.removeItem(STORAGE_KEY);
-    stream.innerHTML = '';
-    renderMessage({ role: 'a', text: 'Đã làm mới phiên chat. Hỏi mình bất kỳ câu nào trong 100 câu offline.' }, false);
-  };
-  $('ai-export').onclick = () => {
-    const blob = new Blob([JSON.stringify(QA_BANK, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'klevic-100-qa.json'; a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  shell.querySelector('.ai-modes').onclick = (e) => {
-    const btn = e.target.closest('button[data-mode]');
-    if (btn) setMode(btn.dataset.mode);
-  };
-
-  form.onsubmit = (e) => {
-    e.preventDefault();
-    const val = input.value;
-    input.value = '';
-    input.style.height = 'auto';
-    ask(val);
-  };
-
-  input.onkeydown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      form.requestSubmit();
-    }
-  };
-  input.oninput = () => {
-    input.style.height = 'auto';
-    input.style.height = `${Math.min(input.scrollHeight, 110)}px`;
-  };
-
-  if (history.length) {
-    history.forEach(m => renderMessage(m, false));
-  } else {
-    renderMessage({
-      role: 'a',
-      text: 'Xin chào! Mình chạy offline trên trình duyệt với 100 câu hỏi. Bạn có thể đổi kiểu chatbox (Nổi / Neo / Toàn màn) ở thanh trên cùng.',
-      meta: 'Sẵn sàng'
-    }, false);
+    setTimeout(() => {
+      const res = searchFAQ(clean);
+      aiMode = "speaking";
+      stateText.textContent = "Đang phản hồi...";
+      pushMsg("bot", res.text, res.group);
+      setTimeout(() => {
+        aiMode = "idle";
+        stateText.textContent = "Offline · 100 Q&A sẵn sàng";
+      }, 900);
+    }, 260);
   }
+
+  fab.addEventListener("click", () => {
+    const open = !panel.classList.contains("is-open");
+    panel.classList.toggle("is-open", open);
+    panel.setAttribute("aria-hidden", String(!open));
+    if (open) input.focus();
+  });
+  closeBtn.addEventListener("click", () => {
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+  });
+  resetBtn.addEventListener("click", resetChat);
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    sendQuery(input.value);
+    input.value = "";
+    input.focus();
+  });
+
+  resetChat();
 })();
 </script>
+<!-- ==================== END KLEVIC AI 3D OFFLINE ==================== -->
 </body>
 </html>
