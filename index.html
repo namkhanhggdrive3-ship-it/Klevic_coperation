@@ -1138,20 +1138,21 @@ reel.addEventListener('click',e=>{
 });
 })();
 </script>
-<!-- ==================== KLEVIC AI GLASS-BLUR DOCKABLE (100 Q&A OFFLINE) ==================== -->
+<!-- ==================== KLEVIC AI TRUE-GLASS (100 Q&A OFFLINE) ==================== -->
 <style id="klevic-ai-style">
   #klevic-ai-root, #klevic-ai-root * { box-sizing: border-box; }
   #klevic-ai-root {
     --kai-blue: #2563eb;
     --kai-cyan: #38bdf8;
     --kai-violet: #6366f1;
-    --kai-glass-bg: rgba(10, 19, 40, 0.56);
-    --kai-border: rgba(255, 255, 255, 0.2);
-    --kai-border-soft: rgba(255, 255, 255, 0.12);
+    --kai-glass-light: rgba(255, 255, 255, 0.14);
+    --kai-glass-tint: rgba(11, 27, 58, 0.28);
+    --kai-edge: rgba(255, 255, 255, 0.36);
+    --kai-edge-soft: rgba(255, 255, 255, 0.18);
     font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   }
 
-  /* 1. Nút bấm hợp nhất: Hạt nhân xoay + chữ "Klevic AI" nằm ngang, KHÔNG đè chữ */
+  /* Nút bấm hợp nhất: Hạt nhân xoay + chữ Klevic AI cùng hàng */
   #kai-fab {
     position: fixed;
     right: 22px;
@@ -1160,48 +1161,52 @@ reel.addEventListener('click',e=>{
     display: inline-flex;
     align-items: center;
     gap: 11px;
-    padding: 9px 18px 9px 10px;
+    padding: 10px 20px 10px 11px;
     border-radius: 999px;
-    border: 1px solid rgba(191, 219, 254, 0.45);
-    background: linear-gradient(135deg, rgba(15, 27, 56, 0.72), rgba(37, 99, 235, 0.45));
-    backdrop-filter: blur(18px) saturate(1.6);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    border: 1px solid var(--kai-edge);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.24), rgba(56, 189, 248, 0.12) 45%, rgba(11, 31, 68, 0.42));
+    backdrop-filter: blur(28px) saturate(1.85);
+    -webkit-backdrop-filter: blur(28px) saturate(1.85);
     box-shadow:
-      0 12px 32px rgba(2, 6, 23, 0.48),
-      0 0 24px rgba(56, 189, 248, 0.24),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    color: #f8fafc;
+      0 14px 36px rgba(2, 6, 23, 0.32),
+      0 0 26px rgba(56, 189, 248, 0.28),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
+    color: #ffffff;
     cursor: pointer;
     overflow: hidden;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.2s ease;
+    transition: transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.28s ease, opacity 0.2s ease;
   }
-  #kai-fab::after {
+  #kai-fab::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.22) 50%, transparent 85%);
-    transform: translateX(-120%);
-    animation: kaiShimmer 4s ease-in-out infinite;
+    inset: -40% -20%;
+    background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.34) 50%, transparent 65%);
+    transform: translateX(-130%);
+    animation: kaiGlassSweep 4.2s ease-in-out infinite;
     pointer-events: none;
   }
   #kai-fab:hover {
-    transform: translateY(-3px) scale(1.03);
+    transform: translateY(-3px) scale(1.04);
     box-shadow:
-      0 16px 38px rgba(2, 6, 23, 0.56),
-      0 0 32px rgba(56, 189, 248, 0.38),
-      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      0 18px 44px rgba(2, 6, 23, 0.4),
+      0 0 36px rgba(99, 102, 241, 0.42),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.72);
+  }
+  #kai-fab:active {
+    transform: scale(0.93);
   }
   #kai-fab.is-hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translateY(10px) scale(0.95);
+    transform: translateY(12px) scale(0.94);
   }
-  @keyframes kaiShimmer {
-    0%, 55% { transform: translateX(-120%); }
-    100% { transform: translateX(120%); }
+  @keyframes kaiGlassSweep {
+    0%, 58% { transform: translateX(-130%); }
+    100% { transform: translateX(130%); }
   }
 
-  /* Hạt nhân xoay nằm gọn trong khung 34px bên trái chữ */
+  /* Hạt nhân xoay */
   .kai-nucleus {
     position: relative;
     width: 34px;
@@ -1215,302 +1220,245 @@ reel.addEventListener('click',e=>{
     height: 10px;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffffff, #38bdf8 65%, #2563eb);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.95);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
     animation: kaiPulseCore 2.2s ease-in-out infinite;
   }
   .kai-orbit {
     position: absolute;
     inset: 2px;
     border-radius: 50%;
-    border: 1.5px solid rgba(125, 211, 252, 0.72);
+    border: 1.5px solid rgba(186, 230, 253, 0.85);
     border-top-color: transparent;
-    border-bottom-color: rgba(167, 139, 250, 0.85);
-    animation: kaiOrbitSpin 3.4s linear infinite;
+    border-bottom-color: rgba(196, 181, 253, 0.9);
+    animation: kaiOrbitSpin 3.2s linear infinite;
   }
   .kai-orbit.orbit-2 {
     inset: 0;
-    border-color: rgba(167, 139, 250, 0.55);
+    border-color: rgba(196, 181, 253, 0.65);
     border-left-color: transparent;
     border-right-color: transparent;
     transform: rotate(60deg);
-    animation: kaiOrbitSpinRev 4.6s linear infinite;
+    animation: kaiOrbitSpinRev 4.4s linear infinite;
   }
   @keyframes kaiOrbitSpin { to { transform: rotate(360deg); } }
   @keyframes kaiOrbitSpinRev { to { transform: rotate(-300deg); } }
   @keyframes kaiPulseCore {
-    0%, 100% { transform: scale(1); opacity: 0.95; }
-    50% { transform: scale(1.22); opacity: 1; }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.24); }
   }
 
-  /* Chữ Klevic AI sắc nét, hiệu ứng gradient động */
   .kai-fab-text {
-    font-size: 0.96rem;
+    font-size: 0.98rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     white-space: nowrap;
-    background: linear-gradient(90deg, #ffffff, #bae6fd, #e0e7ff, #ffffff);
-    background-size: 220% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: kaiTextFlow 5s linear infinite;
-  }
-  @keyframes kaiTextFlow {
-    to { background-position: 220% center; }
+    text-shadow: 0 1px 10px rgba(2, 6, 23, 0.45);
   }
 
-  /* 2. Cửa sổ Chatbox — NỀN KÍNH BLUR XUYÊN THẤU */
+  /* Hiệu ứng sóng lan (ripple) khi bấm nút */
+  .kai-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.48);
+    transform: scale(0);
+    animation: kaiRippleAnim 0.55s ease-out forwards;
+    pointer-events: none;
+  }
+  @keyframes kaiRippleAnim {
+    to { transform: scale(2.8); opacity: 0; }
+  }
+
+  /* Khung chat — NỀN KÍNH BLUR THẬT */
   #kai-panel {
     position: fixed;
     right: 22px;
     bottom: 22px;
     z-index: 99992;
-    width: min(420px, calc(100vw - 24px));
-    height: min(600px, calc(100dvh - 44px));
-    border-radius: 24px;
+    width: min(430px, calc(100vw - 24px));
+    height: min(610px, calc(100dvh - 44px));
+    border-radius: 26px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    color: #f8fafc;
+    color: #ffffff;
     background:
-      radial-gradient(95% 60% at 10% 0%, rgba(56, 189, 248, 0.2), transparent 60%),
-      radial-gradient(85% 55% at 95% 8%, rgba(99, 102, 241, 0.2), transparent 60%),
-      var(--kai-glass-bg);
-    backdrop-filter: blur(26px) saturate(1.75);
-    -webkit-backdrop-filter: blur(26px) saturate(1.75);
-    border: 1px solid var(--kai-border);
+      linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(11, 31, 68, 0.34) 100%),
+      var(--kai-glass-tint);
+    backdrop-filter: blur(42px) saturate(1.95) contrast(1.08);
+    -webkit-backdrop-filter: blur(42px) saturate(1.95) contrast(1.08);
+    border: 1px solid var(--kai-edge);
     box-shadow:
-      0 28px 72px rgba(2, 6, 23, 0.56),
-      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      0 32px 84px rgba(2, 6, 23, 0.48),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.55);
     transform-origin: bottom right;
     opacity: 0;
-    transform: translateY(16px) scale(0.95);
+    transform: translateY(18px) scale(0.94);
     pointer-events: none;
     transition:
       opacity 0.26s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      height 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      right 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-      bottom 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+      width 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+      height 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+      right 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
+      bottom 0.32s cubic-bezier(0.22, 1.15, 0.36, 1),
       border-radius 0.26s ease;
   }
+  /* Ánh sáng khúc xạ kính góc trên */
+  #kai-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 45% at 15% -5%, rgba(255, 255, 255, 0.28), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  #kai-panel > * { position: relative; z-index: 1; }
   #kai-panel.is-open {
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
   }
 
-  /* Chế độ 1: Neo (Dock sidebar bên phải) */
+  /* 4 chế độ cửa sổ */
   #kai-panel.mode-dock {
-    right: 0;
-    bottom: 0;
-    width: min(400px, 100vw);
-    height: 100dvh;
-    border-radius: 22px 0 0 22px;
-    border-right: 0;
+    right: 0; bottom: 0;
+    width: min(410px, 100vw); height: 100dvh;
+    border-radius: 24px 0 0 24px; border-right: 0;
   }
-
-  /* Chế độ 2: Phóng to (Maximize) */
   #kai-panel.mode-max {
-    right: 20px;
-    bottom: 20px;
-    width: calc(100vw - 40px);
-    height: calc(100dvh - 40px);
-    border-radius: 24px;
+    right: 18px; bottom: 18px;
+    width: calc(100vw - 36px); height: calc(100dvh - 36px);
+    border-radius: 26px;
   }
-
-  /* Chế độ 3: Thu nhỏ (Minimize về thanh tiêu đề) */
+  #kai-panel.mode-shrink {
+    width: min(350px, calc(100vw - 24px));
+    height: min(430px, calc(100dvh - 44px));
+    border-radius: 22px;
+  }
   #kai-panel.mode-min {
     height: 60px;
-    width: min(330px, calc(100vw - 24px));
+    width: min(340px, calc(100vw - 24px));
+    border-radius: 999px;
   }
   #kai-panel.mode-min .kai-log,
-  #kai-panel.mode-min .kai-form {
-    display: none;
-  }
+  #kai-panel.mode-min .kai-form { display: none; }
 
-  /* Header + nút Neo / Phóng to / Thu nhỏ */
+  /* Header */
   .kai-top {
     flex: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     padding: 12px 14px;
-    border-bottom: 1px solid var(--kai-border-soft);
-    background: rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--kai-edge-soft);
+    background: rgba(255, 255, 255, 0.08);
   }
   .kai-identity { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .kai-title {
-    font-weight: 700;
-    font-size: 0.96rem;
-    white-space: nowrap;
-    color: #fff;
-  }
-  .kai-meta {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.72rem;
-    color: #bae6fd;
-    white-space: nowrap;
-  }
-  .kai-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: #34d399; box-shadow: 0 0 8px #34d399;
-  }
-  .kai-controls { display: flex; align-items: center; gap: 5px; flex: none; }
+  .kai-title { font-weight: 700; font-size: 0.96rem; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,0.35); }
+  .kai-meta { display: flex; align-items: center; gap: 5px; font-size: 0.72rem; color: #e0f2fe; }
+  .kai-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+  .kai-controls { display: flex; align-items: center; gap: 4px; flex: none; }
   .kai-ctrl-btn {
-    width: 30px;
-    height: 30px;
+    position: relative;
+    overflow: hidden;
+    width: 30px; height: 30px;
     border-radius: 9px;
-    border: 1px solid var(--kai-border-soft);
-    background: rgba(255, 255, 255, 0.08);
-    color: #e2e8f0;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    padding: 0;
-    transition: background 0.18s, color 0.18s, border-color 0.18s;
-  }
-  .kai-ctrl-btn:hover {
-    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid var(--kai-edge-soft);
+    background: rgba(255, 255, 255, 0.1);
     color: #fff;
-    border-color: rgba(125, 211, 252, 0.45);
+    display: grid; place-items: center;
+    cursor: pointer; padding: 0;
+    transition: transform 0.16s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.18s, border-color 0.18s;
   }
+  .kai-ctrl-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+  .kai-ctrl-btn:active { transform: scale(0.86); }
   .kai-ctrl-btn.is-active {
-    background: rgba(56, 189, 248, 0.32);
-    color: #fff;
-    border-color: rgba(186, 230, 253, 0.65);
+    background: rgba(56, 189, 248, 0.38);
+    border-color: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
   }
-  .kai-ctrl-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .kai-ctrl-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Vùng nội dung chat */
+  /* Vùng chat */
   .kai-log {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(186, 230, 253, 0.35) transparent;
+    flex: 1; overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+    scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
   }
-
   .kai-welcome-title {
-    font-size: 0.74rem;
-    font-weight: 600;
-    color: #bae6fd;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin: 2px 0 4px;
+    font-size: 0.74rem; font-weight: 600; color: #e0f2fe;
+    letter-spacing: 0.05em; text-transform: uppercase;
   }
   .kai-prompt-list {
-    display: flex;
-    flex-direction: column;
-    border-radius: 14px;
-    border: 1px solid var(--kai-border-soft);
-    background: rgba(255, 255, 255, 0.06);
+    display: flex; flex-direction: column;
+    border-radius: 16px;
+    border: 1px solid var(--kai-edge-soft);
+    background: rgba(255, 255, 255, 0.08);
     overflow: hidden;
   }
   .kai-prompt-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    padding: 10px 13px;
-    border: 0;
-    border-bottom: 1px solid var(--kai-border-soft);
-    background: transparent;
-    color: #f1f5f9;
-    font-size: 0.85rem;
-    font-family: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: background 0.16s ease, padding-left 0.16s ease;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; padding: 10px 13px; border: 0;
+    border-bottom: 1px solid var(--kai-edge-soft);
+    background: transparent; color: #fff; font-size: 0.85rem; font-family: inherit;
+    text-align: left; cursor: pointer;
+    transition: background 0.16s, padding-left 0.16s;
   }
   .kai-prompt-item:last-child { border-bottom: 0; }
-  .kai-prompt-item:hover {
-    background: rgba(56, 189, 248, 0.16);
-    padding-left: 17px;
-  }
+  .kai-prompt-item:hover { background: rgba(255, 255, 255, 0.18); padding-left: 17px; }
+  .kai-prompt-item:active { transform: scale(0.985); }
 
   .kai-bubble {
-    max-width: 86%;
-    padding: 10px 14px;
-    border-radius: 16px;
-    font-size: 0.89rem;
-    line-height: 1.56;
-    white-space: pre-wrap;
-    animation: kaiPop 0.22s ease;
+    max-width: 86%; padding: 10px 14px; border-radius: 16px;
+    font-size: 0.89rem; line-height: 1.56; white-space: pre-wrap;
+    text-shadow: 0 1px 6px rgba(2, 6, 23, 0.35);
+    animation: kaiPop 0.24s cubic-bezier(0.22, 1.2, 0.36, 1);
   }
-  @keyframes kaiPop {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  @keyframes kaiPop { from { opacity: 0; transform: translateY(7px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .kai-bubble.bot {
     align-self: flex-start;
-    background: rgba(255, 255, 255, 0.11);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.26);
     border-bottom-left-radius: 4px;
   }
   .kai-bubble.user {
     align-self: flex-end;
-    background: linear-gradient(135deg, var(--kai-blue), var(--kai-violet));
-    color: #fff;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.85), rgba(99, 102, 241, 0.85));
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-bottom-right-radius: 4px;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
   }
   .kai-tag {
-    display: inline-block;
-    margin-top: 6px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 0.69rem;
-    color: #e0f2fe;
-    background: rgba(56, 189, 248, 0.18);
-    border: 1px solid rgba(186, 230, 253, 0.28);
+    display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px;
+    font-size: 0.69rem; color: #fff; background: rgba(56, 189, 248, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.32);
   }
 
   /* Thanh nhập */
   .kai-form {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 13px;
-    border-top: 1px solid var(--kai-border-soft);
-    background: rgba(15, 23, 42, 0.28);
+    flex: none; display: flex; align-items: center; gap: 8px;
+    padding: 11px 13px; border-top: 1px solid var(--kai-edge-soft);
+    background: rgba(255, 255, 255, 0.08);
   }
   .kai-form input {
-    flex: 1;
-    padding: 10px 13px;
-    border-radius: 12px;
-    border: 1px solid var(--kai-border-soft);
-    background: rgba(255, 255, 255, 0.09);
-    color: #fff;
-    font-size: 0.88rem;
-    font-family: inherit;
-    outline: none;
+    flex: 1; padding: 10px 13px; border-radius: 12px;
+    border: 1px solid var(--kai-edge-soft);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff; font-size: 0.88rem; font-family: inherit; outline: none;
   }
-  .kai-form input::placeholder { color: rgba(226, 232, 240, 0.72); }
+  .kai-form input::placeholder { color: rgba(255, 255, 255, 0.72); }
   .kai-send-btn {
-    width: 39px;
-    height: 39px;
-    flex: none;
-    border-radius: 12px;
-    border: 0;
-    background: linear-gradient(135deg, var(--kai-cyan), var(--kai-blue));
-    color: #fff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: transform 0.18s;
+    position: relative; overflow: hidden;
+    width: 39px; height: 39px; flex: none; border-radius: 12px; border: 1px solid rgba(255,255,255,0.45);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.9), rgba(37, 99, 235, 0.9));
+    color: #fff; display: grid; place-items: center; cursor: pointer;
+    transition: transform 0.16s cubic-bezier(0.22, 1.4, 0.36, 1);
   }
-  .kai-send-btn:hover { transform: scale(1.05); }
+  .kai-send-btn:hover { transform: scale(1.06); }
+  .kai-send-btn:active { transform: scale(0.9); }
 
   @media (max-width: 540px) {
     #kai-fab { right: 14px; bottom: 14px; }
@@ -1520,7 +1468,6 @@ reel.addEventListener('click',e=>{
 </style>
 
 <div id="klevic-ai-root">
-  <!-- Nút bấm duy nhất: Hạt nhân xoay + chữ Klevic AI cùng hàng, không che chữ -->
   <button id="kai-fab" type="button" aria-label="Mở Klevic AI">
     <span class="kai-nucleus" aria-hidden="true">
       <span class="kai-orbit"></span>
@@ -1530,7 +1477,6 @@ reel.addEventListener('click',e=>{
     <span class="kai-fab-text">Klevic AI</span>
   </button>
 
-  <!-- Cửa sổ Chatbox kính blur -->
   <section id="kai-panel" aria-label="Klevic AI Chatbox" aria-hidden="true">
     <div class="kai-top">
       <div class="kai-identity">
@@ -1541,20 +1487,24 @@ reel.addEventListener('click',e=>{
         </span>
         <div>
           <div class="kai-title">Klevic AI</div>
-          <div class="kai-meta"><span class="kai-dot"></span><span id="kai-state-text">Offline · 100 Q&amp;A</span></div>
+          <div class="kai-meta"><span class="kai-dot"></span><span id="kai-state-text">Glass · 100 Q&amp;A</span></div>
         </div>
       </div>
 
       <div class="kai-controls">
-        <!-- Thu nhỏ -->
-        <button type="button" class="kai-ctrl-btn" id="kai-btn-min" title="Thu nhỏ">
+        <!-- Thu nhỏ (Compact) -->
+        <button type="button" class="kai-ctrl-btn" id="kai-btn-shrink" title="Thu nhỏ khung">
+          <svg viewBox="0 0 24 24"><path d="M9 15H4v5M20 9h-5V4M4 20l6-6M20 4l-6 6"/></svg>
+        </button>
+        <!-- Minimize (Thanh mini) -->
+        <button type="button" class="kai-ctrl-btn" id="kai-btn-min" title="Minimize">
           <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
         </button>
-        <!-- Neo (Dock bên phải) -->
+        <!-- Neo (Dock cạnh phải) -->
         <button type="button" class="kai-ctrl-btn" id="kai-btn-dock" title="Neo sang cạnh phải">
           <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/></svg>
         </button>
-        <!-- Phóng to -->
+        <!-- Phóng to (Maximize) -->
         <button type="button" class="kai-ctrl-btn" id="kai-btn-max" title="Phóng to">
           <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
         </button>
@@ -1571,8 +1521,7 @@ reel.addEventListener('click',e=>{
       <input id="kai-input" type="text" placeholder="Hỏi về Klevic Corporation..." autocomplete="off" />
       <button type="submit" class="kai-send-btn" aria-label="Gửi tin nhắn">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 2L11 13"/>
-          <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          <path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>
         </svg>
       </button>
     </form>
@@ -1593,7 +1542,6 @@ reel.addEventListener('click',e=>{
     { g: "1. Giới thiệu Klevic Corporation", q: "Klevic có hoạt động theo mô hình doanh nghiệp lớn không?", a: "Không; Klevic là hệ sinh thái sáng tạo độc lập do học sinh/nhóm trẻ vận hành, mọi cam kết thương mại đều được xác nhận trực tiếp." },
     { g: "1. Giới thiệu Klevic Corporation", q: "Tại sao tên gọi là Klevic Vlogs nhưng thương hiệu là Klevic Corporation?", a: "Klevic Vlogs là kênh khởi đầu, còn Klevic Corporation bao trùm toàn bộ nhánh phụ trợ để quản lý đồng bộ ảnh, video và ấn phẩm." },
     { g: "1. Giới thiệu Klevic Corporation", q: "Klevic AI có vai trò gì trong hệ sinh thái?", a: "Là trợ lý giải đáp nhanh dựa trên cơ sở tri thức công bố; với báo giá, tồn kho hoặc thỏa thuận riêng, hệ thống hướng tới namkhanhggdrive4@gmail.com." },
-
     // 2. Klevic Vlogs (10)
     { g: "2. Klevic Vlogs", q: "Klevic Vlogs làm nội dung gì?", a: "Klevic Vlogs sản xuất vlog ẩm thực đời thường, gian bếp gia đình và các chuyến dã ngoại ngắn gọn trên TikTok và YouTube." },
     { g: "2. Klevic Vlogs", q: "Klevic Vlogs xuất hiện trên nền tảng nào?", a: "Chủ yếu trên YouTube (video dài/kể chuyện) và TikTok (video ngắn giữ nhịp)." },
@@ -1605,7 +1553,6 @@ reel.addEventListener('click',e=>{
     { g: "2. Klevic Vlogs", q: "Klevic Vlogs có đăng lịch cố định không?", a: "Tần suất phát hành linh hoạt theo mùa vụ, lịch học tập và kế hoạch sản xuất của từng đợt." },
     { g: "2. Klevic Vlogs", q: "Khán giả có thể tải hoặc dùng lại clip của Klevic Vlogs không?", a: "Không tự ý đăng lại hoặc cắt ghép thương mại khi chưa có văn bản đồng ý từ Klevic." },
     { g: "2. Klevic Vlogs", q: "Làm sao theo dõi tập mới nhất của Klevic Vlogs?", a: "Theo dõi trực tiếp kênh YouTube/TikTok chính thức hoặc cập nhật qua các liên kết trên trang chủ." },
-
     // 3. Klevic Studio (10)
     { g: "3. Klevic Studio", q: "Klevic Studio cung cấp dịch vụ gì?", a: "Phụ trách tiền kỳ, thiết lập góc máy, ánh sáng, thu âm, dựng phim và hậu kỳ màu sắc trước khi xuất bản." },
     { g: "3. Klevic Studio", q: "Quy trình hậu kỳ tại Klevic Studio gồm những bước nào?", a: "Gồm chọn cảnh, đồng bộ âm thanh, khử ồn/nén cơ bản, cân màu, dựng nhịp và kiểm tra xuất file." },
@@ -1617,7 +1564,6 @@ reel.addEventListener('click',e=>{
     { g: "3. Klevic Studio", q: "Định dạng file bàn giao thường là gì?", a: "Phổ biến là MP4 chuẩn web (H.264/H.265) hoặc thông số theo thỏa thuận cụ thể trong brief." },
     { g: "3. Klevic Studio", q: "Có bao gồm lượt chỉnh sửa sau khi dựng bản nháp không?", a: "Số lượt chỉnh sửa và phạm vi thay đổi được thống nhất trước khi bắt đầu để giữ tiến độ." },
     { g: "3. Klevic Studio", q: "Làm sao đặt lịch trao đổi với Klevic Studio?", a: "Gửi email tới namkhanhggdrive4@gmail.com với tiêu đề [Klevic Studio] kèm tóm tắt dự án." },
-
     // 4. Klevic Media (10)
     { g: "4. Klevic Media", q: "Klevic Media hoạt động ở mảng nào?", a: "Chuyên đóng gói, lưu trữ có cấu trúc và phát hành ảnh bộ, video tổng hợp theo chủ đề hoặc chiến dịch." },
     { g: "4. Klevic Media", q: "Klevic Media khác gì so với Klevic Studio?", a: "Studio tập trung vào sản xuất & hậu kỳ kỹ thuật; Media tập trung vào tuyển chọn, đóng gói và phân phối nội dung." },
@@ -1629,7 +1575,6 @@ reel.addEventListener('click',e=>{
     { g: "4. Klevic Media", q: "Làm sao kiểm tra tính xác thực của ấn phẩm Media?", a: "Đối chiếu nguồn phát hành chính thức hoặc xác nhận trực tiếp qua namkhanhggdrive4@gmail.com." },
     { g: "4. Klevic Media", q: "Klevic Media có hỗ trợ viết caption đi kèm không?", a: "Có thể soạn bản nháp mô tả ngắn gọn bám đúng thông điệp dự án." },
     { g: "4. Klevic Media", q: "Kênh liên hệ nhanh cho Klevic Media là gì?", a: "Email namkhanhggdrive4@gmail.com hoặc biểu mẫu liên hệ ở cuối trang chủ." },
-
     // 5. Klevic Product (10)
     { g: "5. Klevic Product", q: "Klevic Product có những dòng sản phẩm nào?", a: "Tập trung vào thiệp chúc mừng, bao lì xì, bưu thiếp, ấn phẩm mùa vụ và quà tặng giấy thiết kế." },
     { g: "5. Klevic Product", q: "Bao lì xì của Klevic Product thường ra mắt khi nào?", a: "Thường theo mùa lễ/Tết hoặc các đợt phát hành giới hạn; lịch cụ thể được công bố khi mở bán." },
@@ -1641,7 +1586,6 @@ reel.addEventListener('click',e=>{
     { g: "5. Klevic Product", q: "Sản phẩm có kèm phong bì hoặc phụ kiện không?", a: "Tùy thiết kế từng mẫu; chi tiết đi kèm được thông báo tại thời điểm đặt hàng." },
     { g: "5. Klevic Product", q: "Có chính sách đặt trước (pre-order) không?", a: "Nếu có đợt đặt trước, thời gian chốt đơn và dự kiến giao sẽ được nêu rõ khi trao đổi." },
     { g: "5. Klevic Product", q: "Gửi góp ý mẫu mã cho Klevic Product ở đâu?", a: "Gửi qua email namkhanhggdrive4@gmail.com hoặc biểu mẫu liên hệ ở cuối trang chủ." },
-
     // 6. Sản phẩm và dịch vụ (10)
     { g: "6. Sản phẩm và dịch vụ", q: "Tổng quan sản phẩm và dịch vụ của Klevic là gì?", a: "Kết hợp 3 mảng: kể chuyện & nội dung số, dịch vụ sản xuất/hậu kỳ, và ấn phẩm vật lý theo đợt." },
     { g: "6. Sản phẩm và dịch vụ", q: "Nên chọn Klevic Studio hay Klevic Media?", a: "Chọn Studio nếu cần quay/dựng/chỉnh màu từ đầu; chọn Media nếu cần đóng gói và phân phối bộ tư liệu." },
@@ -1653,7 +1597,6 @@ reel.addEventListener('click',e=>{
     { g: "6. Sản phẩm và dịch vụ", q: "Tài liệu tham khảo cần gửi ở định dạng nào?", a: "PDF, tài liệu văn bản, ảnh mẫu hoặc liên kết tham khảo ngắn gọn." },
     { g: "6. Sản phẩm và dịch vụ", q: "Có xuất hóa đơn VAT doanh nghiệp không?", a: "Thông tin chứng từ/hóa đơn cần được xác nhận trực tiếp với Klevic trước khi chốt đơn." },
     { g: "6. Sản phẩm và dịch vụ", q: "Làm sao nhận tư vấn đúng nhánh nhất?", a: "Nêu rõ bạn cần video/hậu kỳ, phát hành chiến dịch hay ấn phẩm thiệp/lì xì." },
-
     // 7. Đặt hàng và hợp tác (10)
     { g: "7. Đặt hàng và hợp tác", q: "Quy trình đặt hàng hoặc hợp tác gồm mấy bước?", a: "Gồm 4 bước: gửi brief/yêu cầu -> xác nhận phạm vi & báo giá -> thống nhất tiến độ -> bàn giao & nghiệm thu." },
     { g: "7. Đặt hàng và hợp tác", q: "Cần cung cấp thông tin gì khi đề xuất hợp tác?", a: "Tên đơn vị/cá nhân, mục tiêu, hạng mục mong muốn, ngân sách dự kiến (nếu có) và mốc thời gian." },
@@ -1665,7 +1608,6 @@ reel.addEventListener('click',e=>{
     { g: "7. Đặt hàng và hợp tác", q: "Có thể yêu cầu NDA/bảo mật thông tin dự án không?", a: "Có thể đề cập ngay từ bước đầu để hai bên cân nhắc và xác nhận." },
     { g: "7. Đặt hàng và hợp tác", q: "Làm sao theo dõi trạng thái đơn hàng/dự án?", a: "Trao đổi trực tiếp trên cùng chuỗi email đã xác nhận với Klevic." },
     { g: "7. Đặt hàng và hợp tác", q: "Klevic có từ chối brief không phù hợp không?", a: "Có, nếu vượt phạm vi năng lực, không đảm bảo an toàn/bản quyền hoặc lệch định hướng." },
-
     // 8. Giá cả và thanh toán (10)
     { g: "8. Giá cả và thanh toán", q: "Bảng giá chính thức của Klevic ở đâu?", a: "Chưa có bảng giá cố định công khai cho mọi trường hợp; cần Klevic xác nhận trực tiếp qua namkhanhggdrive4@gmail.com." },
     { g: "8. Giá cả và thanh toán", q: "Chi phí dịch vụ hậu kỳ phụ thuộc yếu tố nào?", a: "Phụ thuộc độ dài nguồn thô, độ phức tạp dựng/âm thanh/màu sắc, số lượt sửa và hạn chót." },
@@ -1677,7 +1619,6 @@ reel.addEventListener('click',e=>{
     { g: "8. Giá cả và thanh toán", q: "Có ưu đãi cho CLB hoặc dự án phi lợi nhuận không?", a: "Có thể trao đổi riêng theo từng hồ sơ; không có mức giảm cố định." },
     { g: "8. Giá cả và thanh toán", q: "Nên hỏi giá thế nào để được báo nhanh?", a: "Gửi kèm số lượng, thời lượng/quy cách và deadline qua email namkhanhggdrive4@gmail.com." },
     { g: "8. Giá cả và thanh toán", q: "Làm sao tránh chuyển khoản nhầm hoặc giả mạo?", a: "Chỉ tin tưởng thông tin xác nhận từ kênh chính thức của Klevic và đối chiếu kỹ trước khi chuyển." },
-
     // 9. Giao nhận và thời gian thực hiện (10)
     { g: "9. Giao nhận và thời gian thực hiện", q: "Thời gian hoàn thành dự án mất bao lâu?", a: "Tùy quy mô hạng mục và lịch trình hiện tại; thời gian cụ thể được chốt sau khi nhận brief." },
     { g: "9. Giao nhận và thời gian thực hiện", q: "File số được bàn giao bằng cách nào?", a: "Thường qua liên kết lưu trữ đám mây được chia sẻ sau khi hoàn tất nghiệm thu." },
@@ -1689,7 +1630,6 @@ reel.addEventListener('click',e=>{
     { g: "9. Giao nhận và thời gian thực hiện", q: "Có giao hàng vào cuối tuần hoặc ngày lễ không?", a: "Phụ thuộc đơn vị vận chuyển và lịch phát hành thực tế." },
     { g: "9. Giao nhận và thời gian thực hiện", q: "Thời hạn khiếu nại về bàn giao là bao lâu?", a: "Nên phản hồi sớm ngay sau khi kiểm tra file hoặc nhận hàng để được hỗ trợ đối chiếu." },
     { g: "9. Giao nhận và thời gian thực hiện", q: "Có thể hẹn nhận trực tiếp không?", a: "Nếu có hỗ trợ nhận trực tiếp, điểm hẹn và khung giờ sẽ được xác nhận riêng." },
-
     // 10. Liên hệ và hỗ trợ khách hàng (10)
     { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Email liên hệ chính thức của Klevic là gì?", a: "Email chính thức là namkhanhggdrive4@gmail.com." },
     { g: "10. Liên hệ và hỗ trợ khách hàng", q: "Ngoài email, còn cách liên hệ nào khác?", a: "Bạn có thể dùng biểu mẫu liên hệ ở cuối trang chủ website Klevic Corporation." },
@@ -1734,24 +1674,32 @@ reel.addEventListener('click',e=>{
   };
 
   const INDEXED = FAQ_KB.map((item, idx) => ({
-    id: idx + 1,
-    group: item.g,
-    q: item.q,
-    a: item.a,
-    qFold: fold(item.q),
-    tokens: tokenize(`${item.g} ${item.q} ${item.a}`)
+    id: idx + 1, group: item.g, q: item.q, a: item.a,
+    qFold: fold(item.q), tokens: tokenize(`${item.g} ${item.q} ${item.a}`)
   }));
 
   let lastGroup = "";
-  let currentMode = "float"; // float | dock | max | min
+  let currentMode = "float"; // float | shrink | dock | max | min
+
+  function attachRipple(el) {
+    el.addEventListener("pointerdown", e => {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const wave = document.createElement("span");
+      wave.className = "kai-ripple";
+      wave.style.width = wave.style.height = `${size}px`;
+      wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+      wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+      el.appendChild(wave);
+      setTimeout(() => wave.remove(), 600);
+    });
+  }
 
   function searchFAQ(query) {
     const qTokens = tokenize(query);
     const qFold = fold(query);
     const followUp = /(chi tiet|them|cu the|vay con|nhu nao|tiep|more)/i.test(query);
-
-    let best = null;
-    let bestScore = 0;
+    let best = null, bestScore = 0;
 
     for (const doc of INDEXED) {
       let score = 0;
@@ -1767,13 +1715,13 @@ reel.addEventListener('click',e=>{
         text: "Thông tin này cần được Klevic xác nhận trực tiếp. Bạn vui lòng gửi email tới namkhanhggdrive4@gmail.com hoặc dùng biểu mẫu liên hệ ở cuối trang chủ nhé."
       };
     }
-
     lastGroup = best.group;
     return { group: `${best.group} · #${best.id}`, text: best.a };
   }
 
   const fab = document.getElementById("kai-fab");
   const panel = document.getElementById("kai-panel");
+  const btnShrink = document.getElementById("kai-btn-shrink");
   const btnMin = document.getElementById("kai-btn-min");
   const btnDock = document.getElementById("kai-btn-dock");
   const btnMax = document.getElementById("kai-btn-max");
@@ -1782,6 +1730,8 @@ reel.addEventListener('click',e=>{
   const form = document.getElementById("kai-form");
   const input = document.getElementById("kai-input");
   const stateText = document.getElementById("kai-state-text");
+
+  [fab, btnShrink, btnMin, btnDock, btnMax, btnClose].forEach(attachRipple);
 
   const SUGGESTED = [
     "Klevic Corporation là gì?",
@@ -1794,14 +1744,16 @@ reel.addEventListener('click',e=>{
 
   function applyMode(mode) {
     currentMode = mode;
-    panel.classList.remove("mode-dock", "mode-max", "mode-min");
+    panel.classList.remove("mode-shrink", "mode-min", "mode-dock", "mode-max");
+    btnShrink.classList.toggle("is-active", mode === "shrink");
+    btnMin.classList.toggle("is-active", mode === "min");
     btnDock.classList.toggle("is-active", mode === "dock");
     btnMax.classList.toggle("is-active", mode === "max");
-    btnMin.classList.toggle("is-active", mode === "min");
+    if (mode === "shrink") panel.classList.add("mode-shrink");
+    if (mode === "min") panel.classList.add("mode-min");
     if (mode === "dock") panel.classList.add("mode-dock");
     if (mode === "max") panel.classList.add("mode-max");
-    if (mode === "min") panel.classList.add("mode-min");
-    if (mode !== "min") setTimeout(() => input.focus(), 120);
+    if (mode !== "min") setTimeout(() => input.focus(), 140);
   }
 
   function setOpen(open) {
@@ -1831,7 +1783,7 @@ reel.addEventListener('click',e=>{
   function renderWelcome() {
     logEl.innerHTML = "";
     lastGroup = "";
-    pushMsg("bot", "Chào bạn. Mình là Klevic AI — trợ lý chính thức của Klevic Corporation. Bạn có thể chọn câu hỏi gợi ý hoặc nhập từ khóa bất kỳ.");
+    pushMsg("bot", "Chào bạn. Mình là Klevic AI — trợ lý chính thức của Klevic Corporation. Chọn câu hỏi gợi ý hoặc nhập từ khóa bất kỳ.");
 
     const heading = document.createElement("div");
     heading.className = "kai-welcome-title";
@@ -1845,6 +1797,7 @@ reel.addEventListener('click',e=>{
       btn.type = "button";
       btn.className = "kai-prompt-item";
       btn.innerHTML = `<span>${q}</span><span>→</span>`;
+      attachRipple(btn);
       btn.addEventListener("click", () => sendQuery(q));
       list.appendChild(btn);
     });
@@ -1856,17 +1809,17 @@ reel.addEventListener('click',e=>{
     if (!clean) return;
     if (currentMode === "min") applyMode("float");
     pushMsg("user", clean);
-    stateText.textContent = "Đang tìm câu trả lời...";
-
+    stateText.textContent = "Đang khớp từ khóa...";
     setTimeout(() => {
       const res = searchFAQ(clean);
-      stateText.textContent = "Offline · 100 Q&A";
+      stateText.textContent = "Glass · 100 Q&A";
       pushMsg("bot", res.text, res.group);
     }, 200);
   }
 
   fab.addEventListener("click", () => setOpen(true));
   btnClose.addEventListener("click", () => setOpen(false));
+  btnShrink.addEventListener("click", () => applyMode(currentMode === "shrink" ? "float" : "shrink"));
   btnMin.addEventListener("click", () => applyMode(currentMode === "min" ? "float" : "min"));
   btnDock.addEventListener("click", () => applyMode(currentMode === "dock" ? "float" : "dock"));
   btnMax.addEventListener("click", () => applyMode(currentMode === "max" ? "float" : "max"));
@@ -1885,6 +1838,7 @@ reel.addEventListener('click',e=>{
   renderWelcome();
 })();
 </script>
+<!-- ==================== END KLEVIC AI TRUE-GLASS ==================== -->
 <!-- ==================== END KLEVIC AI GLASS-BLUR DOCKABLE ==================== -->
 </body>
 </html>
