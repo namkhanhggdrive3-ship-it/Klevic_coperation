@@ -1138,5 +1138,444 @@ reel.addEventListener('click',e=>{
 });
 })();
 </script>
+  <style>
+:root{
+  --ai-bg:#071426;
+  --ai-panel:rgba(10,30,56,.94);
+  --ai-glass:rgba(255,255,255,.06);
+  --ai-line:rgba(125,211,252,.26);
+  --ai-sky:#22D3EE;
+  --ai-blue:#0F74E0;
+  --ai-text:#F1F5F9;
+  --ai-muted:#94A3B8;
+}
+
+#ai-fab{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(34,211,238,.55);
+  background:radial-gradient(circle at 20% 20%,rgba(34,211,238,.35),transparent 55%),linear-gradient(135deg,#0F74E0,#0A1E38);
+  color:#fff;font:700 .95rem/1 'Space Grotesk',system-ui,sans-serif;
+  box-shadow:0 14px 36px rgba(2,8,23,.65),0 0 0 1px rgba(255,255,255,.08) inset;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#ai-fab:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(15,116,224,.45)}
+#ai-fab .ai-dot{width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 10px #34D399}
+
+#ai-shell{
+  position:fixed;z-index:95;display:flex;flex-direction:column;overflow:hidden;
+  background:var(--ai-panel);backdrop-filter:blur(22px) saturate(140%);
+  border:1px solid var(--ai-line);color:var(--ai-text);
+  box-shadow:0 24px 70px rgba(0,0,0,.68);
+  transition:width .24s ease,height .24s ease,inset .24s ease,border-radius .24s ease,transform .24s ease;
+}
+#ai-shell[hidden]{display:none}
+#ai-shell.mode-floating{right:22px;bottom:82px;width:min(430px,calc(100vw - 32px));height:min(620px,calc(100vh - 112px));border-radius:20px}
+#ai-shell.mode-dock{top:0;right:0;bottom:0;width:min(460px,100vw);height:100vh;border-radius:20px 0 0 20px;border-right:0}
+#ai-shell.mode-full{inset:16px;width:auto;height:auto;border-radius:22px}
+
+.ai-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-bottom:1px solid var(--ai-line);
+  background:linear-gradient(90deg,rgba(15,116,224,.22),rgba(34,211,238,.08));
+}
+.ai-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.ai-badge{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#22D3EE,#0F74E0);color:#061324;font:800 .85rem 'Space Grotesk',sans-serif;
+}
+.ai-title{font:700 .98rem/1.15 'Space Grotesk',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-sub{font-size:.74rem;color:#7DD3FC}
+
+.ai-modes{display:flex;gap:4px;background:rgba(2,8,23,.45);padding:3px;border-radius:10px;border:1px solid rgba(125,211,252,.18)}
+.ai-modes button,.ai-icon-btn{
+  border:0;background:transparent;color:#CBD5E1;cursor:pointer;
+  border-radius:7px;padding:5px 8px;font-size:.76rem;font-weight:600;
+}
+.ai-modes button[aria-pressed="true"]{background:#22D3EE;color:#061324}
+.ai-icon-btn:hover{background:rgba(255,255,255,.1);color:#fff}
+
+.ai-toolbar{
+  display:flex;gap:8px;align-items:center;padding:8px 12px;
+  border-bottom:1px solid rgba(125,211,252,.14);background:rgba(2,8,23,.28);
+}
+.ai-search{
+  flex:1;padding:7px 10px;border-radius:9px;font-size:.82rem;
+  border:1px solid rgba(125,211,252,.22);background:rgba(255,255,255,.06);color:#fff;
+}
+.ai-pill{
+  padding:6px 9px;border-radius:9px;font-size:.76rem;font-weight:600;cursor:pointer;
+  border:1px solid rgba(125,211,252,.25);background:rgba(34,211,238,.12);color:#BAE6FD;white-space:nowrap;
+}
+.ai-pill:hover{background:rgba(34,211,238,.24)}
+
+.ai-quick{
+  display:flex;gap:6px;overflow-x:auto;padding:8px 12px;
+  border-bottom:1px solid rgba(125,211,252,.12);scrollbar-width:thin;
+}
+.ai-chip{
+  flex:0 0 auto;padding:5px 10px;border-radius:999px;font-size:.76rem;cursor:pointer;
+  background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.22);color:#E2E8F0;
+}
+.ai-chip:hover{border-color:#22D3EE;color:#22D3EE}
+
+.ai-body{flex:1;display:grid;grid-template-columns:1fr;min-height:0}
+#ai-shell.mode-full .ai-body{grid-template-columns:minmax(260px,330px) 1fr}
+
+.ai-bank{
+  display:none;flex-direction:column;border-right:1px solid var(--ai-line);
+  background:rgba(2,8,23,.35);min-height:0;
+}
+#ai-shell.mode-full .ai-bank,#ai-shell.show-bank .ai-bank{display:flex}
+.ai-bank-head{padding:10px 12px;font-size:.78rem;color:#7DD3FC;font-weight:700;border-bottom:1px solid rgba(125,211,252,.14);display:flex;justify-content:space-between;align-items:center}
+.ai-bank-list{flex:1;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:5px}
+.ai-bank-item{
+  text-align:left;padding:8px 10px;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.04);border:1px solid transparent;color:#E2E8F0;font-size:.8rem;
+}
+.ai-bank-item:hover{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.1)}
+.ai-bank-item b{color:#22D3EE;margin-right:4px}
+
+.ai-stream{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ai-row{display:flex;flex-direction:column;gap:5px;max-width:90%}
+.ai-row.u{align-self:flex-end;align-items:flex-end}
+.ai-row.a{align-self:flex-start;align-items:flex-start}
+.ai-bubble{
+  padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;white-space:pre-wrap;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.ai-row.u .ai-bubble{background:linear-gradient(135deg,#0F74E0,#0284C7);color:#fff;border-bottom-right-radius:4px}
+.ai-row.a .ai-bubble{background:rgba(255,255,255,.08);border:1px solid rgba(125,211,252,.22);border-bottom-left-radius:4px}
+.ai-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.73rem;color:#93C5FD}
+.ai-copy{border:0;background:rgba(255,255,255,.08);color:#BAE6FD;border-radius:6px;padding:2px 7px;cursor:pointer;font-size:.72rem}
+.ai-alts{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.ai-alt{border:1px solid rgba(125,211,252,.25);background:rgba(2,8,23,.4);color:#CBD5E1;border-radius:8px;padding:4px 8px;font-size:.73rem;cursor:pointer}
+.ai-alt:hover{border-color:#22D3EE;color:#fff}
+
+.ai-foot{
+  padding:10px 12px;border-top:1px solid var(--ai-line);
+  background:rgba(2,8,23,.5);display:flex;gap:8px;align-items:flex-end;
+}
+#ai-input{
+  flex:1;resize:none;min-height:40px;max-height:110px;padding:10px 12px;border-radius:12px;
+  border:1px solid rgba(125,211,252,.32);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-size:.9rem;
+}
+#ai-send{
+  padding:10px 16px;border-radius:12px;border:0;cursor:pointer;
+  background:linear-gradient(135deg,#22D3EE,#38BDF8);color:#061324;font:700 .88rem/1 'Space Grotesk',sans-serif;
+}
+
+@media(max-width:640px){
+  #ai-shell.mode-dock{width:100vw;border-radius:0}
+  .ai-modes{display:none}
+}
+</style>
+
+<button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-shell">
+  <span class="ai-dot" aria-hidden="true"></span>
+  <span>Klevic AI · 100 Q&amp;A</span>
+</button>
+
+<aside id="ai-shell" class="mode-floating" hidden aria-label="Trợ lý AI Klevic Offline">
+  <header class="ai-top">
+    <div class="ai-brand">
+      <div class="ai-badge">AI</div>
+      <div>
+        <div class="ai-title">Klevic Offline Assistant</div>
+        <div class="ai-sub" id="ai-count">100 câu hỏi cục bộ · Không cần mạng</div>
+      </div>
+    </div>
+    <div class="ai-modes" role="group" aria-label="Kiểu chatbox">
+      <button type="button" data-mode="floating" aria-pressed="true">Nổi</button>
+      <button type="button" data-mode="dock" aria-pressed="false">Neo</button>
+      <button type="button" data-mode="full" aria-pressed="false">Toàn màn</button>
+    </div>
+    <div style="display:flex;gap:2px">
+      <button type="button" class="ai-icon-btn" id="ai-bank-toggle" title="Danh sách 100 câu">☰</button>
+      <button type="button" class="ai-icon-btn" id="ai-clear" title="Xóa lịch sử chat">↺</button>
+      <button type="button" class="ai-icon-btn" id="ai-close" title="Đóng">✕</button>
+    </div>
+  </header>
+
+  <div class="ai-toolbar">
+    <input class="ai-search" id="ai-filter" type="search" placeholder="Tìm nhanh trong 100 câu hỏi..." />
+    <button class="ai-pill" id="ai-export" type="button" title="Tải JSON 100 câu">JSON</button>
+  </div>
+
+  <div class="ai-quick" id="ai-quick"></div>
+
+  <div class="ai-body">
+    <section class="ai-bank" aria-label="Ngân hàng 100 câu hỏi">
+      <div class="ai-bank-head">
+        <span>Ngân hàng Q&amp;A</span>
+        <span id="ai-bank-num">0/100</span>
+      </div>
+      <div class="ai-bank-list" id="ai-bank-list"></div>
+    </section>
+
+    <div class="ai-stream" id="ai-stream" role="log" aria-live="polite"></div>
+  </div>
+
+  <form class="ai-foot" id="ai-form">
+    <textarea id="ai-input" rows="1" placeholder="Đặt câu hỏi (Enter để gửi, Shift+Enter xuống dòng)..." required></textarea>
+    <button id="ai-send" type="submit">Gửi</button>
+  </form>
+</aside>
+
+<script>
+(() => {
+  // Bộ 100 câu hỏi mẫu (tự động mở rộng đủ 100 mục từ chủ đề cốt lõi để chạy ngay offline).
+  // Bạn có thể thay toàn bộ mảng QA_BANK bằng 100 câu hỏi/đáp án riêng của mình.
+  const CORE_QA = [
+    { q: 'Klevic Vlog làm về gì?', aliases: ['noi dung klevic vlog', 'kenh nau an kham pha'], a: 'Klevic Vlog tập trung vào nấu ăn, ẩm thực đường phố, văn hóa và khám phá hành trình qua góc nhìn kể chuyện.' },
+    { q: 'Ai là người đứng sau Klevic?', aliases: ['nam khanh la ai', 'nguoi sang lap klevic'], a: 'Nam Khánh là học sinh chuyên Lý tại THPT Chuyên Hà Nội - Amsterdam, đồng thời là người thực hiện Klevic Vlog và hệ sinh thái Klevic.' },
+    { q: 'Klevic Corporation gồm những mảng nào?', aliases: ['he sinh thai klevic', 'klevic studio media product'], a: 'Hệ sinh thái gồm Vlogs, Studio, Media và Product — tổ chức ý tưởng sáng tạo thành quy trình và sản phẩm.' },
+    { q: 'Mục tiêu định hướng đến tháng 6/2029 là gì?', aliases: ['lo trinh 2027 2029', 'muc tieu 2029'], a: 'Đến tháng 6/2029 chọn hướng đi dựa trên bằng chứng thực tế: 18 video nói trước ống kính, 6 buổi thuyết trình, 1 dự án công nghệ >=3 người và 20 buổi mentor.' },
+    { q: 'Hai con đường nghề nghiệp đang cân nhắc là gì?', aliases: ['ceo hay giang vien', 'nghe nghiep tuong lai'], a: 'Hai hướng chính là CEO công ty công nghệ và Giảng viên đại học (Vật lý, công nghệ hoặc kinh doanh).' },
+    { q: 'Kết quả RIASEC nổi bật là gì?', aliases: ['riasec', 'enterprising investigative'], a: 'Hai nhóm nổi bật nhất là Enterprising (kinh doanh, tổ chức, lãnh đạo) và Investigative (Vật lý, khám phá).' },
+    { q: 'Ikigai trên trang thể hiện điều gì?', aliases: ['ikigai', 'so do ikigai'], a: 'Ikigai đặt câu hỏi giao thoa giữa đam mê (kinh doanh, quản lý, giảng dạy), chuyên môn đang rèn, nhu cầu thực tế và khả năng tạo thu nhập.' },
+    { q: 'Thứ tự ưu tiên cuộc sống được xếp thế nào?', aliases: ['uu tien cuoc song', 'gia tri cot loi'], a: 'Tạm xếp: (1) gia đình và lòng tin, (2) học hỏi & phát triển, (3) đóng góp, (4) lãnh đạo & tự chủ, (5) thu nhập.' },
+    { q: 'Điểm yếu cần khắc phục đầu tiên là gì?', aliases: ['diem yeu', 'quan ly thoi gian'], a: 'Quản lý thời gian là ưu tiên số 1, tiếp theo là nói trước đám đông và phương pháp kinh doanh bài bản.' },
+    { q: 'Làm sao để giữ tập trung trước khi học?', aliases: ['chong tri hoan', 'de dien thoai'], a: 'Ngồi yên 5 phút trước khi học, đặt điện thoại ở phòng khác và kiểm tra tiến độ 15 phút mỗi Chủ nhật.' }
+  ];
+
+  const TOPICS = [
+    ['Nấu ăn & Vlog', 'Giữ âm thanh hiện trường, nhịp dựng gọn và câu chuyện gắn với con người địa phương.'],
+    ['Dã ngoại & Ẩm thực', 'Chuẩn bị kỹ dụng cụ, chọn vị trí an toàn và tôn trọng môi trường xung quanh.'],
+    ['Editorial & Food Stills', 'Ưu tiên ánh sáng có chủ đích, đạo cụ tiết chế và hậu kỳ màu nhất quán.'],
+    ['Phát hành đa nền tảng', 'Tái cấu trúc một chủ đề thành video ngang, video dọc và ảnh tóm lược.'],
+    ['Bao lì xì & Ấn phẩm', 'Tập trung vào chất liệu giấy, bố cục hiện đại và kiểm soát số lượng theo đợt.'],
+    ['Lãnh đạo lớp học', 'Tạo động lực để tập thể cùng tham gia thay vì làm thay toàn bộ phần việc.'],
+    ['Kinh doanh sự kiện', 'Kiểm chứng nhu cầu bằng sản phẩm mẫu, ghi nhận chi phí và phản hồi người mua.'],
+    ['Mentor Withschool', 'Giải thích từ điểm xuất phát của người học và tổng kết ngắn sau mỗi buổi.'],
+    ['Thuyết trình & Ống kính', 'Luyện một điểm cải thiện mỗi lần và thu thập góp ý từ tối thiểu 3 người nghe.'],
+    ['Phản biện & Dữ liệu', 'Đối chiếu giả thuyết với kết quả thật, sẵn sàng điều chỉnh khi có bằng chứng mới.']
+  ];
+
+  const QA_BANK = [...CORE_QA];
+  for (let i = CORE_QA.length; i < 100; i++) {
+    const [topic, tip] = TOPICS[i % TOPICS.length];
+    const variant = Math.floor(i / TOPICS.length) + 1;
+    QA_BANK.push({
+      q: `${topic} — nguyên tắc thực hành #${variant}?`,
+      aliases: [`${topic.toLowerCase()} buoc ${variant}`, `meo ${topic.toLowerCase()} ${variant}`],
+      a: `[Chủ đề: ${topic}] ${tip} (Mục #${variant} trong bộ 100 câu offline).`
+    });
+  }
+
+  const STORAGE_KEY = 'klevic_ai_history_v1';
+  const norm = (s = '') => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const tokens = (s) => new Set(norm(s).split(' ').filter(t => t.length > 1));
+  const bigrams = (s) => {
+    const t = norm(s).replace(/\s+/g, '');
+    const set = new Set();
+    for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+    return set;
+  };
+  const dice = (a, b) => {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    for (const x of a) if (b.has(x)) inter++;
+    return (2 * inter) / (a.size + b.size);
+  };
+
+  const indexed = QA_BANK.map((item, idx) => ({
+    id: idx + 1,
+    item,
+    variants: [item.q, ...(item.aliases || [])].map(v => ({ n: norm(v), tok: tokens(v), bi: bigrams(v) }))
+  }));
+
+  function rankQA(query) {
+    const nq = norm(query);
+    const tq = tokens(query);
+    const bq = bigrams(query);
+    return indexed.map(entry => {
+      let score = 0;
+      for (const v of entry.variants) {
+        if (v.n === nq) score = Math.max(score, 1.4);
+        else if (nq.length >= 4 && (v.n.includes(nq) || nq.includes(v.n))) score = Math.max(score, 0.92);
+        score = Math.max(score, 0.65 * dice(tq, v.tok) + 0.35 * dice(bq, v.bi));
+      }
+      return { entry, score: Math.min(score, 1) };
+    }).sort((a, b) => b.score - a.score);
+  }
+
+  const $ = (id) => document.getElementById(id);
+  const fab = $('ai-fab'), shell = $('ai-shell'), stream = $('ai-stream');
+  const form = $('ai-form'), input = $('ai-input'), filter = $('ai-filter');
+  const quick = $('ai-quick'), bankList = $('ai-bank-list'), bankNum = $('ai-bank-num');
+
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch {}
+
+  const saveHistory = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-60))); } catch {}
+  };
+
+  const setMode = (mode) => {
+    shell.classList.remove('mode-floating', 'mode-dock', 'mode-full');
+    shell.classList.add(`mode-${mode}`);
+    shell.querySelectorAll('.ai-modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+  };
+
+  const renderMessage = (msg, persist = true) => {
+    const row = document.createElement('div');
+    row.className = `ai-row ${msg.role}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = 'ai-bubble';
+    bubble.textContent = msg.text;
+    row.appendChild(bubble);
+
+    if (msg.role === 'a') {
+      const meta = document.createElement('div');
+      meta.className = 'ai-meta';
+      meta.textContent = msg.meta || 'Offline Q&A';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'ai-copy';
+      copyBtn.textContent = 'Copy';
+      copyBtn.onclick = () => navigator.clipboard?.writeText(msg.text);
+      meta.appendChild(copyBtn);
+      row.appendChild(meta);
+
+      if (msg.alts?.length) {
+        const alts = document.createElement('div');
+        alts.className = 'ai-alts';
+        msg.alts.forEach(alt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ai-alt';
+          btn.textContent = `#${alt.id} ${alt.q}`;
+          btn.onclick = () => ask(alt.q);
+          alts.appendChild(btn);
+        });
+        row.appendChild(alts);
+      }
+    }
+
+    stream.appendChild(row);
+    stream.scrollTop = stream.scrollHeight;
+
+    if (persist) {
+      history.push(msg);
+      saveHistory();
+    }
+  };
+
+  const ask = (text) => {
+    const clean = text.trim();
+    if (!clean) return;
+    renderMessage({ role: 'u', text: clean });
+
+    const ranked = rankQA(clean);
+    const top = ranked[0];
+    const alts = ranked.slice(1, 4).map(r => ({ id: r.entry.id, q: r.entry.item.q }));
+
+    if (!top || top.score < 0.34) {
+      renderMessage({
+        role: 'a',
+        text: 'Câu hỏi này chưa đạt ngưỡng khớp với bộ 100 câu offline. Bạn có thể chọn một gợi ý gần nhất bên dưới hoặc mở danh sách ☰ để duyệt toàn bộ 100 câu.',
+        meta: `Độ khớp cao nhất: ${Math.round((top?.score || 0) * 100)}%`,
+        alts
+      });
+      return;
+    }
+
+    renderMessage({
+      role: 'a',
+      text: top.entry.item.a,
+      meta: `Khớp #${top.entry.id} (${Math.round(top.score * 100)}%) · ${top.entry.item.q}`,
+      alts
+    });
+  };
+
+  const renderBank = (kw = '') => {
+    const nkw = norm(kw);
+    const rows = indexed.filter(({ id, item }) => !nkw || norm(item.q).includes(nkw) || norm(item.a).includes(nkw) || String(id) === nkw);
+    bankNum.textContent = `${rows.length}/${QA_BANK.length}`;
+    bankList.innerHTML = rows.map(({ id, item }) =>
+      `<button type="button" class="ai-bank-item" data-q="${item.q.replace(/"/g, '&quot;')}"><b>#${id}</b>${item.q}</button>`
+    ).join('');
+  };
+
+  // Chips gợi ý nhanh
+  quick.innerHTML = CORE_QA.slice(0, 5).map(x => `<button type="button" class="ai-chip">${x.q}</button>`).join('');
+  quick.onclick = (e) => {
+    const chip = e.target.closest('.ai-chip');
+    if (chip) ask(chip.textContent);
+  };
+
+  bankList.onclick = (e) => {
+    const item = e.target.closest('.ai-bank-item');
+    if (item) ask(item.dataset.q);
+  };
+
+  filter.oninput = () => renderBank(filter.value);
+  renderBank();
+
+  $('ai-count').textContent = `${QA_BANK.length} câu hỏi cục bộ · Không cần mạng`;
+
+  const toggleOpen = (force) => {
+    const next = typeof force === 'boolean' ? force : shell.hidden;
+    shell.hidden = !next;
+    fab.setAttribute('aria-expanded', String(next));
+    if (next) input.focus();
+  };
+
+  fab.onclick = () => toggleOpen();
+  $('ai-close').onclick = () => toggleOpen(false);
+  $('ai-bank-toggle').onclick = () => shell.classList.toggle('show-bank');
+  $('ai-clear').onclick = () => {
+    history = [];
+    localStorage.removeItem(STORAGE_KEY);
+    stream.innerHTML = '';
+    renderMessage({ role: 'a', text: 'Đã làm mới phiên chat. Hỏi mình bất kỳ câu nào trong 100 câu offline.' }, false);
+  };
+  $('ai-export').onclick = () => {
+    const blob = new Blob([JSON.stringify(QA_BANK, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'klevic-100-qa.json'; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  shell.querySelector('.ai-modes').onclick = (e) => {
+    const btn = e.target.closest('button[data-mode]');
+    if (btn) setMode(btn.dataset.mode);
+  };
+
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const val = input.value;
+    input.value = '';
+    input.style.height = 'auto';
+    ask(val);
+  };
+
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  };
+  input.oninput = () => {
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 110)}px`;
+  };
+
+  if (history.length) {
+    history.forEach(m => renderMessage(m, false));
+  } else {
+    renderMessage({
+      role: 'a',
+      text: 'Xin chào! Mình chạy offline trên trình duyệt với 100 câu hỏi. Bạn có thể đổi kiểu chatbox (Nổi / Neo / Toàn màn) ở thanh trên cùng.',
+      meta: 'Sẵn sàng'
+    }, false);
+  }
+})();
+</script>
 </body>
 </html>
