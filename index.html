@@ -3,388 +3,561 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klevic Corporation | Hệ sinh thái sáng tạo trẻ</title>
-<meta name="description" content="Klevic Corporation: Vlogs ẩm thực, Studio, Media và sản phẩm thiệp, lì xì sáng tạo.">
+<title>Klevic Corporation | Nguyễn Nam Khánh</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0A192F;--ocean:#0F2A4A;--teal:#163A5F;--sky:#38BDF8;--blue:#2563EB;--off:#F4F7FB}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font:16px/1.7 'Be Vietnam Pro',sans-serif;color:var(--ocean);background:var(--off)}
-h1,h2,h3,.logo,strong{font-family:'Space Grotesk',sans-serif;line-height:1.2}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:16px/1.7 'Be Vietnam Pro',sans-serif;color:var(--ocean);background:var(--off);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.2}
 h1{font-size:clamp(2rem,5vw,3.8rem);max-width:19ch}
-h2{font-size:clamp(1.7rem,3.5vw,2.6rem);margin-bottom:12px}
+h2{font-size:clamp(1.7rem,3.5vw,2.6rem);margin-bottom:14px}
+h3{margin:0 0 8px}
 p{margin-bottom:14px}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .wrap{width:min(1120px,92%);margin:auto;padding:90px 0}
-#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--sky);transform-origin:left;transform:scaleX(0);z-index:30}
-
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 4%;color:#fff;transition:.3s}
-header.scrolled,header.open{background:rgba(10,25,47,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.logo{font-weight:700}
-nav{display:flex;gap:26px;font-size:.92rem}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:14px 4%;color:#fff;background:rgba(10,25,47,.82);backdrop-filter:blur(12px)}
+nav{display:flex;gap:18px;font-size:.88rem;overflow-x:auto;max-width:100%;white-space:nowrap}
 nav a:hover{color:var(--sky)}
-#burger{display:none;background:none;border:0;cursor:pointer}
-#burger i{display:block;width:24px;height:2px;background:#fff;margin:5px;transition:.3s}
-header.open #burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
-header.open #burger i:nth-child(2){opacity:0}
-header.open #burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;color:#fff;background:linear-gradient(130deg,var(--navy),var(--ocean),var(--teal),var(--navy));background-size:300% 300%;animation:mesh 16s ease infinite}
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;color:#fff;background:linear-gradient(130deg,var(--navy),var(--ocean),var(--teal),var(--navy));background-size:300% 300%;animation:mesh 16s infinite}
 .hero .wrap{position:relative}
-.hero p{max-width:56ch;margin:24px 0 32px;color:#d7e6f5}
-.shape{position:absolute;border:1px solid rgba(56,189,248,.45);animation:float 9s ease-in-out infinite;translate:0 var(--py,0)}
-.s1{width:340px;height:340px;border-radius:50%;right:6%;top:18%;background:radial-gradient(circle,rgba(37,99,235,.45),transparent 70%)}
-.s2{width:130px;height:190px;border-radius:14px;right:24%;bottom:12%;animation-delay:-3s;background:rgba(255,255,255,.07)}
-.s3{width:80px;height:80px;right:8%;bottom:26%;rotate:45deg;animation-delay:-6s}
+.hero p{max-width:56ch;margin:22px 0 28px;color:#d7e6f5}
 @keyframes mesh{50%{background-position:100% 100%}}
-@keyframes float{50%{transform:translateY(-28px) rotate(8deg)}}
+.btn{display:inline-block;border:1px solid var(--sky);background:var(--ocean);color:#fff;padding:10px 22px;border-radius:8px;font:600 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer;margin:0 8px 8px 0;transition:.25s}
+.btn:hover{background:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;color:var(--ocean);border:1px solid #dbe5f0;border-top:4px solid var(--sky);border-radius:16px;padding:24px;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(15,42,74,.18)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{padding:9px 18px;border-radius:30px;border:1px solid var(--blue);background:none;color:inherit;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--blue);color:#fff}
+#journey{background:#e3eef9}
+[hidden]{display:none!important}
+.panel{animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;align-items:center;margin-top:28px}
+svg.venn{width:100%;max-width:520px;margin:auto;display:block;font:600 13px 'Space Grotesk';text-anchor:middle;fill:var(--navy)}
+.venn circle{fill-opacity:.2;stroke-width:2;transition:fill-opacity .3s}
+.venn circle:hover{fill-opacity:.45}
+.bar{height:12px;background:#cfdded;border-radius:9px;overflow:hidden;margin:4px 0 14px}
+.bar i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,var(--blue),var(--sky));animation:grow 1.4s}
+@keyframes grow{from{width:0}}
+.note{font-size:.85rem;opacity:.75}
+form{background:#fff;padding:24px;border-radius:16px}
+input,textarea{display:block;width:100%;margin-bottom:12px;padding:11px;font:inherit;border:1px solid #bccbdd;border-radius:8px}
+dialog{margin:auto;width:min(500px,92%);border:0;border-radius:16px;padding:26px;color:var(--ocean)}
+dialog::backdrop{background:rgba(10,25,47,.75)}
+footer{background:var(--navy);color:#fff;text-align:center;padding:36px 4%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.story-text{max-width:760px;margin:auto}
+.story-text .part{font-size:2rem;margin:46px 0 6px;padding-top:18px;border-top:3px solid var(--sky)}
+.story-text h4{font:700 1.15rem 'Space Grotesk';margin:24px 0 8px}
+.story-text .card{margin-bottom:14px}
+.story-text table{width:100%;border-collapse:collapse;margin-bottom:18px}
+.story-text th,.story-text td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #cfdded}
 
-.btn{display:inline-block;border:1px solid var(--ocean);background:var(--ocean);color:#fff;padding:12px 24px;border-radius:8px;font:600 .95rem 'Be Vietnam Pro',sans-serif;cursor:pointer;margin:0 8px 8px 0;transition:.25s}
-.btn:hover{background:var(--blue);border-color:var(--blue);box-shadow:0 8px 26px rgba(56,189,248,.35)}
-.light{background:#fff;color:var(--navy);border-color:#fff}
-.light:hover{color:#fff}
-.ghost{background:transparent;border-color:#fff}
+body{background:var(--off)}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.38;background:var(--sky);top:-10%;left:-10%;animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:var(--blue);top:40%;left:60%;animation-delay:-7s}
+.aurora i:nth-child(3){background:#7dd3fc;top:70%;left:5%;animation-delay:-12s}
+@keyframes drift{to{transform:translate(18vw,12vh) scale(1.25)}}
+body.me{background:var(--navy);color:#fff}
+header{border-bottom:1px solid rgba(56,189,248,.3);box-shadow:0 8px 30px rgba(56,189,248,.18);backdrop-filter:blur(20px) saturate(1.6)}
+.pill{border:1px solid var(--sky);border-radius:30px;padding:0 14px;box-shadow:0 0 16px var(--sky)}
+.card,form{position:relative;background:rgba(255,255,255,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px at var(--x,50%) var(--y,50%),rgba(56,189,248,.35),transparent)}
+.card:hover::after{opacity:1}
+.card:hover{box-shadow:0 0 0 1px var(--sky),0 20px 60px rgba(56,189,248,.45)}
+.btn:hover{box-shadow:0 0 28px var(--sky)}
+.teaser{text-align:center;padding:44px}
+.mehero{min-height:70vh;display:flex;align-items:center;text-align:center}
+.glow{max-width:none;font-size:clamp(3rem,11vw,7.5rem);background:linear-gradient(90deg,#fff,var(--sky),var(--blue),#fff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(56,189,248,.65));animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.chap{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chap button{font:600 .95rem 'Space Grotesk';color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(56,189,248,.5);border-radius:30px;padding:10px 24px;cursor:pointer;backdrop-filter:blur(12px)}
+.chap button:hover{background:var(--blue);box-shadow:0 0 26px var(--sky)}
+#portfolio,#journey{background:transparent}
+#about,#portfolio,#journey{scroll-margin-top:60px}
+#pg-me .card{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(125,211,252,.3)}
+#pg-me .chips span{border-color:var(--sky)}
+#pg-me .line details{border-color:rgba(255,255,255,.18)}
+.story-text{max-width:820px;background:rgba(255,255,255,.07);border:1px solid rgba(125,211,252,.25);border-radius:24px;padding:clamp(18px,4vw,48px);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 0 80px rgba(37,99,235,.28)}
+.story-text .part{color:var(--sky);text-shadow:0 0 24px rgba(56,189,248,.6)}
+.story-text th,.story-text td{border-color:rgba(255,255,255,.18)}
+.vbox{background:rgba(255,255,255,.93);border-radius:22px;padding:14px;margin:22px 0;box-shadow:0 0 50px rgba(56,189,248,.45)}
+#journey .tabs,#journey>.wrap>h2,#journey>.wrap>p{text-align:center;justify-content:center}
+.rv{opacity:0;translate:0 36px;filter:blur(10px)}
+.rv.in{opacity:1;translate:0 0;filter:none;transition:opacity .8s,translate .8s,filter .8s,transform .3s,box-shadow .3s}
 
-.hero .eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;color:var(--sky);margin:0 0 16px}
-.tag{font-size:.78rem;color:var(--blue);font-weight:600}
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:24px 0}
-.principles div{border:1px solid #dbe5f0;border-top:3px solid var(--sky);border-radius:12px;padding:16px;background:var(--off)}
-.principles b{display:block}
-.lead{max-width:62ch;margin-bottom:32px}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card,.item{position:relative;background:#fff;border:1px solid #dbe5f0;border-radius:18px;padding:28px;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s,box-shadow .3s,opacity .6s}
-.tilt:hover{box-shadow:0 18px 40px rgba(15,42,74,.18)}
-.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(220px at var(--x) var(--y),rgba(56,189,248,.2),transparent)}
-.tilt:hover::after{opacity:1}
-.big{grid-column:span 2;grid-row:span 2;background:var(--navy);color:#fff;border-color:var(--navy)}
-.big h3{font-size:2.2rem}
-.wide{grid-column:span 3;background:#e3eef9}
-h3{margin-bottom:10px}
-
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.tabs button{padding:9px 18px;border-radius:30px;border:1px solid var(--teal);background:none;color:var(--teal);font:inherit;font-size:.9rem;cursor:pointer;transition:.25s}
-.tabs .active{background:var(--teal);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.item{padding:14px;animation:pop .4s}
-.item[hidden]{display:none}
-.item h3,.item p{margin:12px 6px 0}
-.item .btn{margin:14px 6px 4px}
-.visual{aspect-ratio:16/10;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--navy),var(--teal) 70%,var(--sky))}
-.visual svg{width:34%;fill:none;stroke:#fff;stroke-width:2}
-@keyframes pop{from{opacity:0;scale:.95}}
-
-.about{background:#fff}
-.two{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:start}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 18px 18px;display:grid;place-items:center;font:700 5rem 'Space Grotesk';color:#fff;background:linear-gradient(160deg,var(--teal),var(--navy))}
-ol{margin:0 0 24px 20px}
-.stats{display:flex;gap:36px;flex-wrap:wrap}
-.stats strong{display:block;font-size:3rem;color:var(--blue)}
-
-.email{font-weight:600;overflow-wrap:anywhere}
-form{background:#fff;padding:28px;border-radius:18px;border:1px solid #dbe5f0}
-label{display:block;font-weight:500;font-size:.9rem}
-input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;font:inherit;border:1px solid #bccbdd;border-radius:8px;background:#fff;color:inherit}
-[aria-invalid=true]{border-color:#c62828}
-small{display:block;min-height:22px;color:#c62828}
-#success{color:#0b6b45;margin-top:8px}
-
-footer{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;padding:36px 4%;overflow-wrap:anywhere}
-
-dialog{margin:auto;width:min(520px,92%);max-height:90vh;border:0;border-radius:18px;padding:24px;color:var(--ocean)}
-dialog[open]{animation:pop .3s}
-dialog::backdrop{background:rgba(10,25,47,.7);backdrop-filter:blur(4px)}
-.close{float:right;font-size:1.8rem;border:0;background:none;cursor:pointer}
-dialog .visual{clear:both;margin-bottom:16px}
-.price{font-weight:600;color:var(--blue)}
-#toast{position:fixed;bottom:24px;left:50%;translate:-50% 0;background:var(--navy);color:#fff;padding:12px 22px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:40;width:max-content;max-width:92%}
-#toast.show{opacity:1}
-
-.js .reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .15s}
-.js .big.reveal{translate:-40px 0}
-.js .reveal.in{opacity:1;translate:0 0}
-
-@media(max-width:860px){
-  #burger{display:block}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:20px 4%;background:var(--navy)}
-  header.open nav{display:flex}
-  .bento,.two{grid-template-columns:minmax(0,1fr)}
-  .big,.wide{grid-column:auto;grid-row:auto}
-  .shape{opacity:.4}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.art{display:block;width:100%;max-width:260px;margin:0 auto 12px;fill:none;stroke:var(--sky);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 7px rgba(56,189,248,.85))}
+.art .halo{fill:var(--blue);fill-opacity:.14;stroke:none;transform-origin:100px 62px;animation:beat 4s ease-in-out infinite}
+.art .flow{stroke-dasharray:8 8;animation:dash 1.4s linear infinite}
+.art .steam{stroke-dasharray:14 9;animation:dash 1.8s linear infinite}
+.art .bob{animation:bob 3s ease-in-out infinite}
+.art .pulse,.art .rec,.art .star{animation:blink 1.6s ease-in-out infinite}
+.art .spin{transform-origin:100px 62px;animation:spin 5s linear infinite}
+.art .walker{fill:#fff;animation:walk 5s ease-in-out infinite alternate}
+.mehero .art{max-width:520px}
+.mehero{position:relative;overflow:hidden}
+.mehero::before{content:"";position:absolute;inset:-50%;z-index:-1;background:repeating-conic-gradient(from 0deg,rgba(56,189,248,.14) 0 6deg,transparent 6deg 30deg);filter:blur(22px);animation:spin 40s linear infinite}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:1}
+.card,.shot{overflow:hidden}
+.card::before{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(186,230,253,.45),transparent)}
+.card:hover::before{left:130%;transition:left .8s}
+@keyframes dash{to{stroke-dashoffset:-32}}
+@keyframes bob{50%{transform:translateY(-7px)}}
+@keyframes beat{50%{transform:scale(1.25)}}
+@keyframes walk{to{transform:translateX(140px)}}
+nav{flex-wrap:wrap;overflow:visible;gap:6px 14px}
+body{overflow-wrap:break-word}
+@media(min-width:900px){.hero .art{position:absolute;right:0;top:50%;translate:0 -50%;max-width:40%}}
 </style>
 </head>
 <body>
-<div id="progress"></div>
-<header id="header">
-  <a class="logo" href="#home">KLEVIC CORPORATION</a>
-  <button id="burger" aria-label="Mở menu" aria-expanded="false"><i></i><i></i><i></i></button>
-  <nav id="nav">
-    <a href="#home">Trang chủ</a><a href="#ecosystem">Hệ sinh thái</a><a href="#showcase">Thư viện & Sản phẩm</a><a href="#about">Về Nam Khánh</a><a href="#contact">Liên hệ</a>
-  </nav>
+<header>
+<a class="logo" href="#home">KLEVIC CORPORATION</a>
+<nav id="nav">
+<a href="#home">Trang chủ</a>
+<a href="#ecosystem">Hệ sinh thái</a>
+<a href="#showcase">Sản phẩm</a>
+<a href="#contact">Liên hệ</a>
+<a class="pill" href="#me">Me Portfolio</a>
+</nav>
 </header>
-
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
+<div id="pg-home">
 <section id="home" class="hero">
-  <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
-  <div class="wrap">
-    <p class="eyebrow">KLEVIC CORPORATION • HỆ SINH THÁI SÁNG TẠO & ẤN PHẨM</p>
-    <h1>Klevic Corporation — Nấu ăn, Hình ảnh & Ấn phẩm sáng tạo</h1>
-    <p>Vận hành bởi Nguyễn Nam Khánh (THPT Chuyên Hà Nội - Amsterdam), Klevic Corporation kết nối kênh nấu ăn Klevic Vlogs trên YouTube và TikTok với quy trình sản xuất của Klevic Studio, hoạt động phát hành của Klevic Media và dòng ấn phẩm vật lý từ Klevic Product.</p>
-    <a class="btn light" href="#ecosystem">Khám phá 4 nhánh</a>
-    <a class="btn ghost" href="#contact">Liên hệ & Đặt hàng</a>
-  </div>
+<div class="wrap">
+<h1>Klevic Corporation: nấu ăn, hình ảnh và ấn phẩm sáng tạo</h1>
+<p>Tôi là Nguyễn Nam Khánh, học sinh THPT Chuyên Hà Nội - Amsterdam. Klevic nối kênh nấu ăn Klevic Vlogs với Studio, Media và dòng ấn phẩm Klevic Product.</p>
+<a class="btn" href="#me">Xem Me Portfolio</a>
+<a class="btn" href="#contact">Liên hệ và đặt hàng</a>
+</div>
 </section>
-
 <section id="ecosystem" class="wrap">
-  <h2 class="reveal">Bốn nhánh, cùng một nhịp</h2>
-  <p class="lead reveal">Ý tưởng bắt đầu ở bếp, được hoàn thiện trong studio, lan toả qua media và trở thành sản phẩm bạn có thể trao tặng.</p>
-  <div class="bento">
-    <article class="card big reveal tilt"><h3>Klevic Vlogs</h3><p>Kênh nội dung chủ lực, với video ngắn trên TikTok và video kể chuyện trên YouTube xoay quanh ẩm thực, quy trình nấu, gian bếp và những chuyến đi.</p><p>Trọng tâm là nấu ăn đời thường: món mặn, món xào, món chiên quen thuộc và bữa ăn dã ngoại, được kể bằng nhịp gọn và chân thực.</p><p><b>Phù hợp:</b> khán giả yêu ẩm thực và các chiến dịch muốn gắn kết tự nhiên.</p></article>
-    <article class="card reveal tilt"><h3>Klevic Studio</h3><p>Không gian và quy trình tiền kỳ, sản xuất, hậu kỳ. Chuẩn hoá góc máy, ánh sáng, âm thanh và màu sắc trước khi xuất bản, giữ đồng nhất giữa khung hình món ăn, ảnh concept và tư liệu thương hiệu.</p></article>
-    <article class="card reveal tilt"><h3>Klevic Media</h3><p>Đóng gói, quản lý và phát hành ảnh bộ, video tổng hợp cùng tài nguyên đa phương tiện theo chủ đề hoặc chiến dịch, để mỗi câu chuyện sống lâu hơn trên nhiều nền tảng.</p></article>
-    <article class="card wide reveal tilt"><h3>Klevic Product</h3><p>Chuyển thẩm mỹ thị giác thành vật phẩm cầm nắm được: thiệp chúc mừng, bao lì xì Tết, bộ bưu thiếp, quà tặng mùa vụ và ấn phẩm phát hành theo đợt.</p></article>
-  </div>
+<h2>Bốn nhánh, cùng một nhịp</h2>
+<p>Ý tưởng bắt đầu ở bếp, được hoàn thiện trong studio, lan tỏa qua media và thành món đồ bạn có thể trao tặng.</p>
+<div class="grid">
+<article class="card"><h3>Klevic Vlogs</h3><p>Video ngắn trên TikTok và video kể chuyện trên YouTube về ẩm thực, gian bếp và những chuyến đi. Trọng tâm là món ăn đời thường và bữa dã ngoại.</p></article>
+<article class="card"><h3>Klevic Studio</h3><p>Tiền kỳ, sản xuất, hậu kỳ. Chuẩn hóa góc máy, ánh sáng, âm thanh và màu sắc trước khi xuất bản.</p></article>
+<article class="card"><h3>Klevic Media</h3><p>Đóng gói, quản lý và phát hành ảnh bộ, video tổng hợp theo chủ đề hoặc chiến dịch.</p></article>
+<article class="card"><h3>Klevic Product</h3><p>Thiệp chúc mừng, bao lì xì Tết, bưu thiếp, quà tặng mùa vụ và ấn phẩm phát hành theo đợt.</p></article>
+</div>
 </section>
-
 <section id="showcase" class="wrap">
-  <h2 class="reveal">Thư viện & Sản phẩm</h2>
-  <p class="lead reveal">Mẫu trưng bày, cập nhật theo đợt. Gửi yêu cầu để trao đổi về quy cách, thời gian và chi phí.</p>
-  <div class="tabs reveal">
-    <button class="active" data-filter="all">Tất cả</button>
-    <button data-filter="vlogs">Klevic Vlogs (Nấu ăn)</button>
-    <button data-filter="studio">Studio & Media</button>
-    <button data-filter="product">Klevic Product (Thiệp & Lì xì)</button>
-  </div>
-  <div id="grid" class="grid"></div>
+<h2>Thư viện và sản phẩm</h2>
+<p>Mẫu trưng bày, cập nhật theo đợt. Bấm vào thẻ để xem chi tiết.</p>
+<div class="grid" id="items"></div>
 </section>
 
-<section id="about" class="about">
-  <div class="wrap two">
-    <!-- THAY ẢNH: đổi khối .portrait thành <img class="portrait" src="khanh.jpg" alt="Nguyễn Nam Khánh"> -->
-    <div class="portrait reveal">NK</div>
-    <div class="reveal">
-      <h2>Người đứng sau Klevic</h2>
-      <p><b>Nguyễn Nam Khánh</b>, học sinh THPT Chuyên Hà Nội - Amsterdam, là người sáng lập và điều hành Klevic Corporation. Môi trường học tập ở đây là nền tảng để Khánh nhìn công việc sáng tạo như một quá trình cần tìm hiểu, sắp xếp và chịu trách nhiệm đến cùng.</p>
-      <p>Cách làm của Klevic có kỷ luật: bắt đầu từ ý tưởng, xác định người xem, kiểm soát kỹ thuật khi ghi hình hay chế bản, rồi rà soát trước khi phát hành. Cảm hứng mở đầu câu chuyện, còn quy trình giúp câu chuyện được hoàn thiện.</p>
-      <p>Triết lý chung rất giản dị: mỗi video nấu ăn, mỗi chiếc phong bao lì xì đều phải có lý do để tồn tại. Đó có thể là một công thức đáng thử, một ký ức đáng giữ hoặc một lời chúc đáng được trao tận tay.</p>
-      <div class="principles">
-        <div><b>Tính nhất quán</b>Một tinh thần hình ảnh và giọng kể trên cả bốn nhánh.</div>
-        <div><b>Chú trọng chi tiết</b>Chăm từ ánh sáng, âm thanh đến mép cắt bản in.</div>
-        <div><b>Minh bạch phát hành</b>Ghi rõ đâu là mẫu trưng bày, đâu là đợt đang mở.</div>
-        <div><b>Linh hoạt theo mùa vụ</b>Chủ đề và ấn phẩm thay đổi theo dịp lễ, Tết.</div>
-      </div>
-      <div class="stats">
-        <div><strong data-count="4">4</strong>nhánh trực thuộc</div>
-        <div><strong data-count="2">2</strong>nền tảng video</div>
-        <div><strong data-count="6">6</strong>dự án mẫu</div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section id="contact" class="wrap two">
-  <div class="reveal">
-    <h2>Cùng làm điều gì đó hay ho</h2>
-    <p>Đặt thiệp, lì xì, cần sản xuất hình ảnh hay muốn mời Klevic Vlogs cùng vào bếp? Hãy kể cho chúng mình nghe.</p>
-    <p class="email">namkhanhggdrive4@gmail.com</p>
-    <button class="btn" id="copy">Sao chép email</button>
-  </div>
-  <form id="form" class="reveal" novalidate>
-    <label>Họ và tên<input name="name" autocomplete="name"><small></small></label>
-    <label>Email<input name="email" type="email" autocomplete="email"><small></small></label>
-    <label>Bạn quan tâm đến<select name="branch">
-      <option value="">Chọn một nhánh</option>
-      <option value="vlogs">Klevic Vlogs</option>
-      <option value="studio">Klevic Studio</option>
-      <option value="media">Klevic Media</option>
-      <option value="product">Klevic Product - Thiệp & Lì xì</option>
-      <option value="other">Hợp tác khác</option>
-    </select><small></small></label>
-    <label>Lời nhắn<textarea name="message" rows="4"></textarea><small></small></label>
-    <button class="btn">Gửi lời nhắn</button>
-    <p id="success" role="status"></p>
-  </form>
+<section class="wrap"><div class="card teaser"><h2>Người đứng sau Klevic</h2><p>Tôi là Nam Khánh. Trang Me Portfolio giới thiệu con người tôi, những việc tôi đã làm và con đường tôi đang xây dựng.</p><a class="btn" href="#me">Mở Me Portfolio</a></div></section>
+<section id="contact" class="wrap duo">
+<div>
+<h2>Cùng làm điều gì đó hay ho</h2>
+<p>Đặt thiệp, lì xì, cần làm hình ảnh hay muốn mời Klevic Vlogs vào bếp? Hãy chia sẻ với tôi.</p>
+<p><a href="mailto:namkhanhggdrive4@gmail.com">namkhanhggdrive4@gmail.com</a></p>
+</div>
+<form id="form">
+<input required placeholder="Họ và tên" aria-label="Họ và tên" name="n">
+<textarea required rows="4" placeholder="Lời nhắn" aria-label="Lời nhắn" name="m"></textarea>
+<button class="btn">Soạn email</button>
+</form>
 </section>
+</div>
+<div id="pg-me" hidden>
+<section class="mehero"><div class="wrap"><h1 class="glow">Me Portfolio</h1><p>Nguyễn Nam Khánh · Bản dựng thô về một người còn đang dựng.</p><div class="chap"><button type="button" data-go="about">Về mình</button><button type="button" data-go="portfolio">Dự án</button><button type="button" data-go="journey">Hành trình</button></div></div></section>
+<section id="about"><div class="wrap"></div></section>
+<section id="journey">
+<div class="wrap">
+<h2>Hành trình của tôi</h2>
+<p>Một câu chuyện còn đang dựng, gồm hiện tại, tương lai và cây cầu nối hai đầu.</p>
+<div class="tabs">
+<button class="on" data-p="vi">Tiếng Việt</button>
+<button data-p="en">English</button>
+</div>
+<div class="panel story-text" id="vi">
+<h3 class="part">Tôi của hiện tại</h3>
+<p><em>Những gì tôi hiểu về bản thân tính đến cuối năm 2026.</em></p>
+<p>Nhiều người biết đến tôi qua Klevic Vlog, nơi tôi nấu ăn và ghi lại những chuyến đi khám phá. Với tôi, món ăn thường là cánh cửa đầu tiên để làm quen với một vùng đất. Đến một nơi mới, tôi muốn ngắm cảnh, nhưng cũng muốn biết người ở đó ăn gì, sinh hoạt ra sao và điều gì làm nên nếp sống của họ. Làm vlog cho tôi một lý do để hỏi. Vì vốn thích trò chuyện, tôi thấy chính những lúc hỏi và lắng nghe ấy là phần đáng nhớ nhất.</p>
+<p>Bên cạnh niềm vui sáng tạo, tôi còn quan tâm đến kinh doanh và quản lý. Khi một sản phẩm được làm ra, tôi thường nghĩ tiếp: ai sẽ cần nó, nên giới thiệu thế nào và ai có thể cùng tôi thực hiện. Tôi cũng thích giảng dạy. Điều tôi coi trọng là được chủ động tìm hiểu, được chia sẻ điều mình biết và được người khác tin tưởng giao việc. Khi ai đó giao cho tôi một việc mà không cần kiểm tra từng giờ, tôi muốn mình xứng đáng với sự tin cậy ấy.</p>
+<h4>Ba điều tôi tự hào</h4>
+<p><strong>Khả năng tập hợp mọi người.</strong> Năm lớp 8, tôi vận động cả lớp tham gia English Festival và lớp đạt giải Ba. Trong một tập thể, có người hào hứng ngay từ đầu, cũng có người chỉ muốn đứng ngoài. Giải thưởng là niềm vui chung, còn điều tôi trân trọng cho riêng mình là đã góp phần đưa cả lớp vào cuộc. Trải nghiệm ấy cho tôi cơ sở để tin rằng mình có thể rèn luyện thành một người dẫn dắt.</p>
+<p><strong>Sự chủ động trong kinh doanh.</strong> Ở cấp 2, tôi đã bốn lần bán thiệp, bao lì xì và một số sản phẩm tương tự tại các sự kiện của trường. Quy mô tuy nhỏ, nhưng đó là những lần tôi phải chuẩn bị hàng và trực tiếp đứng trước người mua. Tôi hiểu rằng một ý tưởng chỉ thật sự được kiểm chứng khi có người dừng lại và chọn nó.</p>
+<p><strong>Tinh thần hướng dẫn.</strong> Tôi đang là mentor trong dự án Withschool. Tự mình hiểu một vấn đề và giúp người khác hiểu là hai việc rất khác nhau. Vai trò này nhắc tôi bắt đầu từ chỗ người nghe đang đứng, thay vì từ chỗ tôi đã quen.</p>
+<h4>Điều tôi cần thay đổi</h4>
+<p>Tôi đang lãng phí thời gian. Tôi có thể dành nhiều tâm trí để hình dung mình ở vị trí CEO, nhưng lại dành ít hơn hẳn cho một giờ làm việc ngay trước mắt. Thừa nhận điều này không dễ chịu, song tôi cho rằng mình cần thành thật. Mong muốn mới chỉ là khởi đầu; sau mỗi tuần, tôi cần chỉ ra được mình đã làm gì. Vì vậy, ưu tiên trước hết là quản lý thời gian, sau đó là nói trước công chúng vững vàng hơn và học kinh doanh có phương pháp, dựa trên số liệu và phản hồi thay vì cảm tính.</p>
+<h4>Đối chiếu với RIASEC</h4>
+<p>Theo bài O*NET Interest Profiler, hai nhóm cao nhất của tôi là Enterprising (khởi xướng, thuyết phục) và Investigative (tìm tòi, nghiên cứu). Nhóm thứ nhất phù hợp với việc tôi bán hàng và tập hợp bạn bè; nhóm thứ hai gắn với lựa chọn chuyên Lý và thói quen khám phá. Trên lục giác RIASEC, hai nhóm này nằm đối diện nhau. Có lẽ đó cũng là lý do công nghệ thu hút tôi: lĩnh vực này cần người vừa hiểu sản phẩm, vừa thuyết phục được người khác tin vào nó.</p>
+<p>Có một điểm chưa khớp. Tôi thích dạy và trò chuyện, vốn thường thuộc nhóm Social, nhưng nhóm này không nằm trong hai nhóm đầu. Có thể tôi hứng thú nhất khi việc hướng dẫn đi cùng một ý tưởng để đào sâu hoặc một mục tiêu để đạt tới. Tôi chưa chắc, và công việc mentor sẽ giúp tôi kiểm chứng.</p>
+<h4>Ikigai của tôi</h4>
+<p>Ikigai là khái niệm của người Nhật về lẽ sống, thường được minh họa bằng bốn câu hỏi giao nhau.</p>
+<table><tr><th>Tôi yêu thích</th><td>Kinh doanh, quản lý, giảng dạy</td></tr><tr><th>Tôi đang giỏi dần</th><td>Tập hợp mọi người, bán hàng, hướng dẫn</td></tr><tr><th>Xã hội cần</th><td>Công nghệ hữu ích và những người thầy kiên nhẫn</td></tr><tr><th>Có thể được trả công</th><td>Điều hành doanh nghiệp, giảng dạy đại học</td></tr></table>
+<div class="vbox"><svg class="venn" viewBox="0 0 500 500" role="img" aria-label="Sơ đồ Venn Ikigai">
+<g fill="#38BDF8" stroke="#38BDF8"><circle cx="250" cy="170" r="145"/></g>
+<g fill="#2563EB" stroke="#2563EB"><circle cx="170" cy="250" r="145"/></g>
+<g fill="#163A5F" stroke="#163A5F"><circle cx="330" cy="250" r="145"/></g>
+<g fill="#0A192F" stroke="#0A192F"><circle cx="250" cy="330" r="145"/></g>
+<g pointer-events="none">
+<text x="250" y="65">MÌNH THÍCH</text><text x="250" y="85">kinh doanh, giảng dạy</text>
+<text x="80" y="245">ĐANG GIỎI</text><text x="80" y="265">tập hợp, bán</text>
+<text x="420" y="245">XÃ HỘI CẦN</text><text x="420" y="265">thầy, công nghệ</text>
+<text x="250" y="425">ĐƯỢC TRẢ CÔNG</text><text x="250" y="445">điều hành, dạy học</text>
+<text x="170" y="170">Đam mê</text><text x="330" y="170">Sứ mệnh</text>
+<text x="170" y="340">Chuyên môn</text><text x="330" y="340">Nghề nghiệp</text>
+<text x="250" y="256" font-size="22">IKIGAI?</text>
+</g>
+</svg></div>
+<p>Tôi đã có những gợi ý cho bốn vòng tròn, nhưng phần giao ở giữa vẫn là một câu hỏi. Vài trải nghiệm thời đi học là có thật, song chưa đủ để khẳng định tôi sẽ làm tốt những công việc ấy khi trưởng thành.</p>
+<h3 class="part">Tôi của tương lai</h3>
+<p><em>Con người tôi muốn trở thành, trước khi nói đến chức danh.</em></p>
+<p>Tôi muốn dẫn dắt được một tập thể, trình bày rõ ràng trước đám đông và điều hành công việc kinh doanh một cách bài bản. Quan trọng không kém, tôi muốn những người xung quanh cảm nhận rằng tôi giữ lời và biết lắng nghe.</p>
+<h4>Hai con đường tôi đang cân nhắc</h4>
+<p><strong>CEO của một công ty công nghệ.</strong> Đây là mơ ước lớn hơn cả. Tôi có thể bắt đầu từ ngành máy tính hoặc kỹ thuật rồi bổ sung kiến thức kinh doanh. Vai trò này đòi hỏi phải quyết định khi thông tin chưa đầy đủ, chịu trách nhiệm khi sai và giữ cho đội ngũ tiếp tục tiến lên. Tôi bị hấp dẫn bởi việc lãnh đạo, nhưng còn cần biết mình có chấp nhận được cả những phần khó ấy không.</p>
+<p><strong>Giảng viên đại học.</strong> Tôi có thể giảng dạy Vật lý, công nghệ hoặc kinh doanh, tùy vào chuyên ngành theo học. Hướng đi này hợp với tính thích tìm hiểu và niềm vui khi hướng dẫn, đồng thời đòi hỏi nhiều năm học tập và nghiên cứu, điều tôi chưa thử một cách nghiêm túc.</p>
+<p>Hai con đường không nhất thiết loại trừ nhau. Người từng xây dựng doanh nghiệp có nhiều điều để giảng dạy, và một nghiên cứu cũng có thể trở thành sản phẩm. Hiện tại, tôi giữ cả hai khả năng và tiếp tục thu thập bằng chứng.</p>
+<h4>Thứ tự ưu tiên trong cuộc sống</h4>
+<p>Tôi tạm xếp như sau: gia đình và lòng tin, học hỏi, đóng góp, lãnh đạo và tự chủ, rồi đến thu nhập. Tôi muốn thành công mà vẫn có một mái nhà để trở về. Thu nhập quan trọng, nhưng không nên là yếu tố duy nhất quyết định lựa chọn của tôi.</p>
+<h4>Mười năm sau</h4>
+<p>Tôi hình dung mình đang dẫn một nhóm nhỏ làm ra sản phẩm có ích, hoặc đang đứng lớp. Dù ở đâu, tôi mong mình hỏi trước khi phỏng đoán, ghi nhận đúng công sức của người khác, tìm một ví dụ mới khi ai đó chưa hiểu và sớm nhận lỗi của mình. Tôi cũng muốn còn thời gian cho gia đình, và còn đủ tò mò để đến một nơi xa rồi hỏi người ta đang nấu món gì.</p>
+<h4>Những điều tôi còn băn khoăn</h4>
+<p>Tôi nên chọn ngành nào? Những sở thích hiện tại sâu đến đâu? Mục tiêu có phù hợp với khả năng của tôi không? Để trả lời, tôi dự định làm một dự án nhỏ, tiếp tục làm mentor và trò chuyện với người đang điều hành công ty công nghệ hoặc giảng dạy đại học. Nếu bằng chứng chỉ sang hướng khác, tôi sẽ điều chỉnh và ghi lại lý do.</p>
+<h3 class="part">Cây cầu</h3>
+<p><em>Kế hoạch từ tháng 1/2027 đến tháng 6/2029.</em></p>
+<p>Mục tiêu của tôi là đến tháng 6/2029 chọn được hướng đi dựa trên những gì mình đã thật sự làm, dẫn dắt và giảng dạy.</p>
+<div class="card"><h4>Giao tiếp · hạn 30/6/2028</h4>Đăng 18 video có tôi trực tiếp nói trước ống kính và trình bày 6 lần trước người nghe. Mỗi lần thu nhận góp ý của ít nhất 3 người và chọn một điểm để cải thiện.</div>
+<div class="card"><h4>Lãnh đạo và kinh doanh · hạn 31/12/2028</h4>Dẫn một dự án công nghệ nhỏ từ 3 thành viên, đạt 20 người dùng hoặc khách hàng thật, có bảng phân công và sổ thu chi.</div>
+<div class="card"><h4>Định hướng · hạn 31/3/2029</h4>Hoàn thành 20 buổi mentor, 6 cuộc trò chuyện nghề nghiệp và một bản so sánh 2 ngành học.</div>
+<h4>Khi kế hoạch không suôn sẻ</h4>
+<p>Trở ngại tôi dự đoán rất quen thuộc: mất một buổi tối, rồi thêm một buổi nữa, và bắt đầu nghĩ rằng kế hoạch đã thất bại. Với tư duy phát triển, tôi xem năng lực là điều có thể cải thiện nhờ nỗ lực, phương pháp và phản hồi. Mỗi Chủ nhật, tôi dành 15 phút xem thời gian đã đi đâu và đổi một điều cho tuần tới. Trước khi học, tôi ngồi yên 5 phút và để điện thoại ở phòng khác.</p>
+<h4>Gửi bố mẹ, ông bà</h4>
+<p>Con mong cả nhà tin tưởng và động viên con. Sẽ có video ít người xem, có ý tưởng không thành, và biết mình được phép thử lại sẽ giúp con vững tâm. Con cũng mong có thời gian trò chuyện, khoảng 30 phút mỗi cuối tuần, vì cả nhà có thể nhận ra những điều mà kế hoạch của con không thấy được.</p>
+<p>Đổi lại, con xin hứa dành thời gian cho gia đình, không chỉ để nói về mục tiêu. Khi chậm tiến độ, con sẽ nói thật. Nếu có điều chưa đồng thuận, con sẽ lắng nghe trước, bình tĩnh trình bày ý mình và đề nghị cùng thử một thời gian rồi xem lại.</p>
+</div>
+<div class="panel story-text" id="en" lang="en" hidden>
+<h3 class="part">The present me</h3>
+<p><em>What the camera sees right now, including the parts I would normally cut.</em></p>
+<p>I run a small channel called <strong>Klevic Vlog</strong>. I cook on it, and I go out to explore. What pulls me in is how a dish, a street or a landscape can tell you how people live. I like talking with people, and a vlog gives me a reason to do it.</p>
+<p>I am also drawn to business and management. Making things is fun, but I get just as curious about what happens next: who wants it, how to offer it, and how to get a group moving together. I also enjoy teaching. What I value is discovery, taking initiative, sharing what I know and being trusted with responsibility.</p>
+<h4>Three strengths, three scenes</h4>
+<p><strong>Leading.</strong> I brought my whole Grade 8 class into an English Festival, and we won third prize. The prize mattered, but what I remember as my own work is getting everyone to take part.</p>
+<p><strong>Doing business.</strong> During secondary school I sold things four times at school events: cards, lucky-money envelopes and similar items. It was small, but it was real: I had to have something ready and put it in front of actual buyers.</p>
+<p><strong>Teaching.</strong> I am a mentor in the Withschool project. Mentoring asks me to explain things from where the other person stands, which is different from simply knowing them myself.</p>
+<h4>The clip I wanted to delete</h4>
+<p>When I look back honestly, I see that I waste time. I have plenty of interests, but an interest does not move forward just because I have it. The change in my thinking is this: I used to be able to say “I want to” and stop there. Now I want to be able to point at what I did this week. My areas to grow are time management first, then public speaking and a real method for doing business.</p>
+<h4>Checking against the models</h4>
+<p><strong>RIASEC</strong> (six interest types, from the O*NET Interest Profiler): my top two are <strong>Enterprising</strong> and <strong>Investigative</strong>. Enterprising matches my selling, organising and wish to lead. Investigative fits my choice of physics and my habit of exploring. One thing does not fit neatly: I enjoy teaching and talking with people, which is usually linked to <em>Social</em>, yet Social is not in my top two. My current explanation is that I like explaining and guiding when there is an idea to dig into or a goal to reach. I will test this through mentoring instead of forcing myself into a label.</p>
+<p><strong>Ikigai</strong> (what you love, are good at, can offer the world, and can be paid for):</p>
+<table><tr><th>I love</th><td>business, management, teaching</td></tr><tr><th>I am getting good at</th><td>gathering people, selling, mentoring</td></tr><tr><th>The world needs</th><td>technology people can use, and patient teachers</td></tr><tr><th>I could be paid for</th><td>running a company, lecturing</td></tr></table>
+<div class="vbox"><svg class="venn" viewBox="0 0 500 500" role="img" aria-label="Ikigai Venn diagram">
+<g fill="#38BDF8" stroke="#38BDF8"><circle cx="250" cy="170" r="145"/></g>
+<g fill="#2563EB" stroke="#2563EB"><circle cx="170" cy="250" r="145"/></g>
+<g fill="#163A5F" stroke="#163A5F"><circle cx="330" cy="250" r="145"/></g>
+<g fill="#0A192F" stroke="#0A192F"><circle cx="250" cy="330" r="145"/></g>
+<g pointer-events="none">
+<text x="250" y="65">I LOVE</text><text x="250" y="85">business, teaching</text>
+<text x="80" y="245">GOOD AT</text><text x="80" y="265">gathering, selling</text>
+<text x="420" y="245">WORLD NEEDS</text><text x="420" y="265">teachers, tech</text>
+<text x="250" y="425">PAID FOR</text><text x="250" y="445">leading, lecturing</text>
+<text x="170" y="170">Passion</text><text x="330" y="170">Mission</text>
+<text x="170" y="340">Profession</text><text x="330" y="340">Vocation</text>
+<text x="250" y="256" font-size="22">IKIGAI?</text>
+</g>
+</svg></div>
+<h3 class="part">The future me</h3>
+<p><em>The storyboard: drawn in pencil, so it can still be redrawn.</em></p>
+<p>I want to be someone who can stand in front of a room and speak clearly, who can lead without needing to be the loudest, and who knows how to turn an idea into something that survives in the real world. I also want to be someone people can rely on.</p>
+<h4>Two roads I am considering</h4>
+<p><strong>CEO of a technology company</strong>, possibly through computer science or engineering combined with business. The fit with Enterprising is strong, and Investigative helps with understanding the technology. The open question is whether I enjoy building technology, or mostly the idea of leading it.</p>
+<p><strong>University lecturer</strong>, possibly in physics, technology or business. It fits Investigative and my love of teaching. It also asks for long study and deep research, and I have not yet tried that seriously.</p>
+<p>In Ikigai terms, both contain things I love. What is still unproven is the “good at” part, at the level these jobs require.</p>
+<h4>Life priorities</h4>
+<p>My draft ranking: (1) family and trust, (2) learning and growth, (3) contribution to others, (4) leadership and independence, (5) income. Both roads let me keep learning and help others. Income matters, but I do not want it to be the only reason I choose.</p>
+<h4>Ten years from now</h4>
+<p>I picture myself leading a small team or teaching a class. I listen before deciding, I give credit by name, and when someone is slow to understand, I try another explanation instead of sighing. My contribution could be a useful product, or students who leave my class more confident than they came in. And I still call home, and actually have time to talk.</p>
+<h4>Still unsure</h4>
+<p>I have not settled on a major, and I am not certain about my interests or how realistic these goals are. I will explore by building one small technology project, teaching through Withschool, and talking with people who have done each job. Changing direction after good evidence will count as progress.</p>
+<h3 class="part">The bridge</h3>
+<p><em>The edit timeline, January 2027 to June 2029.</em></p>
+<p>In Part 1, I have ideas and a time problem. In Part 2, I want to lead and teach. The bridge has to turn my week into proof.</p>
+<p><strong>Objective (OKRs: an Objective with measurable Key Results).</strong> <em>By June 2029, choose my direction based on things I have actually built, led and taught.</em></p>
+<div class="card"><h4>KR1 · Speak. By 30 June 2028</h4>Publish 18 Klevic Vlog videos in which I speak to the camera, and give 6 talks to a live audience. <em>Measure:</em> video links, talk log, and feedback from at least 3 listeners each time.<br> <em>Actions:</em> one filming block each month; rehearse, record, fix one thing at a time.</div>
+<div class="card"><h4>KR2 · Lead and sell. By 31 December 2028</h4>Lead one small technology-related project with at least 3 members and reach 20 real users or customers. <em>Measure:</em> task board, user list, simple income and cost sheet.<br> <em>Actions:</em> interview 10 people about a problem, build a trial version, hold a short weekly meeting.</div>
+<div class="card"><h4>KR3 · Choose. By 31 March 2029</h4>Complete 20 mentoring sessions, 6 interviews with people in both careers, and a one-page comparison of 2 possible majors. <em>Measure:</em> session log, interview notes, the page itself.<br> <em>Actions:</em> one short reflection after each session; review the comparison every six months.</div>
+<p><strong>The obstacle I expect:</strong> I drift, lose an evening, then decide the whole plan has failed. <strong>Growth mindset</strong> (abilities can be developed through effort, good strategies and feedback) gives me a better question than “Why am I like this?” It is “What will I change next week?” Every Sunday I will spend 15 minutes checking my KRs, and before studying I will sit quietly for 5 minutes and put my phone in another room.</p>
+<h4>To my family: what I need</h4>
+<p><strong>Trust and encouragement</strong>, because some videos will get few views and some ideas will fail, and I need room to try again. <strong>Time and conversation</strong>, perhaps 30 minutes each weekend, because you can notice things about me that my checklist cannot.</p>
+<p><strong>My promise:</strong> I will set aside time for our family, and that time is not a progress report. I will tell you honestly when I fall behind. If we disagree, I will listen to your concern first, explain mine calmly, and suggest a trial period we can review together.</p>
+</div>
+
+<p class="note">Các mốc, con số, thứ tự ưu tiên và một số ô Ikigai là bản dự kiến, sẽ được cập nhật.</p>
+</div>
+</section>
+</div>
 </main>
-
-<footer>
-  <b>© 2026 Klevic Corporation</b>
-  <a href="#home">Trang chủ</a><a href="#ecosystem">Hệ sinh thái</a><a href="#showcase">Sản phẩm</a><a href="#about">Về Nam Khánh</a><a href="#contact">Liên hệ</a>
-  <!-- THAY LINK bằng địa chỉ kênh chính thức -->
-  <a href="https://www.youtube.com/results?search_query=Klevic+Vlogs" target="_blank" rel="noopener">YouTube</a>
-  <a href="https://www.tiktok.com/search?q=Klevic%20Vlogs" target="_blank" rel="noopener">TikTok</a>
-  <a href="mailto:namkhanhggdrive4@gmail.com">namkhanhggdrive4@gmail.com</a>
-</footer>
-
-<dialog id="modal">
-  <button class="close" aria-label="Đóng">×</button>
-  <div class="visual"></div>
-  <h3></h3><p class="desc"></p><p class="spec"></p><p class="price"></p>
-  <button class="btn" id="order">Gửi yêu cầu qua form</button>
-</dialog>
-<div id="toast" role="status"></div>
+<footer>© 2026 Klevic Corporation</footer>
+<dialog id="modal"><h3></h3><p></p><form method="dialog" style="padding:0"><button class="btn">Đóng</button></form></dialog>
 <script>
-const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Nét vẽ minh hoạ. THAY ẢNH: thêm img:'ten-anh.jpg' vào từng mục bên dưới.
-const icons = {
-  vlogs: '<path d="M12 34h40c-2 14-10 20-20 20S14 48 12 34ZM24 26c-5-6 5-9 0-16M36 26c-5-6 5-9 0-16"/>',
-  studio: '<path d="M8 20h12l5-7h14l5 7h12v32H8Z"/><circle cx="32" cy="35" r="10"/>',
-  product: '<path d="M16 8h32v48H16ZM16 20l16 10 16-10"/><circle cx="32" cy="41" r="6"/>'
-};
-
+(() => {
+const q = s => document.querySelector(s);
 const items = [
-  {cat:'vlogs', branch:'vlogs', title:'Bếp nhà & Mâm cơm Việt', short:'Chuỗi video món ăn gia đình.', desc:'Theo chân một mâm cơm từ lúc sơ chế đến khi dọn ra. Chuỗi video chú trọng độ giòn ngọt của nguyên liệu, giữ nhịp dựng gọn và lời bình gần gũi để người xem dễ theo dõi, dễ làm lại.', spec:'Video dọc cho TikTok, video ngang cho YouTube'},
-  {cat:'vlogs', branch:'vlogs', title:'Ẩm thực dã ngoại', short:'Nấu món nóng giữa trời.', desc:'Ghi lại trọn hành trình: chuẩn bị đồ, chọn chỗ, nhóm bếp và chế biến món nóng ngoài trời. Âm thanh tại chỗ và không khí chuyến đi là một phần của câu chuyện.', spec:'Video ngắn và video kể chuyện'},
-  {cat:'studio', branch:'studio', title:'Concept Editorial & Food Stills', short:'Bộ ảnh tĩnh món ăn.', desc:'Khai thác kết cấu món ăn bằng đạo cụ và ánh sáng có chủ đích. Mỗi bộ ảnh bắt đầu từ một ý tưởng, rồi mới đến bố cục, góc máy và hậu kỳ màu.', spec:'Ảnh kỹ thuật số đã hậu kỳ'},
-  {cat:'studio', branch:'media', title:'Gói phát hành đa phương tiện', short:'Một chủ đề, nhiều định dạng.', desc:'Tổng hợp tư liệu của một chủ đề thành khung hình ngang cho YouTube, khung dọc cho TikTok và bộ ảnh tóm lược, sắp xếp để dễ lưu trữ và phát hành theo đợt.', spec:'Video ngang, video dọc, bộ ảnh'},
-  {cat:'product', branch:'product', title:'Bộ bao lì xì Tết Klevic', short:'Đồ hoạ hiện đại, giấy dày.', desc:'Bộ phong bao mang ngôn ngữ đồ hoạ hiện đại, chú trọng bố cục và độ sắc nét khi in, để lời chúc đầu năm được trao đi chỉn chu.', spec:'In trên giấy dày; quy cách xác nhận theo đợt'},
-  {cat:'product', branch:'product', title:'Thiệp chúc mừng & Ấn phẩm mùa vụ', short:'Phát hành số lượng giới hạn.', desc:'Các mẫu thiệp cho dịp lễ, sinh nhật và gửi tặng đối tác. Mỗi đợt có chủ đề riêng, chừa chỗ cho lời nhắn của người gửi.', spec:'Thiệp in; số lượng giới hạn theo đợt'}
+  ['Bếp nhà và mâm cơm Việt', 'Theo một mâm cơm từ sơ chế đến lúc dọn ra, nhịp dựng gọn, lời bình gần gũi.'],
+  ['Ẩm thực dã ngoại', 'Chuẩn bị đồ, chọn chỗ, nhóm bếp và nấu món nóng ngoài trời, giữ âm thanh tại chỗ.'],
+  ['Concept Editorial và Food Stills', 'Ảnh món ăn với đạo cụ và ánh sáng có chủ đích, kèm hậu kỳ màu.'],
+  ['Gói phát hành đa phương tiện', 'Một chủ đề thành video ngang, video dọc và bộ ảnh tóm lược.'],
+  ['Bộ bao lì xì Tết Klevic', 'Đồ họa hiện đại trên giấy dày, quy cách xác nhận theo đợt.'],
+  ['Thiệp và ấn phẩm mùa vụ', 'Số lượng giới hạn, mỗi đợt một chủ đề, có chỗ cho lời nhắn.']
 ];
-const status = 'Mẫu trưng bày / Cập nhật theo đợt';
-
-const visual = d => d.img ? `<img src="${d.img}" alt="${d.title}" style="width:100%;height:100%;object-fit:cover">` : `<svg viewBox="0 0 64 64" aria-hidden="true">${icons[d.cat]}</svg>`;
-
-$('#grid').innerHTML = items.map((d, i) => `<article class="item tilt" data-cat="${d.cat}"><div class="visual">${visual(d)}</div><h3>${d.title}</h3><p class="tag">${status}</p><p>${d.short}</p><button class="btn" data-id="${i}">Xem chi tiết / Yêu cầu đặt</button></article>`).join('');
-
-$('.tabs').onclick = e => {
-  const tab = e.target.closest('button');
-  if (!tab) return;
-  $$('.tabs button').forEach(b => b.classList.toggle('active', b === tab));
-  $$('.item').forEach(el => el.hidden = tab.dataset.filter !== 'all' && el.dataset.cat !== tab.dataset.filter);
+q('#items').innerHTML = items.map(([t], i) => `<article class="card"><h3>${t}</h3><button class="btn" data-i="${i}">Xem chi tiết</button></article>`).join('');
+q('#items').onclick = e => {
+  const b = e.target.closest('[data-i]');
+  if (!b) return;
+  q('#modal h3').textContent = items[b.dataset.i][0];
+  q('#modal p').textContent = items[b.dataset.i][1];
+  q('#modal').showModal();
 };
-
-const modal = $('#modal');
-let current;
-$('#grid').onclick = e => {
-  const btn = e.target.closest('[data-id]');
-  if (!btn) return;
-  current = items[btn.dataset.id];
-  modal.querySelector('.visual').innerHTML = visual(current);
-  modal.querySelector('h3').textContent = current.title;
-  modal.querySelector('.desc').textContent = current.desc;
-  modal.querySelector('.spec').textContent = 'Chất liệu / định dạng: ' + current.spec;
-  modal.querySelector('.price').textContent = 'Tình trạng: ' + status;
-  modal.showModal();
+q('.tabs').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.panel').forEach(p => p.hidden = p.id !== b.dataset.p);
 };
-$('.close').onclick = () => modal.close();
-modal.onclick = e => { if (e.target === modal) modal.close(); };
-
-const form = $('#form');
-$('#order').onclick = () => {
-  modal.close();
-  form.branch.value = current.branch;
-  form.message.value = `Mình quan tâm đến "${current.title}".`;
-  $('#contact').scrollIntoView();
+q('#form').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target;
+  location.href = `mailto:namkhanhggdrive4@gmail.com?subject=${encodeURIComponent('Lời nhắn từ ' + f.n.value)}&body=${encodeURIComponent(f.m.value)}`;
 };
+})();
+</script>
+<script>
+(() => {
+const q = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-// Menu, header, thanh tiến trình, parallax
-const header = $('#header');
-const burger = $('#burger');
-const setMenu = open => { header.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
-burger.onclick = () => setMenu(!header.classList.contains('open'));
-$$('#nav a').forEach(a => a.onclick = () => setMenu(false));
+document.head.insertAdjacentHTML('beforeend', `<style>
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vf{position:absolute;inset:88px 3% 70px;pointer-events:none;--c:rgba(56,189,248,.7);
+ background:linear-gradient(var(--c),var(--c)) 0 0/40px 2px,linear-gradient(var(--c),var(--c)) 0 0/2px 40px,
+ linear-gradient(var(--c),var(--c)) 100% 0/40px 2px,linear-gradient(var(--c),var(--c)) 100% 0/2px 40px,
+ linear-gradient(var(--c),var(--c)) 0 100%/40px 2px,linear-gradient(var(--c),var(--c)) 0 100%/2px 40px,
+ linear-gradient(var(--c),var(--c)) 100% 100%/40px 2px,linear-gradient(var(--c),var(--c)) 100% 100%/2px 40px;background-repeat:no-repeat}
+.vf span{position:absolute;right:14px;top:10px;font:600 .85rem 'Space Grotesk';color:#fff;font-variant-numeric:tabular-nums}
+.vf span::before{content:"● ";color:#ff5a5a;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.w{display:inline-block;animation:rise .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(6deg);filter:blur(8px)}}
+.tape{background:var(--sky);color:var(--navy);overflow:hidden;white-space:nowrap;font:700 1.5rem/2.6 'Space Grotesk';transform:rotate(-2deg) scale(1.03)}
+.tape div{display:inline-block;animation:run 24s linear infinite}
+.tape.rev{background:var(--navy);color:var(--sky);transform:rotate(1.5deg) scale(1.03)}
+.tape.rev div{animation-direction:reverse}
+@keyframes run{to{transform:translateX(-50%)}}
+.story{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:start}
+.frame{position:sticky;top:110px;aspect-ratio:4/5;border-radius:200px 200px 18px 18px;padding:4px;overflow:hidden;display:grid;place-items:center}
+.frame::before{content:"";position:absolute;inset:-60%;background:conic-gradient(var(--sky),var(--navy),var(--blue),var(--navy),var(--sky));animation:spin 7s linear infinite}
+.frame b{position:relative;width:100%;height:100%;display:grid;place-items:center;border-radius:inherit;font:700 6rem 'Space Grotesk';color:#fff;background:linear-gradient(160deg,var(--teal),var(--navy))}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 30px}
+.chips span{border:1px solid var(--teal);border-radius:30px;padding:6px 16px;transition:.3s}
+.chips span:hover{background:var(--teal);color:#fff;transform:rotate(-4deg) scale(1.08)}
+.line{position:relative;padding-left:28px}
+.line::before,.line::after{content:"";position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:#cfdded}
+.line::after{background:var(--blue);bottom:auto;height:calc((100% - 16px)*var(--p,0))}
+.line details{position:relative;border-bottom:1px solid #dbe5f0;padding:14px 0}
+.line details::before{content:"";position:absolute;left:-29px;top:23px;width:12px;height:12px;border-radius:50%;background:var(--sky);z-index:1}
+.line summary{cursor:pointer;font:600 1.15rem 'Space Grotesk'}
+.line details[open] p{animation:rise .4s both}
+#portfolio{background:var(--navy);color:#fff;padding:90px 0;overflow:hidden}
+#portfolio .head{width:min(1120px,92%);margin:auto}
+.reel{display:flex;gap:22px;overflow-x:auto;padding:36px max(4%,calc((100% - 1120px)/2));cursor:grab;scrollbar-color:var(--sky) transparent}
+.reel.drag{cursor:grabbing;user-select:none}
+.shot{flex:0 0 min(360px,82vw);min-height:430px;padding:28px;border-radius:6px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:linear-gradient(165deg,var(--teal),var(--ocean));transition:transform .4s}
+.shot:nth-child(even){margin-top:36px;background:linear-gradient(165deg,var(--blue),var(--ocean))}
+.shot:hover{transform:translateY(-12px) rotate(-1.5deg)}
+.shot i{position:absolute;top:12px;right:20px;font:700 7rem/1 'Space Grotesk';color:transparent;-webkit-text-stroke:1px var(--sky);transition:.5s}
+.shot:hover i{transform:scale(1.15) rotate(8deg)}
+.shot h3{font-size:1.6rem}
+.shot em{color:var(--sky);font-style:normal;font-weight:600}
+#ring{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:1.5px solid var(--sky);border-radius:50%;pointer-events:none;z-index:60;transition:width .2s,height .2s,margin .2s}
+#ring.big{width:64px;height:64px;margin:-32px;background:rgba(56,189,248,.15)}
+#curtain{position:fixed;inset:0;z-index:70;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 clamp(2.5rem,9vw,6rem) 'Space Grotesk';animation:lift .7s .8s forwards cubic-bezier(.8,0,.2,1)}
+@keyframes lift{to{transform:translateY(-100%);visibility:hidden}}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.frame{position:relative;top:0}.vf{display:none}}
+@media(prefers-reduced-motion:reduce){#curtain,.vf span::before{display:none}}
+</style>`);
 
-const onScroll = () => {
-  const max = document.documentElement.scrollHeight - innerHeight;
-  $('#progress').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  header.classList.toggle('scrolled', scrollY > 30);
-  if (!calm) $$('.shape').forEach((s, i) => s.style.setProperty('--py', scrollY * (i + 1) * .08 + 'px'));
-};
-addEventListener('scroll', onScroll, {passive:true});
-onScroll();
-
-// Scroll reveal và đếm số
-const count = el => {
-  const end = +el.dataset.count, start = performance.now();
-  const step = now => {
-    const p = Math.max(0, Math.min((now - start) / 1200, 1));
-    el.textContent = Math.round(end * p);
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-};
-if ('IntersectionObserver' in window) {
-  document.documentElement.classList.add('js');
-  const io = new IntersectionObserver(list => list.forEach(({isIntersecting, target}) => {
-    if (!isIntersecting) return;
-    target.classList.add('in');
-    if (!calm) target.querySelectorAll('[data-count]').forEach(count);
-    io.unobserve(target);
-  }), {threshold:.12});
-  $$('.reveal').forEach(el => io.observe(el));
+if (!calm) {
+  document.body.insertAdjacentHTML('beforeend', '<div id="curtain" aria-hidden="true">KLEVIC</div>');
+  setTimeout(() => q('#curtain').remove(), 1700);
 }
 
-// Hiệu ứng 3D tilt và spotlight
-if (!calm && matchMedia('(hover: hover)').matches) $$('.tilt').forEach(card => {
-  card.onpointermove = e => {
-    const r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    card.style.setProperty('--x', x + 'px');
-    card.style.setProperty('--y', y + 'px');
-    card.style.setProperty('--ry', (x / r.width - .5) * 5 + 'deg');
-    card.style.setProperty('--rx', (.5 - y / r.height) * 5 + 'deg');
-  };
-  card.onpointerleave = () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); };
+/* Giới thiệu */
+const moments = [
+  ['Cùng cả lớp đến với English Festival', 'Năm lớp 8, tôi vận động cả lớp tham gia và lớp đạt giải Ba. Điều tôi trân trọng nhất là góp phần để mọi người cùng vào cuộc.'],
+  ['Bốn lần tập kinh doanh', 'Tại các sự kiện ở cấp 2, tôi bán thiệp, bao lì xì và một số sản phẩm tương tự. Qua đó, tôi hiểu ý tưởng cần được kiểm chứng bởi người mua thật.'],
+  ['Mentor tại Withschool', 'Công việc hướng dẫn dạy tôi kiên nhẫn và bắt đầu từ điều người học đang hiểu.'],
+  ['Chặng đường tiếp theo', 'Tôi muốn rèn năng lực lãnh đạo, nói trước công chúng và kinh doanh bài bản, hướng tới vai trò CEO công nghệ hoặc giảng viên.']
+];
+const about = q('#about .wrap');
+about.className = 'wrap story';
+about.innerHTML = `<div class="frame"><b>NK</b></div><div>
+<h2>Xin chào, tôi là Nam Khánh</h2>
+<p>Tôi là học sinh chuyên Lý tại THPT Chuyên Hà Nội - Amsterdam và là người thực hiện Klevic Vlog. Tôi yêu việc nấu ăn, khám phá văn hóa và kể lại những điều mình gặp bằng hình ảnh. Với tôi, mỗi món ăn đều mở ra một câu chuyện về con người và nơi chốn.</p>
+<p>Ngoài căn bếp và ống kính, tôi quan tâm đến quản lý và kinh doanh. Tôi thích biến một ý tưởng thành sản phẩm, tìm đúng người cần đến nó và cùng một đội ngũ đưa nó đi xa hơn.</p>
+<div class="chips">${['Ẩm thực','Văn hoá','Du lịch','Giao tiếp','Quản lý','Kinh doanh','Giảng dạy'].map(t => `<span>${t}</span>`).join('')}</div>
+<div class="line">${moments.map(([h, p], i) => `<details ${i ? '' : 'open'}><summary>${h}</summary><p>${p}</p></details>`).join('')}</div></div>`;
+
+/* Portfolio */
+const work = [
+  ['Klevic Vlog', 'Nấu ăn và khám phá', 'Kênh nội dung nơi tôi kể về món ăn, gian bếp, văn hóa và cảnh quan trên những hành trình của mình.', 'Kỹ năng: kể chuyện, giao tiếp, dựng nội dung'],
+  ['English Festival', 'Giải Ba cùng cả lớp', 'Tôi vận động cả lớp 8 cùng tham gia và góp phần vào thành tích chung.', 'Kỹ năng: tập hợp, tổ chức'],
+  ['Quầy hàng sự kiện', 'Bốn đợt kinh doanh', 'Bốn lần tôi trực tiếp chuẩn bị và bán thiệp, lì xì tại các sự kiện ở cấp 2.', 'Kỹ năng: chuẩn bị hàng, chào bán'],
+  ['Withschool', 'Mentor dự án', 'Tôi đồng hành, hướng dẫn và học cách lắng nghe người học.', 'Kỹ năng: giải thích, lắng nghe'],
+  ['Klevic Corporation', 'Vlogs, Studio, Media, Product', 'Nơi tôi tổ chức các ý tưởng sáng tạo thành một hệ sinh thái có quy trình.', 'Kỹ năng: quản lý, định hướng']
+];
+q('#about').insertAdjacentHTML('afterend', `<section id="portfolio"><div class="head"><h2>Những dự án và trải nghiệm của tôi</h2><p>Kéo sang ngang để xem.</p></div>
+<div class="reel" tabindex="0">${work.map(([n, s, d, k], i) => `<article class="shot"><i aria-hidden="true">${i + 1}</i><h3>${n}</h3><p><em>${s}</em></p><p>${d}</p><small style="color:#d7e6f5">${k}</small></article>`).join('')}</div></section>`);
+q('#nav a[href="#contact"]').insertAdjacentHTML('beforebegin', '<a href="#portfolio">Portfolio</a>');
+q('#portfolio').style.scrollMarginTop = '0';
+
+const reel = q('.reel'); let sx = null, sl = 0;
+reel.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; sx = e.clientX; sl = reel.scrollLeft; reel.classList.add('drag'); });
+addEventListener('pointermove', e => { if (sx !== null) reel.scrollLeft = sl - (e.clientX - sx); });
+addEventListener('pointerup', () => { sx = null; reel.classList.remove('drag'); });
+
+/* Băng chữ chạy */
+const tape = (words, cls = '') => `<div class="tape ${cls}" aria-hidden="true"><div>${(words + ' ✦ ').repeat(8)}</div></div>`;
+q('#home').insertAdjacentHTML('afterend', tape('Nấu ăn ✦ Khám phá ✦ Kể chuyện ✦ Sáng tạo'));
+q('#portfolio').insertAdjacentHTML('afterend', tape('Klevic Vlog ✦ Studio ✦ Media ✦ Product', 'rev'));
+
+/* Tiêu đề bay vào */
+const h1 = q('.hero h1');
+h1.innerHTML = h1.textContent.split(' ').map((w, i) => `<span class="w" style="--i:${i + (calm ? 0 : 12)}">${w}</span>`).join(' ');
+
+const onScroll = () => {
+  const line = q('.line'), r = line.getBoundingClientRect();
+  line.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / r.height)));
+};
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+if (calm) return;
+
+/* Khung máy quay và đom đóm trong hero */
+const hero = q('#home');
+hero.insertAdjacentHTML('afterbegin', '<canvas aria-hidden="true"></canvas><div class="vf" aria-hidden="true"><span></span></div>');
+const cv = q('canvas', hero), ctx = cv.getContext('2d'), clock = q('.vf span'), t0 = Date.now();
+let dots = [], mx = -999, my = -999, on = true;
+const size = () => {
+  cv.width = hero.clientWidth; cv.height = hero.clientHeight;
+  dots = Array.from({length: Math.min(90, cv.width / 14 | 0)}, () => ({x: Math.random() * cv.width, y: Math.random() * cv.height, vx: Math.random() - .5, vy: -Math.random() * .7 - .1}));
+};
+size(); addEventListener('resize', size);
+hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+new IntersectionObserver(([e]) => on = e.isIntersecting).observe(hero);
+(function draw() {
+  requestAnimationFrame(draw);
+  if (!on) return;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  dots.forEach(d => {
+    d.x = (d.x + d.vx + cv.width) % cv.width;
+    d.y = (d.y + d.vy + cv.height) % cv.height;
+    const near = Math.hypot(d.x - mx, d.y - my) < 160;
+    ctx.fillStyle = ctx.strokeStyle = near ? '#38BDF8' : 'rgba(215,230,245,.5)';
+    ctx.beginPath(); ctx.arc(d.x, d.y, near ? 3 : 1.6, 0, 7); ctx.fill();
+    if (near) { ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(mx, my); ctx.stroke(); }
+  });
+  const s = (Date.now() - t0) / 1000 | 0;
+  clock.textContent = `${String(s / 60 | 0).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+})();
+
+/* Vòng con trỏ, nút hút chuột, gợn sóng khi bấm */
+if (fine) {
+  document.body.insertAdjacentHTML('beforeend', '<div id="ring" aria-hidden="true"></div>');
+  const ring = q('#ring'); let x = 0, y = 0, tx = 0, ty = 0;
+  addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; ring.classList.toggle('big', !!e.target.closest('a,button,summary,.shot')); });
+  (function follow() { x += (tx - x) * .18; y += (ty - y) * .18; ring.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(follow); })();
+  all('.hero .btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .4}px`; });
+    b.addEventListener('pointerleave', () => b.style.translate = '');
+  });
+}
+addEventListener('click', e => {
+  if (!e.clientX || e.target.closest('dialog')) return;
+  const s = document.createElement('span');
+  s.style.cssText = `position:fixed;left:${e.clientX - 20}px;top:${e.clientY - 20}px;width:40px;height:40px;border:2px solid #38BDF8;border-radius:50%;pointer-events:none;z-index:65`;
+  document.body.append(s);
+  s.animate([{scale: .2, opacity: 1}, {scale: 2.5, opacity: 0}], 600).onfinish = () => s.remove();
 });
+})();
+</script>
+<script>
+(() => {
+const svg=b=>`<svg class="art" viewBox="0 0 200 120" aria-hidden="true"><circle class="halo" cx="100" cy="62" r="46"/>${b}<path class="star" d="M30 22v14M23 29h14M172 84v12M166 90h12"/></svg>`;
+const A={
+cook:svg('<path d="M52 68h80c-4 24-20 32-40 32s-36-8-40-32ZM132 74h36"/><path class="steam" d="M74 58c-10-12 10-16 0-30M94 58c-10-12 10-16 0-30M114 58c-10-12 10-16 0-30"/>'),
+cam:svg('<path d="M50 42h24l8-12h34l8 12h26v56H50Z"/><circle cx="100" cy="70" r="20"/><circle class="pulse" cx="100" cy="70" r="8"/><circle class="rec" cx="138" cy="54" r="4"/>'),
+media:svg('<rect x="52" y="28" width="96" height="64" rx="10"/><path d="M90 46l26 14-26 14Z"/><path class="flow" d="M22 104q20-16 40 0t40 0 40 0 40 0"/>'),
+card:svg('<g class="bob"><path d="M58 38h84v62H58ZM58 40l42 32 42-32"/><circle cx="100" cy="74" r="10"/></g><path class="flow" d="M40 20l12 10M160 20l-12 10M100 8v16"/>'),
+team:svg('<circle cx="100" cy="40" r="13"/><path d="M78 92c0-44 44-44 44 0"/><g class="bob"><circle cx="50" cy="58" r="9"/><path d="M34 98c0-32 32-32 32 0"/><circle cx="150" cy="58" r="9"/><path d="M134 98c0-32 32-32 32 0"/></g><path class="flow" d="M60 50l26-8M140 50l-26-8"/>'),
+teach:svg('<rect x="42" y="22" width="116" height="62" rx="6"/><path class="flow" d="M56 68l24-18 18 10 40-24"/><path d="M100 84v18M78 104h44"/><circle class="pulse" cx="138" cy="36" r="5"/>'),
+corp:svg('<path d="M56 102V48h32v54M88 102V24h36v78M124 102V62h28v40M40 102h130"/><path class="flow" d="M98 38h16M98 54h16M98 70h16M64 62h16M64 78h16"/>'),
+bridge:svg('<path d="M16 92h168M40 92V38M160 92V38"/><path d="M16 78Q40 34 40 38Q100 108 160 38Q160 34 184 78"/><path class="flow" d="M22 92h156"/><circle class="walker" cx="30" cy="84" r="6"/>'),
+now:svg('<circle cx="100" cy="62" r="34"/><path class="spin" d="M100 62V36"/><path d="M100 62h18"/>'),
+next:svg('<g class="bob"><path d="M100 16c22 18 22 46 12 68H88C78 62 78 34 100 16ZM88 66l-18 22 20-4M112 66l18 22-20-4"/><circle cx="100" cy="46" r="8"/></g><path class="flow" d="M92 90v22M108 90v22"/>')};
+const put=(sel,keys,where='afterbegin')=>document.querySelectorAll(sel).forEach((el,i)=>el.insertAdjacentHTML(where,A[keys[i%keys.length]]));
+put('#ecosystem .card',['cook','cam','media','card']);
+put('#items .card',['cook','cook','cam','media','card','card']);
+put('.shot h3',['cook','team','card','teach','corp'],'beforebegin');
+put('.story-text .part',['now','next','bridge'],'afterend');
+put('.teaser',['team']);
+put('.hero .wrap',['cook'],'beforeend');
+put('.mehero .wrap',['bridge']);
 
-// Sao chép email
-let timer;
-const toast = text => {
-  $('#toast').textContent = text;
-  $('#toast').classList.add('show');
-  clearTimeout(timer);
-  timer = setTimeout(() => $('#toast').classList.remove('show'), 2500);
-};
-$('#copy').onclick = async () => {
-  const email = $('.email').textContent;
-  try {
-    await navigator.clipboard.writeText(email);
-    toast('Đã sao chép email');
-  } catch {
-    const t = document.createElement('textarea');
-    t.value = email;
-    document.body.append(t);
-    t.select();
-    const ok = document.execCommand('copy');
-    t.remove();
-    toast(ok ? 'Đã sao chép email' : 'Không sao chép được, hãy bôi đen email để chép');
-  }
-};
+/* Sao và sao băng phủ toàn trang */
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+const c=document.createElement('canvas'); c.id='sky'; c.setAttribute('aria-hidden','true'); document.body.append(c);
+const x=c.getContext('2d'); let W,H,stars=[],met=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight;stars=Array.from({length:Math.min(120,W/10|0)},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.4,Math.random()*6]);};
+size(); addEventListener('resize',size);
+(function draw(t){
+  x.clearRect(0,0,W,H); x.fillStyle='#38BDF8'; x.shadowColor='#38BDF8'; x.shadowBlur=8;
+  stars.forEach(([a,b,r,s])=>{x.globalAlpha=.25+.55*Math.abs(Math.sin((t||0)/900+s));x.beginPath();x.arc(a,(b-scrollY*r*.12%H+H)%H,r,0,7);x.fill();});
+  if(Math.random()<.012) met.push({x:Math.random()*W,y:Math.random()*H*.4,l:1});
+  x.strokeStyle='#7dd3fc'; x.lineWidth=2;
+  met=met.filter(m=>m.l>0);
+  met.forEach(m=>{x.globalAlpha=m.l;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(m.x-90,m.y-40);x.stroke();m.x+=11;m.y+=5;m.l-=.018;});
+  requestAnimationFrame(draw);
+})();
 
-// Kiểm tra form và gửi giả lập
-const rules = {
-  name: v => v.length >= 2 ? '' : 'Nhập họ tên (ít nhất 2 ký tự).',
-  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Nhập email đúng dạng ten@mien.com.',
-  branch: v => v ? '' : 'Chọn một nhánh.',
-  message: v => v.length >= 10 ? '' : 'Lời nhắn cần ít nhất 10 ký tự.'
+/* Thẻ nghiêng 3D theo con trỏ */
+document.querySelectorAll('.card,.shot').forEach(el=>{
+  el.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();el.style.transform=`perspective(800px) rotateX(${(.5-(e.clientY-r.top)/r.height)*8}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*8}deg)`;});
+  el.addEventListener('pointerleave',()=>el.style.transform='');
+});
+})();
+</script>
+<script>
+(() => {
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const extra=$('#nav a[href="#portfolio"]'); if(extra) extra.remove();
+const route=()=>{
+  const h=location.hash.slice(1), me=['me','about','portfolio','journey'].includes(h);
+  $('#pg-me').hidden=!me; $('#pg-home').hidden=me; document.body.classList.toggle('me',me);
+  dispatchEvent(new Event('resize'));
+  const t=h&&h!=='me'&&h!=='home'&&document.getElementById(h);
+  t?t.scrollIntoView():scrollTo({top:0,behavior:'instant'});
 };
-const check = field => {
-  const error = rules[field.name](field.value.trim());
-  field.setAttribute('aria-invalid', !!error);
-  field.nextElementSibling.textContent = error;
-  return !error;
-};
-form.oninput = e => { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); };
-form.onsubmit = e => {
-  e.preventDefault();
-  $('#success').textContent = '';
-  const bad = Object.keys(rules).map(n => form.elements[n]).filter(f => !check(f));
-  if (bad.length) return bad[0].focus();
-  const button = form.querySelector('.btn');
-  button.disabled = true;
-  button.textContent = 'Đang gửi...';
-  setTimeout(() => {
-    form.reset();
-    button.disabled = false;
-    button.textContent = 'Gửi lời nhắn';
-    $('#success').textContent = 'Gửi thành công (mô phỏng). Tin chưa được chuyển đi thật, hãy gửi email trực tiếp nếu cần phản hồi.';
-  }, 900);
-};
+addEventListener('hashchange',route); route();
+$$('[data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'}));
+addEventListener('pointermove',e=>{const c=e.target.closest('.card'); if(!c)return; const r=c.getBoundingClientRect(); c.style.setProperty('--x',e.clientX-r.left+'px'); c.style.setProperty('--y',e.clientY-r.top+'px');});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.05});
+  $$('main h2, main .card, .shot, .vbox, .story-text > p, .story-text > h4').forEach(el=>{el.classList.add('rv');io.observe(el);});
+}
+})();
 </script>
 </body>
 </html>
